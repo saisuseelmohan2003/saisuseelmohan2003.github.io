@@ -1,0 +1,13 @@
+---
+interface Props {
+  idx: string;
+  title: string;
+  id: string;
+}
+const { idx, title, id } = Astro.props;
+---
+<header class="sec-head grid12">
+  <span class="sec-head__idx mono" data-nc>{idx}</span>
+  <h2 id={id}>{title}</h2>
+  {Astro.slots.has('default') && <p class="sec-head__note"><slot /></p>}
+</header>

@@ -1,0 +1,342 @@
+---
+import Base from '../layouts/Base.astro';
+import Monument from '../components/Monument.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Pipeline from '../components/Pipeline.astro';
+import {
+  person, hero, record, monuments, cases, orgName, experience, capabilities, education, changelog,
+} from '../data/site';
+
+// Tenure strip: months as y * 12 + monthIndex, May 2024 to Sep 2026, straight from the resume's date ranges.
+const ym = (y: number, m: number) => y * 12 + m;
+const months = Array.from({ length: ym(2026, 8) - ym(2024, 4) + 1 }, (_, i) => ym(2024, 4) + i);
+const lanes = [
+  { org: 'aukera', name: 'Aukera Jewellery', on: (m: number) => m >= ym(2026, 1) && m <= ym(2026, 8) },
+  {
+    org: 'reliance',
+    name: 'Reliance Retail',
+    on: (m: number) => m >= ym(2024, 4) && m <= ym(2026, 1),
+    intern: (m: number) => m <= ym(2024, 7),
+  },
+];
+
+// The Web3Forms public access key. The placeholder must keep its REPLACE_ prefix: chrome.ts shows "not connected" on it.
+const accessKey =
+  import.meta.env.PUBLIC_WEB3FORMS_KEY || process.env.PUBLIC_WEB3FORMS_KEY || 'REPLACE_WITH_WEB3FORMS_ACCESS_KEY';
+
+// Under the Work figures, a small mark field only where it encodes the figure honestly:
+// the 9+ sources row (one mark per source) and the 36.1% row (a rate, drawn per thousand marks with 361 lit).
+// The 20x and 95% rows get none: a field there would encode a different figure and repeat the ledger.
+type WorkMark = { kind: 'count' | 'rate'; count: number; lit?: number; pitch: number; label: string };
+const nineLabel =
+  record.find((r) => r.fig === '9+')?.units?.label ?? 'Nine marks, one per source; the plus means at least nine';
+const workMarks: Record<string, WorkMark> = {
+  'merchandising-pipeline': { kind: 'count', count: 9, pitch: 20, label: nineLabel },
+};
+const rateCase = cases.find((c) => c.slug === 'ai-share-of-voice');
+if (rateCase) {
+  workMarks[rateCase.slug] = {
+    kind: 'rate',
+    count: 1000,
+    lit: Math.round(parseFloat(rateCase.anchor.fig) * 10),
+    pitch: 4,
+    label: `${rateCase.anchor.fig} ${rateCase.anchor.unit}, drawn as one thousand marks: the lit marks are the share. Scale only, not a sample size.`,
+  };
+}
+// "May 2024 – Feb 2026" reads as plain words in the Work list.
+const dateRange = (d: string) => d.replace(/\s[–-]\s/, ' to ');
+---
+<Base title={`${person.name}, ${person.title}`}>
+  <section class="hero" data-field-host data-structure="canvas" data-density="dense" aria-labelledby="hero-name">
+    <div class="hero__top frame grid12">
+      <div class="hero__text" data-org="general">
+        <h1 class="hero__name" id="hero-name">{person.name}</h1>
+        <p class="hero__thesis"><span>{person.thesis[0]} </span><span>{person.thesis[1]}</span></p>
+        <dl class="hero__roles">
+          <div>
+            <dt class="mono">Latest</dt>
+            <dd>{hero.latest.role}, <strong>{hero.latest.org}</strong>, <time class="mono muted">{hero.latest.dates}</time></dd>
+          </div>
+          <div>
+            <dt class="mono">Before</dt>
+            <dd>{hero.before.role}, <strong>{hero.before.org}</strong>, <time class="mono muted">{hero.before.dates}</time></dd>
+          </div>
+        </dl>
+      </div>
+      <div class="hero__loupe" data-loupe-slot aria-hidden="true"></div>
+    </div>
+    <figure class="hero__fig" data-org="reliance">
+      <canvas
+        class="hero__canvas"
+        data-field
+        data-count="19800"
+        data-ramp="sequential"
+        role="img"
+        aria-label="19,800 marks, one per 1,000 delivery records, filling most of the screen."
+        data-inset-label="The last mark is enlarged into 1,000 dots."
+      ></canvas>
+      <div class="hero__field" data-field-slot>
+        <noscript><img class="hero__static" src="/field.png" alt="" width="1360" height="560" /></noscript>
+      </div>
+      <figcaption class="frame mono">
+        <dl class="hero__readout">
+          <div class="hero__prose"><dt>Data</dt><dd>{hero.field.dataset}, Reliance Retail</dd></div>
+          <div class="hero__prose"><dt>Result</dt><dd>{hero.field.use}</dd></div>
+          <div><dt>Scale</dt><dd>{hero.field.mapping}; {hero.field.count}</dd></div>
+          <div><dt>Order</dt><dd>{hero.field.order}<span class="hero__inset"> Inset: {hero.field.loupe.replace('The last mark, opened: ', 'the last mark, ')}</span></dd></div>
+        </dl>
+      </figcaption>
+    </figure>
+  </section>
+
+  <Monument id="m-hours" {...monuments.hours} />
+
+  <section id="record" class="sec frame" data-structure="table" data-density="dense" aria-labelledby="h-record">
+    <SectionHead idx="01" title="Record" id="h-record">Five figures, each with its scope</SectionHead>
+    <table class="ledger">
+      <caption class="sr-only">Five results with scope, employer and where to read more</caption>
+      <thead class="mono">
+        <tr>
+          <th scope="col" class="ledger__fig-h">Figure</th>
+          <th scope="col">What it counts</th>
+          <th scope="col">Drawn, one mark per unit</th>
+          <th scope="col">Where</th>
+        </tr>
+      </thead>
+      <tbody>
+        {record.map((r) => (
+          <tr data-org={r.org}>
+            <td class="ledger__fig fig">{r.fig}</td>
+            <td class="ledger__line"><strong class="ledger__unit">{r.unit}</strong> {r.line}</td>
+            <td class="ledger__draw">
+              <div class="units" data-field-host>
+                <canvas
+                  data-field
+                  data-count={r.units.count}
+                  data-lit={r.units.lit}
+                  data-pitch="4"
+                  data-colour={r.org === 'aukera' ? '#c26e12' : '#398ad6'}
+                  role="img"
+                  aria-label={r.units.label}
+                ></canvas>
+              </div>
+            </td>
+            <td class="ledger__org mono">
+              <span>{orgName[r.org as 'reliance' | 'aukera']}</span>
+              {r.href && <a href={r.href}>{r.href.replace(/^\//, '').replace(/\/$/, '').replace('/#', '#')}</a>}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+
+  <section id="work" class="sec frame" data-structure="asym" data-density="medium" aria-labelledby="h-work">
+    <SectionHead idx="02" title="Work" id="h-work">Four case studies. The rest is in the <a href="/archive/">archive</a></SectionHead>
+    <ol class="work__list" role="list">
+      {cases.map((c) => {
+        const wm = workMarks[c.slug];
+        return (
+          <li class="work__item grid12" data-org={c.org}>
+            <div class="work__fig">
+              <span class="fig" transition:name={`fig-${c.slug}`}>{c.anchor.fig}</span>
+              <span class="mono muted">{c.anchor.unit}</span>
+              {wm && (
+                <div class:list={['work__marks units', `work__marks--${wm.kind}`]} data-field-host>
+                  <canvas
+                    data-field
+                    data-count={wm.count}
+                    data-lit={wm.lit}
+                    data-pitch={wm.pitch}
+                    data-colour={c.org === 'aukera' ? '#c26e12' : '#398ad6'}
+                    role="img"
+                    aria-label={wm.label}
+                  ></canvas>
+                </div>
+              )}
+            </div>
+            <div class="work__body">
+              <p class="work__path"><span>{orgName[c.org]}, <time>{dateRange(c.dates)}</time></span></p>
+              <h3><a href={`/work/${c.slug}/`}>{c.title}</a></h3>
+              <p class="work__tldr">{c.tldr}</p>
+              <div class="work__pipe" aria-hidden="true">
+                <Pipeline slug={c.slug} variant="compact" />
+              </div>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  </section>
+
+  <Monument id="m-billing" {...monuments.billing} />
+
+  <section id="experience" class="sec frame" data-structure="index" data-density="medium" aria-labelledby="h-experience">
+    <SectionHead idx="03" title="Experience" id="h-experience">Reverse chronological</SectionHead>
+    <div
+      class="tenure mono"
+      style={`--months:${months.length}`}
+      role="img"
+      aria-label="Tenure by month. Reliance Retail from May 2024 to Feb 2026, starting as Data Science Intern from May to Aug 2024. Aukera Jewellery from Feb 2026 to Sep 2026."
+    >
+      {lanes.map((l) => (
+        <div class="tenure__lane" data-org={l.org}>
+          <span>{l.name}</span>
+          <div class="tenure__marks">
+            {months.map((m) => <i class={l.on(m) ? (l.intern?.(m) ? 'intern' : 'on') : ''}></i>)}
+          </div>
+        </div>
+      ))}
+      <div class="tenure__lane" aria-hidden="true">
+        <span class="muted">One mark per month</span>
+        <div class="tenure__axis">
+          {months.map((m, i) => <span>{m % 12 === 0 || i === 0 ? Math.floor(m / 12) : ''}</span>)}
+        </div>
+      </div>
+    </div>
+    <ol class="xp" role="list">
+      {experience.map((x) => (
+        <li class="xp__item grid12" data-org={x.org}>
+          <div class="xp__key mono">
+            <span data-nc>{x.n}</span>
+            <time>{x.dates}</time>
+            <span>{x.place}</span>
+          </div>
+          <div class="xp__body">
+            <h3>{x.name}</h3>
+            <p class="xp__role">{x.role}</p>
+            <div class="prose">{x.prose.map((p) => <p>{p}</p>)}</div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section id="capabilities" class="sec frame" data-structure="table" data-density="dense" aria-labelledby="h-capabilities">
+    <SectionHead idx="04" title="Capabilities" id="h-capabilities">Grouped as on the resume</SectionHead>
+    <table class="caps">
+      <caption class="sr-only">Capabilities by group, with evidence from the work above</caption>
+      <thead class="mono">
+        <tr><th scope="col">Group</th><th scope="col">Tools and methods</th><th scope="col">Related work</th></tr>
+      </thead>
+      <tbody>
+        {capabilities.map((c) => (
+          <tr data-org={c.org}>
+            <th scope="row">{c.group}</th>
+            <td>{c.items}</td>
+            <td class="caps__ev">{c.evidence}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <div class="edu grid12" data-org="general">
+      <div class="edu__block">
+        <h3>Education</h3>
+        <ul>
+          <li>{education.degree}</li>
+          <li class="muted">{education.school}, <time class="mono">{education.dates}</time></li>
+        </ul>
+      </div>
+      <div class="edu__block">
+        <h3>Certifications</h3>
+        <ul>
+          {education.certs.map((c) => <li>{c.name} <span class="muted">{c.issuer}</span></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="changelog" class="sec frame" data-structure="index" data-density="open" aria-labelledby="h-changelog">
+    <SectionHead idx="05" title="Changelog" id="h-changelog">Dated, newest first</SectionHead>
+    <ol class="log" role="list">
+      {changelog.map((e, i) => (
+        <li class:list={['log__item grid12', { 'log__item--now': i === 0 }]} data-org={e.org}>
+          <time class="log__date mono" datetime={e.iso}>{e.date}</time>
+          <span class="log__kind mono">{e.kind}</span>
+          <p class="log__text">{e.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section id="contact" class="sec frame" data-structure="asym" data-density="medium" aria-labelledby="h-contact">
+    <SectionHead idx="06" title="Contact" id="h-contact">{person.availability}</SectionHead>
+    <div class="contact grid12" data-org="general">
+      <div class="contact__lead">
+        <p class="mono muted">Email</p>
+        <a class="contact__email" href={`mailto:${person.email}`}>{person.email}</a>
+      </div>
+      <div class="contact__main">
+        <div class="contact__actions mono">
+          <button class="btn" type="button" data-copy={person.email} hidden>Copy email</button>
+          <a href={person.linkedin}>LinkedIn</a>
+          <a href={person.github}>GitHub</a>
+          <a href="/resume.pdf" download>Resume PDF, {person.resumeLabel}</a>
+        </div>
+        <p class="mono muted" data-copy-status aria-live="polite"></p>
+        <!-- DROP-IN SLOT (headshot): public/images/headshot.jpg, 960 x 1200 px, 4:5 portrait. Place an <img> here with width="240" height="300" alt="Sai Suseel Mohan Saride". -->
+      </div>
+      <form class="contact__form" action="https://api.web3forms.com/submit" method="POST" data-form data-email={person.email}>
+        <input type="hidden" name="access_key" value={accessKey} />
+        <input type="hidden" name="subject" value="Message from the portfolio site" />
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <p class="mono muted">All fields are required.</p>
+        <div class="field">
+          <label class="mono" for="f-name">Name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label class="mono" for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label class="mono" for="f-msg">Message</label>
+          <textarea id="f-msg" name="message" required></textarea>
+        </div>
+        <div><button class="btn mono" type="submit">Send message</button></div>
+        <p class="form__status mono" data-form-status aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Astro scopes these with :where(), which adds no specificity. Every rule that must beat a same-named
+     global.css rule therefore carries a second class (an ancestor or a sibling class), so it wins in any source order. */
+
+  /* Hero readout: Data and Result read as plain Switzer so the first screen says what was built; the labels stay mono. */
+  .hero__prose { align-items: baseline; }
+  .hero__prose dd { font-family: var(--sans); font-size: var(--fs-16); line-height: 1.35; }
+  /* The inset exists only where the loupe is drawn, so its sentence shows from 1024px up. */
+  .hero__inset { display: none; }
+  @media (min-width: 1024px) {
+    .hero__inset { display: inline; }
+    /* Wider tracks for the two prose cells so they wrap to two lines at most. */
+    .hero__fig .hero__readout { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.25fr) minmax(0, 0.8fr) minmax(0, 1.3fr); }
+  }
+
+  /* Work rows: a small mark field under the 9+ and 36.1% figures only. Hosts are sized by CSS, as in the ledger. */
+  .work__fig .work__marks { margin-top: 0.75rem; }
+  .work__fig .work__marks--count { height: 1.25rem; }
+  .work__fig .work__marks--rate { height: 6rem; }
+
+  /* Contact: the address is the peak of the lower page, on its own row; links and form sit beneath it.
+     Each clamp runs between two adjacent steps of the type scale: 20-28, 28-44, 44-72. */
+  .contact.grid12 { row-gap: 2.5rem; }
+  .contact__lead { grid-column: 1 / -1; min-width: 0; }
+  .contact__lead .contact__email { margin-top: 0.75rem; font-size: clamp(1.25rem, 7vw, 1.75rem); letter-spacing: -0.015em; }
+  .contact__main .contact__actions { margin-top: 0; }
+  @media (min-width: 480px) {
+    .contact__lead .contact__email { font-size: clamp(1.75rem, 7vw, 2.75rem); }
+  }
+  @media (min-width: 768px) {
+    .contact__lead .contact__email { font-size: clamp(2.75rem, 5.2vw, 4.5rem); }
+  }
+  @media (min-width: 1280px) {
+    .contact__lead .contact__email { letter-spacing: -0.035em; }
+  }
+</style>
+
+<script>
+  import '../scripts/field';
+</script>

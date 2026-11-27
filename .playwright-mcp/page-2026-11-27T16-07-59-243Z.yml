@@ -1,0 +1,1454 @@
+- generic [active] [ref=f1e1]:
+  - link "Skip to the guide" [ref=f1e2] [cursor=pointer]:
+    - /url: "#main"
+  - generic [ref=f1e3]:
+    - main [ref=f1e4]:
+      - heading "Publish your portfolio for free (GitHub Pages)" [level=1] [ref=f1e5]
+      - paragraph [ref=f1e6]:
+        - text: This guide takes you from a folder on your Windows 11 PC to a live website at
+        - strong [ref=f1e7]:
+          - link "https://saisuseelmohan2003.github.io" [ref=f1e8] [cursor=pointer]:
+            - /url: https://saisuseelmohan2003.github.io
+        - text: . It assumes you have never used Git or GitHub. Every step has a time estimate, the exact buttons to click, text you can copy, and a "You should now see" check so you know it worked.
+      - paragraph [ref=f1e9]:
+        - strong [ref=f1e10]: "Cost:"
+        - text: 0 rupees. The only optional paid thing is your own domain name (see the custom domain section near the end).
+      - paragraph [ref=f1e11]:
+        - strong [ref=f1e12]: "Time:"
+        - text: about 45 minutes the first time, most of it waiting for installs and GitHub. Later updates take about 5 minutes.
+      - paragraph [ref=f1e13]:
+        - text: An HTML copy of this guide,
+        - code [ref=f1e14]: PUBLISHING.html
+        - text: ", sits next to this file. Double-click it to open it in your browser. It has a"
+        - strong [ref=f1e15]: Copy
+        - text: button on every block of text you need to paste.
+      - paragraph [ref=f1e16]:
+        - text: If you are using this guide for a copy of the site under a different GitHub account, replace
+        - code [ref=f1e17]: saisuseelmohan2003
+        - text: ", the name, and the email address everywhere you see them."
+      - note [ref=f1e18]:
+        - paragraph [ref=f1e19]: Warning
+        - paragraph [ref=f1e20]:
+          - strong [ref=f1e21]: Everything you push (upload) to a public repository (your project's online home on GitHub) is public, and it stays public in the history.
+          - text: Anyone in the world can read every file, and deleting a file later does not remove it from earlier saves (commits). Copies can already exist in forks, caches and search engines. Never push passwords, access tokens, private notes, or files with private details. Step 7 checks exactly what will be uploaded before anything leaves your computer. Also note that
+          - code [ref=f1e22]: public/resume.pdf
+          - text: is meant to be public, and the PDF shows the phone number printed on it.
+      - heading "Contents" [level=2] [ref=f1e23]
+      - navigation "Contents" [ref=f1e24]:
+        - list [ref=f1e25]:
+          - listitem [ref=f1e26]:
+            - link "Words you will meet" [ref=f1e27] [cursor=pointer]:
+              - /url: "#words-you-will-meet"
+          - listitem [ref=f1e28]:
+            - 'link "Before you start: open a terminal in the project folder" [ref=f1e29] [cursor=pointer]':
+              - /url: "#before-you-start-open-a-terminal-in-the-project-folder"
+          - listitem [ref=f1e30]:
+            - link "Step 1. Install Git" [ref=f1e31] [cursor=pointer]:
+              - /url: "#step-1-install-git"
+          - listitem [ref=f1e32]:
+            - link "Step 2. Tell Git who you are" [ref=f1e33] [cursor=pointer]:
+              - /url: "#step-2-tell-git-who-you-are"
+          - listitem [ref=f1e34]:
+            - link "Step 3. Get the contact form key" [ref=f1e35] [cursor=pointer]:
+              - /url: "#step-3-get-the-contact-form-key"
+          - listitem [ref=f1e36]:
+            - link "Step 4. Create the empty repository on GitHub" [ref=f1e37] [cursor=pointer]:
+              - /url: "#step-4-create-the-empty-repository-on-github"
+          - listitem [ref=f1e38]:
+            - link "Step 5. Turn on GitHub Pages" [ref=f1e39] [cursor=pointer]:
+              - /url: "#step-5-turn-on-github-pages"
+          - listitem [ref=f1e40]:
+            - link "Step 6. Add the form key as a variable" [ref=f1e41] [cursor=pointer]:
+              - /url: "#step-6-add-the-form-key-as-a-variable"
+          - listitem [ref=f1e42]:
+            - link "Step 7. Check what will be uploaded" [ref=f1e43] [cursor=pointer]:
+              - /url: "#step-7-check-what-will-be-uploaded"
+          - listitem [ref=f1e44]:
+            - link "Step 8. Save and upload your files" [ref=f1e45] [cursor=pointer]:
+              - /url: "#step-8-save-and-upload-your-files"
+          - listitem [ref=f1e46]:
+            - link "Step 9. Watch GitHub build your site" [ref=f1e47] [cursor=pointer]:
+              - /url: "#step-9-watch-github-build-your-site"
+          - listitem [ref=f1e48]:
+            - link "Step 10. Check the live site" [ref=f1e49] [cursor=pointer]:
+              - /url: "#step-10-check-the-live-site"
+          - listitem [ref=f1e50]:
+            - link "Step 11. Share it" [ref=f1e51] [cursor=pointer]:
+              - /url: "#step-11-share-it"
+          - listitem [ref=f1e52]:
+            - link "Updating the site later" [ref=f1e53] [cursor=pointer]:
+              - /url: "#updating-the-site-later"
+          - listitem [ref=f1e54]:
+            - link "Update your resume" [ref=f1e55] [cursor=pointer]:
+              - /url: "#update-your-resume"
+          - listitem [ref=f1e56]:
+            - link "Preview on your own computer" [ref=f1e57] [cursor=pointer]:
+              - /url: "#preview-on-your-own-computer"
+          - listitem [ref=f1e58]:
+            - link "Take the site down (unpublish)" [ref=f1e59] [cursor=pointer]:
+              - /url: "#take-the-site-down-unpublish"
+          - listitem [ref=f1e60]:
+            - 'link "Optional: your own domain" [ref=f1e61] [cursor=pointer]':
+              - /url: "#optional-your-own-domain"
+          - listitem [ref=f1e62]:
+            - link "If something goes wrong" [ref=f1e63] [cursor=pointer]:
+              - /url: "#if-something-goes-wrong"
+          - listitem [ref=f1e64]:
+            - link "Fonts and credits" [ref=f1e65] [cursor=pointer]:
+              - /url: "#fonts-and-credits"
+      - heading "Words you will meet" [level=2] [ref=f1e66]
+      - table [ref=f1e68]:
+        - rowgroup [ref=f1e69]:
+          - row [ref=f1e70]:
+            - columnheader "Word" [ref=f1e71]
+            - columnheader "Plain meaning" [ref=f1e72]
+        - rowgroup [ref=f1e73]:
+          - row [ref=f1e74]:
+            - rowheader "Terminal" [ref=f1e75]
+            - cell "A window where you type commands instead of clicking. On Windows 11 yours is PowerShell." [ref=f1e76]
+          - row [ref=f1e77]:
+            - rowheader "Git" [ref=f1e78]
+            - cell "A free program that records every version of your files, so nothing is lost." [ref=f1e79]
+          - row [ref=f1e80]:
+            - rowheader "Repository (repo)" [ref=f1e81]
+            - cell "Your project folder plus its recorded history. GitHub keeps a copy online." [ref=f1e82]
+          - row [ref=f1e83]:
+            - rowheader "Commit" [ref=f1e84]
+            - cell "One saved snapshot of the project, with a name, a date and a short message." [ref=f1e85]
+          - row [ref=f1e86]:
+            - rowheader "Push" [ref=f1e87]
+            - cell "Upload your commits from your PC to the repository on GitHub." [ref=f1e88]
+          - row [ref=f1e89]:
+            - rowheader "Branch" [ref=f1e90]
+            - cell [ref=f1e91]:
+              - text: One line of history. Yours is called
+              - code [ref=f1e92]: main
+              - text: ", and GitHub publishes from it."
+          - row [ref=f1e93]:
+            - rowheader "GitHub Actions" [ref=f1e94]
+            - cell "GitHub's free robot. When you push, it builds your site for you." [ref=f1e95]
+          - row [ref=f1e96]:
+            - rowheader "GitHub Pages" [ref=f1e97]
+            - cell "GitHub's free web hosting. It serves the site that Actions built." [ref=f1e98]
+          - row [ref=f1e99]:
+            - rowheader "Variable" [ref=f1e100]
+            - cell "A named setting stored on GitHub. Yours holds the contact form key." [ref=f1e101]
+      - 'heading "Before you start: open a terminal in the project folder" [level=2] [ref=f1e102]'
+      - paragraph [ref=f1e103]:
+        - strong [ref=f1e104]: "Time:"
+        - text: 2 minutes.
+      - paragraph [ref=f1e105]:
+        - text: You need a free GitHub account. If you do not have one, sign up at
+        - link "https://github.com/signup" [ref=f1e106] [cursor=pointer]:
+          - /url: https://github.com/signup
+        - text: and confirm the email GitHub sends you. This guide assumes the username
+        - code [ref=f1e107]: saisuseelmohan2003
+        - text: .
+      - paragraph [ref=f1e108]:
+        - text: A
+        - strong [ref=f1e109]: terminal
+        - text: is a window where you type commands. You will use it for every command in this guide. It must be opened inside the project folder, the one that contains
+        - code [ref=f1e110]: package.json
+        - text: and the
+        - code [ref=f1e111]: src
+        - text: folder.
+      - list [ref=f1e112]:
+        - listitem [ref=f1e113]: Open the project folder in File Explorer.
+        - listitem [ref=f1e114]: Click once on the address bar at the top of the window (where the folder path is shown). The path turns into editable text.
+        - listitem [ref=f1e115]:
+          - text: Type
+          - code [ref=f1e116]: powershell
+          - text: and press
+          - strong [ref=f1e117]: Enter
+          - text: .
+      - paragraph [ref=f1e118]:
+        - text: A window opens with a prompt that starts with
+        - code [ref=f1e119]: PS
+        - text: "and ends with the folder path. You are in the right place. Another way: right-click an empty area inside the folder and choose"
+        - strong [ref=f1e120]: Open in Terminal
+        - text: (on some PCs it is under
+        - strong [ref=f1e121]: Show more options
+        - text: ).
+      - paragraph [ref=f1e122]:
+        - text: To run a command, copy it from this guide, click in the terminal window, paste with
+        - strong [ref=f1e123]: Ctrl+V
+        - text: or a right-click, and press
+        - strong [ref=f1e124]: Enter
+        - text: . Do not copy the
+        - code [ref=f1e125]: PS C:\...>
+        - text: prompt itself. If Windows warns that you are pasting several lines, choose
+        - strong [ref=f1e126]: Paste anyway
+        - text: . Lines run one after another.
+      - paragraph [ref=f1e127]: "Check that you are in the right folder:"
+      - figure [ref=f1e128]:
+        - generic [ref=f1e129]:
+          - generic [ref=f1e130]: "Command: copy it, then paste it into PowerShell"
+          - button "Copy this block" [ref=f1e131] [cursor=pointer]: Copy
+        - code [ref=f1e133]: dir package.json
+      - paragraph [ref=f1e134]:
+        - strong [ref=f1e135]: "You should now see:"
+        - text: a small table with one row named
+        - code [ref=f1e136]: package.json
+        - text: .
+      - figure [ref=f1e137]:
+        - generic [ref=f1e138]:
+          - generic [ref=f1e139]: What you should see (an example, do not paste it)
+          - button "Copy this block" [ref=f1e140] [cursor=pointer]: Copy
+        - code [ref=f1e142]: "Directory: C:\\...\\sai-site Mode LastWriteTime Length Name ---- ------------- ------ ---- -a---- 27-11-2026 10:00 538 package.json"
+      - paragraph [ref=f1e143]:
+        - text: If you see
+        - code [ref=f1e144]: Cannot find path ... because it does not exist
+        - text: ", you opened the wrong folder. Close the window and try again from the folder that contains"
+        - code [ref=f1e145]: package.json
+        - text: .
+      - heading "Step 1. Install Git" [level=2] [ref=f1e146]
+      - paragraph [ref=f1e147]:
+        - strong [ref=f1e148]: "Time:"
+        - text: 5 to 10 minutes.
+      - paragraph [ref=f1e149]:
+        - strong [ref=f1e150]: Git
+        - text: "is the free program that records your project's history and uploads it to GitHub. Check whether it is already installed:"
+      - figure [ref=f1e151]:
+        - generic [ref=f1e152]:
+          - generic [ref=f1e153]: "Command: copy it, then paste it into PowerShell"
+          - button "Copy this block" [ref=f1e154] [cursor=pointer]: Copy
+        - code [ref=f1e156]: git --version
+      - paragraph [ref=f1e157]:
+        - text: If that prints
+        - code [ref=f1e158]: git version 2.
+        - text: and more numbers, skip to the checkpoint. If it says
+        - code [ref=f1e159]: git
+        - text: "is not recognized, install it:"
+      - figure [ref=f1e160]:
+        - generic [ref=f1e161]:
+          - generic [ref=f1e162]: "Command: copy it, then paste it into PowerShell"
+          - button "Copy this block" [ref=f1e163] [cursor=pointer]: Copy
+        - code [ref=f1e165]: winget install --id Git.Git -e --source winget --accept-source-agreements --accept-package-agreements
+      - paragraph [ref=f1e166]:
+        - text: Windows may ask "Do you want to allow this app to make changes?". Click
+        - strong [ref=f1e167]: "Yes"
+        - text: . If
+        - code [ref=f1e168]: winget
+        - text: is not recognized, download
+        - strong [ref=f1e169]: Git for Windows
+        - text: from
+        - link "https://git-scm.com/download/win" [ref=f1e170] [cursor=pointer]:
+          - /url: https://git-scm.com/download/win
+        - text: instead, run it, and click
+        - strong [ref=f1e171]: Next
+        - text: on every screen. The defaults are fine.
+      - paragraph [ref=f1e172]:
+        - text: Now
+        - strong [ref=f1e173]: close the terminal window and open a new one
+        - text: "(see the section above). Windows only finds newly installed programs in a new window. Then run:"
+      - figure [ref=f1e174]:
+        - generic [ref=f1e175]:
+          - generic [ref=f1e176]: "Command: copy it, then paste it into PowerShell"
+          - button "Copy this block" [ref=f1e177] [cursor=pointer]: Copy
+        - code [ref=f1e179]: git --version
+      - paragraph [ref=f1e180]:
+        - strong [ref=f1e181]: "You should now see:"
+        - text: one line like the one below. Your numbers may differ.
+      - figure [ref=f1e182]:
+        - generic [ref=f1e183]:
+          - generic [ref=f1e184]: What you should see (an example, do not paste it)
+          - button "Copy this block" [ref=f1e185] [cursor=pointer]: Copy
+        - code [ref=f1e187]: git version 2.56.1.windows.1
+      - 'heading "Optional: install Node.js (only to preview the site on your PC)" [level=3] [ref=f1e188]'
+      - paragraph [ref=f1e189]:
+        - text: Skip this unless you want to preview the site before publishing. GitHub builds the site for you, so publishing does not need Node.js on your PC.
+        - strong [ref=f1e190]: Node.js
+        - text: is the program that builds the site. GitHub builds it with Node 24, and that is the version the site was tested on.
+      - figure [ref=f1e191]:
+        - generic [ref=f1e192]:
+          - generic [ref=f1e193]: "Command: copy it, then paste it into PowerShell"
+          - button "Copy this block" [ref=f1e194] [cursor=pointer]: Copy
+        - code [ref=f1e196]: winget install --id OpenJS.NodeJS.LTS -e --source winget --accept-source-agreements --accept-package-agreements
+      - paragraph [ref=f1e197]: "Close the terminal, open a new one, then run:"
+      - figure [ref=f1e198]:
+        - generic [ref=f1e199]:
+          - generic [ref=f1e200]: "Command: copy it, then paste it into PowerShell"
+          - button "Copy this block" [ref=f1e201] [cursor=pointer]: Copy
+        - code [ref=f1e203]: node --version npm.cmd --version
+      - paragraph [ref=f1e204]:
+        - strong [ref=f1e205]: "You should now see:"
+        - text: two lines, each a version number. The first starts with
+        - code [ref=f1e206]: v
+        - text: . If a newer long-term-support version of Node causes trouble in the preview, install Node 24 from
+        - link "https://nodejs.org/en/download" [ref=f1e207] [cursor=pointer]:
+          - /url: https://nodejs.org/en/download
+        - text: instead.
+      - paragraph [ref=f1e208]:
+        - text: In Windows PowerShell, always type
+        - code [ref=f1e209]: npm.cmd
+        - text: instead of
+        - code [ref=f1e210]: npm
+        - text: . Plain
+        - code [ref=f1e211]: npm
+        - text: can stop with "running scripts is disabled on this system".
+      - heading "Step 2. Tell Git who you are" [level=2] [ref=f1e212]
+      - paragraph [ref=f1e213]:
+        - strong [ref=f1e214]: "Time:"
+        - text: 3 minutes.
+      - paragraph [ref=f1e215]: Git stamps every commit with a name and an email address. Without them your first commit fails with "Author identity unknown". On a public repository that name and email become public in every commit, forever.
+      - paragraph [ref=f1e216]:
+        - text: GitHub gives you a private "noreply" address, so your real inbox stays hidden. Yours is
+        - code [ref=f1e217]: 130822524+saisuseelmohan2003@users.noreply.github.com
+        - text: ". First make GitHub protect it:"
+      - list [ref=f1e218]:
+        - listitem [ref=f1e219]:
+          - text: "On"
+          - link "https://github.com" [ref=f1e220] [cursor=pointer]:
+            - /url: https://github.com
+          - text: ", click your profile picture (top right), then"
+          - strong [ref=f1e221]: Settings
+          - text: .
+        - listitem [ref=f1e222]:
+          - text: In the left sidebar, under
+          - strong [ref=f1e223]: Access
+          - text: ", click"
+          - strong [ref=f1e224]: Emails
+          - text: .
+        - listitem [ref=f1e225]:
+          - text: Tick
+          - strong [ref=f1e226]: Keep my email addresses private
+          - text: .
+        - listitem [ref=f1e227]:
+          - text: Tick
+          - strong [ref=f1e228]: Block command line pushes that expose my email
+          - text: .
+        - listitem [ref=f1e229]: Check that the noreply address shown on that page matches the one above.
+      - paragraph [ref=f1e230]:
+        - strong [ref=f1e231]: "You should now see:"
+        - text: both boxes ticked, and your noreply address on the page.
+      - paragraph [ref=f1e232]: "Now tell Git. Run these two lines:"
+      - figure [ref=f1e233]:
+        - generic [ref=f1e234]:
+          - generic [ref=f1e235]: "Command: copy it, then paste it into PowerShell"
+          - button "Copy this block" [ref=f1e236] [cursor=pointer]: Copy
+        - code [ref=f1e238]: git config --global user.name "Sai Suseel Mohan Saride" git config --global user.email "130822524+saisuseelmohan2003@users.noreply.github.com"
+      - paragraph [ref=f1e239]: "Check them:"
+      - figure [ref=f1e240]:
+        - generic [ref=f1e241]:
+          - generic [ref=f1e242]: "Command: copy it, then paste it into PowerShell"
+          - button "Copy this block" [ref=f1e243] [cursor=pointer]: Copy
+        - code [ref=f1e245]: git config --global --list git config user.email
+      - paragraph [ref=f1e246]:
+        - strong [ref=f1e247]: "You should now see:"
+        - text: the first command lists at least these two lines (you may see others too). The second prints the email on its own line.
+      - figure [ref=f1e248]:
+        - generic [ref=f1e249]:
+          - generic [ref=f1e250]: What you should see (an example, do not paste it)
+          - button "Copy this block" [ref=f1e251] [cursor=pointer]: Copy
+        - code [ref=f1e253]: user.name=Sai Suseel Mohan Saride user.email=130822524+saisuseelmohan2003@users.noreply.github.com 130822524+saisuseelmohan2003@users.noreply.github.com
+      - heading "Step 3. Get the contact form key" [level=2] [ref=f1e254]
+      - paragraph [ref=f1e255]:
+        - strong [ref=f1e256]: "Time:"
+        - text: 3 minutes.
+      - paragraph [ref=f1e257]:
+        - text: The contact form on your site sends messages through a free service called Web3Forms. It needs an
+        - strong [ref=f1e258]: access key
+        - text: . Without one, the form tells visitors to email you instead.
+      - list [ref=f1e259]:
+        - listitem [ref=f1e260]:
+          - text: Go to
+          - link "https://web3forms.com" [ref=f1e261] [cursor=pointer]:
+            - /url: https://web3forms.com
+          - text: .
+        - listitem [ref=f1e262]:
+          - text: Find
+          - strong [ref=f1e263]: Create your Access Key
+          - text: ", type"
+          - code [ref=f1e264]: saisuseelmohan@gmail.com
+          - text: ", and click the button to create the key."
+        - listitem [ref=f1e265]:
+          - text: Open the Gmail inbox for that address and find the email from Web3Forms. If it is not in your inbox after a few minutes, check
+          - strong [ref=f1e266]: Spam
+          - text: .
+        - listitem [ref=f1e267]:
+          - text: Copy the
+          - strong [ref=f1e268]: access key
+          - text: ": a long code made of letters, digits and dashes. Paste it into Notepad for now. Do not save it inside the project folder."
+      - paragraph [ref=f1e269]:
+        - strong [ref=f1e270]: "You should now see:"
+        - text: the key in Notepad. Visitor messages will arrive at
+        - code [ref=f1e271]: saisuseelmohan@gmail.com
+        - text: . If Web3Forms asks you to confirm anything, follow the instructions in its email.
+      - paragraph [ref=f1e272]: "Good to know:"
+      - list [ref=f1e273]:
+        - listitem [ref=f1e274]: The key is public by design. It ends up in your website's code, and anyone can read it. All it does is let someone send a message to your inbox, not read it. Locking a key to one website is a paid Web3Forms feature, so skip it.
+        - listitem [ref=f1e275]:
+          - text: The free plan allows a limited number of messages each month (currently 250). Check
+          - link "https://web3forms.com/pricing" [ref=f1e276] [cursor=pointer]:
+            - /url: https://web3forms.com/pricing
+          - text: for today's number.
+        - listitem [ref=f1e277]: You can skip this step. The form then shows a message asking visitors to email you directly. Add the key later with Step 6, then re-run the deploy (see the troubleshooting table).
+      - heading "Step 4. Create the empty repository on GitHub" [level=2] [ref=f1e278]
+      - paragraph [ref=f1e279]:
+        - strong [ref=f1e280]: "Time:"
+        - text: 3 minutes.
+      - paragraph [ref=f1e281]:
+        - text: A
+        - strong [ref=f1e282]: repository
+        - text: (repo) is your project plus its history. This step creates an empty one on GitHub.
+      - list [ref=f1e283]:
+        - listitem [ref=f1e284]:
+          - text: Sign in at
+          - link "https://github.com" [ref=f1e285] [cursor=pointer]:
+            - /url: https://github.com
+          - text: .
+        - listitem [ref=f1e286]:
+          - text: Click the
+          - strong [ref=f1e287]: +
+          - text: icon at the top right (its tooltip says "Create something new"), then
+          - strong [ref=f1e288]: New repository
+          - text: . You can also go straight to
+          - link "https://github.com/new" [ref=f1e289] [cursor=pointer]:
+            - /url: https://github.com/new
+          - text: .
+        - listitem [ref=f1e290]:
+          - strong [ref=f1e291]: "Owner:"
+          - code [ref=f1e292]: saisuseelmohan2003
+          - text: .
+        - listitem [ref=f1e293]:
+          - strong [ref=f1e294]: "Repository name:"
+          - text: type exactly
+          - code [ref=f1e295]: saisuseelmohan2003.github.io
+          - text: ", all lowercase. A repository named"
+          - code [ref=f1e296]: <username>.github.io
+          - text: is the one GitHub publishes at
+          - code [ref=f1e297]: https://<username>.github.io
+          - text: . Any other name publishes at a sub-path and breaks this site's links.
+        - listitem [ref=f1e298]:
+          - strong [ref=f1e299]: "Visibility:"
+          - text: choose
+          - strong [ref=f1e300]: Public
+          - text: . On the free plan, GitHub Pages only works for public repositories.
+        - listitem [ref=f1e301]:
+          - text: Leave
+          - strong [ref=f1e302]: Add README
+          - text: switched
+          - strong [ref=f1e303]: "Off"
+          - text: . Also leave the
+          - strong [ref=f1e304]: .gitignore
+          - text: and
+          - strong [ref=f1e305]: license
+          - text: menus on "No". The repository must be completely empty, because this folder already has its own
+          - code [ref=f1e306]: README.md
+          - text: .
+        - listitem [ref=f1e307]:
+          - text: Click
+          - strong [ref=f1e308]: Create repository
+          - text: .
+      - paragraph [ref=f1e309]:
+        - strong [ref=f1e310]: "You should now see:"
+        - text: a page titled
+        - code [ref=f1e311]: saisuseelmohan2003/saisuseelmohan2003.github.io
+        - text: "with a \"Quick setup\" box showing this address, and no list of files:"
+      - figure [ref=f1e312]:
+        - generic [ref=f1e313]:
+          - generic [ref=f1e314]: What you should see (an example, do not paste it)
+          - button "Copy this block" [ref=f1e315] [cursor=pointer]: Copy
+        - code [ref=f1e317]: https://github.com/saisuseelmohan2003/saisuseelmohan2003.github.io.git
+      - paragraph [ref=f1e318]: GitHub changes its layout from time to time. If a label differs slightly, look for the closest match.
+      - heading "Step 5. Turn on GitHub Pages" [level=2] [ref=f1e319]
+      - paragraph [ref=f1e320]:
+        - strong [ref=f1e321]: "Time:"
+        - text: 1 minute.
+      - paragraph [ref=f1e322]:
+        - strong [ref=f1e323]: GitHub Pages
+        - text: is GitHub's free web hosting. Tell it that your own workflow (GitHub Actions) will deliver the site.
+      - list [ref=f1e324]:
+        - listitem [ref=f1e325]:
+          - text: In your repository, click the
+          - strong [ref=f1e326]: Settings
+          - text: tab near the top. If you cannot see it, open the
+          - strong [ref=f1e327]: ...
+          - text: menu and click
+          - strong [ref=f1e328]: Settings
+          - text: .
+        - listitem [ref=f1e329]:
+          - text: In the left sidebar, under
+          - strong [ref=f1e330]: Code, planning, and automation
+          - text: ", click"
+          - strong [ref=f1e331]: Pages
+          - text: .
+        - listitem [ref=f1e332]:
+          - text: Under
+          - strong [ref=f1e333]: Build and deployment
+          - text: ", find"
+          - strong [ref=f1e334]: Source
+          - text: and choose
+          - strong [ref=f1e335]: GitHub Actions
+          - text: .
+        - listitem [ref=f1e336]:
+          - text: GitHub may show cards for suggested workflows such as Jekyll or Static HTML. Ignore them. Do not click
+          - strong [ref=f1e337]: Configure
+          - text: ", because the project already has its own workflow in"
+          - code [ref=f1e338]: .github/workflows/deploy.yml
+          - text: .
+      - paragraph [ref=f1e339]:
+        - strong [ref=f1e340]: "You should now see:"
+        - strong [ref=f1e341]: Source
+        - text: set to
+        - strong [ref=f1e342]: GitHub Actions
+        - text: . There is no live-site message yet. It appears after the first successful deploy.
+      - heading "Step 6. Add the form key as a variable" [level=2] [ref=f1e343]
+      - paragraph [ref=f1e344]:
+        - strong [ref=f1e345]: "Time:"
+        - text: 2 minutes. Skip this step if you skipped Step 3.
+      - paragraph [ref=f1e346]:
+        - text: A
+        - strong [ref=f1e347]: variable
+        - text: is a named setting stored on GitHub. The build reads yours to put the form key into the site. Add it now, before your first upload, so the first build already has the key.
+      - list [ref=f1e348]:
+        - listitem [ref=f1e349]:
+          - text: In your repository, click
+          - strong [ref=f1e350]: Settings
+          - text: .
+        - listitem [ref=f1e351]:
+          - text: In the left sidebar, under
+          - strong [ref=f1e352]: Security
+          - text: ", click"
+          - strong [ref=f1e353]: Secrets and variables
+          - text: ", then"
+          - strong [ref=f1e354]: Actions
+          - text: .
+        - listitem [ref=f1e355]:
+          - text: Click the
+          - strong [ref=f1e356]: Variables
+          - text: tab.
+        - listitem [ref=f1e357]:
+          - text: Click
+          - strong [ref=f1e358]: New repository variable
+          - text: .
+        - listitem [ref=f1e359]:
+          - strong [ref=f1e360]: "Name:"
+          - code [ref=f1e361]: WEB3FORMS_KEY
+          - text: (capital letters, exactly like this).
+        - listitem [ref=f1e362]:
+          - strong [ref=f1e363]: "Value:"
+          - text: paste the key from Step 3.
+        - listitem [ref=f1e364]:
+          - text: Click
+          - strong [ref=f1e365]: Add variable
+          - text: .
+      - paragraph [ref=f1e366]: You use a variable and not a secret because the key is public by design.
+      - paragraph [ref=f1e367]:
+        - strong [ref=f1e368]: "You should now see:"
+        - text: on the
+        - strong [ref=f1e369]: Variables
+        - text: tab, a table of repository variables with one row named
+        - code [ref=f1e370]: WEB3FORMS_KEY
+        - text: .
+      - heading "Step 7. Check what will be uploaded" [level=2] [ref=f1e371]
+      - paragraph [ref=f1e372]:
+        - strong [ref=f1e373]: "Time:"
+        - text: 3 minutes.
+      - note [ref=f1e374]:
+        - paragraph [ref=f1e375]: Warning
+        - paragraph [ref=f1e376]:
+          - strong [ref=f1e377]: Do this check before your first upload, and again whenever you add new kinds of files.
+          - text: Once something is pushed, it is public and stays in the history. A file that is not in your project folder cannot leak. A file that is in the folder but not listed in
+          - code [ref=f1e378]: .gitignore
+          - text: will be uploaded.
+      - paragraph [ref=f1e379]:
+        - text: Open a terminal in the project folder. First turn the folder into a Git repository and name the branch
+        - code [ref=f1e380]: main
+        - text: ":"
+      - figure [ref=f1e381]:
+        - generic [ref=f1e382]:
+          - generic [ref=f1e383]: "Command: copy it, then paste it into PowerShell"
+          - button "Copy this block" [ref=f1e384] [cursor=pointer]: Copy
+        - code [ref=f1e386]: git init git branch -M main
+      - paragraph [ref=f1e387]:
+        - strong [ref=f1e388]: "You should now see:"
+        - text: the first command prints one of these. A paragraph of
+        - code [ref=f1e389]: "hint:"
+        - text: lines about the name
+        - code [ref=f1e390]: master
+        - text: may follow the first. It is harmless.
+      - figure [ref=f1e391]:
+        - generic [ref=f1e392]:
+          - generic [ref=f1e393]: What you should see (an example, do not paste it)
+          - button "Copy this block" [ref=f1e394] [cursor=pointer]: Copy
+        - code [ref=f1e396]: Initialized empty Git repository in C:/.../sai-site/.git/ Reinitialized existing Git repository in C:/.../sai-site/.git/
+      - paragraph [ref=f1e397]:
+        - text: The second command prints nothing. A
+        - strong [ref=f1e398]: branch
+        - text: is one line of history, and GitHub publishes from
+        - code [ref=f1e399]: main
+        - text: .
+      - paragraph [ref=f1e400]:
+        - text: Now list what Git would upload.
+        - code [ref=f1e401]: "-n"
+        - text: "means dry run: nothing is changed, it only shows what would happen."
+      - figure [ref=f1e402]:
+        - generic [ref=f1e403]:
+          - generic [ref=f1e404]: "Command: copy it, then paste it into PowerShell"
+          - button "Copy this block" [ref=f1e405] [cursor=pointer]: Copy
+        - code [ref=f1e407]: git add -n .
+      - paragraph [ref=f1e408]:
+        - strong [ref=f1e409]: "You should now see:"
+        - text: one line per file, each like
+        - code [ref=f1e410]: add 'src/pages/index.astro'
+        - text: ". These must be in the list:"
+      - list [ref=f1e411]:
+        - listitem [ref=f1e412]:
+          - code [ref=f1e413]: .github/workflows/deploy.yml
+          - text: ","
+          - code [ref=f1e414]: .gitignore
+          - text: ","
+          - code [ref=f1e415]: package.json
+          - text: ","
+          - code [ref=f1e416]: package-lock.json
+          - text: ","
+          - code [ref=f1e417]: astro.config.mjs
+        - listitem [ref=f1e418]:
+          - code [ref=f1e419]: README.md
+          - text: ","
+          - code [ref=f1e420]: PUBLISHING.md
+          - text: ","
+          - code [ref=f1e421]: PUBLISHING.html
+        - listitem [ref=f1e422]:
+          - code [ref=f1e423]: public/resume.pdf
+        - listitem [ref=f1e424]:
+          - code [ref=f1e425]: scripts/fetch-fonts.mjs
+        - listitem [ref=f1e426]:
+          - text: many files under
+          - code [ref=f1e427]: src/
+      - paragraph [ref=f1e428]:
+        - text: If this prints nothing, a commit already exists, so every file is already saved. Run
+        - code [ref=f1e429]: git ls-files
+        - text: instead, which lists the same files without the
+        - code [ref=f1e430]: add
+        - text: prefix.
+      - paragraph [ref=f1e431]:
+        - text: "None of these may appear:"
+        - code [ref=f1e432]: .claude
+        - text: ","
+        - code [ref=f1e433]: .mcp.json
+        - text: ", any"
+        - code [ref=f1e434]: .env
+        - text: file,
+        - code [ref=f1e435]: CONTENT.md
+        - text: (or other project notes such as
+        - code [ref=f1e436]: CLAUDE.md
+        - text: ","
+        - code [ref=f1e437]: DESIGN.md
+        - text: ), the
+        - code [ref=f1e438]: qa
+        - text: folder,
+        - code [ref=f1e439]: node_modules
+        - text: ","
+        - code [ref=f1e440]: dist
+        - text: ", and"
+        - strong [ref=f1e441]: any Switzer font file
+        - text: (anything with
+        - code [ref=f1e442]: switzer
+        - text: "in its name). Let the computer check this for you. This command looks at every file that is saved or would be saved, so it works whether or not a commit exists:"
+      - figure [ref=f1e443]:
+        - generic [ref=f1e444]:
+          - generic [ref=f1e445]: "Command: copy it, then paste it into PowerShell"
+          - button "Copy this block" [ref=f1e446] [cursor=pointer]: Copy
+        - code [ref=f1e448]: "$bad = git ls-files --cached --others --exclude-standard | Select-String -Pattern \"switzer|\\.claude|\\.mcp|\\.env|\\.handoff|CLAUDE\\.md|CONTENT\\.md|DESIGN\\.md|RUBRIC|SCORECARD|node_modules|qa/|dist/\" | ForEach-Object { $_.Line } if ($bad) { $bad; \"STOP: the lines above must not be uploaded.\" } else { \"OK: nothing private is listed.\" }"
+      - paragraph [ref=f1e449]:
+        - strong [ref=f1e450]: "You should now see:"
+        - code [ref=f1e451]: "OK: nothing private is listed."
+        - text: If you see
+        - code [ref=f1e452]: STOP
+        - text: instead, the lines above it name the files that would be uploaded. Do not continue. Open
+        - code [ref=f1e453]: .gitignore
+        - text: in Notepad, add the name of each offending file on a new line (add a
+        - code [ref=f1e454]: /
+        - text: after a folder name), and save. If the file was never saved in a commit, run the check again until it says
+        - code [ref=f1e455]: OK
+        - text: . If it was already saved in a commit, adding it to
+        - code [ref=f1e456]: .gitignore
+        - text: "is not enough: use \"Make one clean commit before you push\" in the troubleshooting section, then run the check again."
+      - paragraph [ref=f1e457]: "Now see what Git ignores:"
+      - figure [ref=f1e458]:
+        - generic [ref=f1e459]:
+          - generic [ref=f1e460]: "Command: copy it, then paste it into PowerShell"
+          - button "Copy this block" [ref=f1e461] [cursor=pointer]: Copy
+        - code [ref=f1e463]: git status --ignored --short
+      - paragraph [ref=f1e464]:
+        - strong [ref=f1e465]: "You should now see:"
+        - text: two groups of lines. Lines starting with
+        - code [ref=f1e466]: "??"
+        - text: are new files that will be uploaded. Lines starting with
+        - code [ref=f1e467]: "!!"
+        - text: are ignored and stay on your computer. Your list will differ a little from this shortened example. If a commit already exists, the
+        - code [ref=f1e468]: "??"
+        - text: group may be empty or shorter, because those files are already saved. Only the
+        - code [ref=f1e469]: "!!"
+        - text: group matters then.
+      - figure [ref=f1e470]:
+        - generic [ref=f1e471]:
+          - generic [ref=f1e472]: What you should see (an example, do not paste it)
+          - button "Copy this block" [ref=f1e473] [cursor=pointer]: Copy
+        - code [ref=f1e475]: "?? .github/ ?? .gitignore ?? PUBLISHING.html ?? PUBLISHING.md ?? README.md ?? astro.config.mjs ?? package-lock.json ?? package.json ?? public/ ?? scripts/ ?? src/ ?? tsconfig.json !! .claude/ !! .env.example !! .mcp.json !! CONTENT.md !! dist/ !! node_modules/ !! public/fonts/switzer-var.woff2 !! qa/ !! src/assets/fonts-ttf/Switzer-Medium.otf !! src/assets/fonts-ttf/Switzer-Regular.otf !! src/assets/fonts-ttf/Switzer-Semibold.otf"
+      - paragraph [ref=f1e476]:
+        - text: "Rules for reading it: every private name you have (such as"
+        - code [ref=f1e477]: .claude/
+        - text: ","
+        - code [ref=f1e478]: .mcp.json
+        - text: ","
+        - code [ref=f1e479]: CONTENT.md
+        - text: ","
+        - code [ref=f1e480]: qa/
+        - text: ","
+        - code [ref=f1e481]: node_modules/
+        - text: ) must be on a
+        - code [ref=f1e482]: "!!"
+        - text: line, never on a
+        - code [ref=f1e483]: "??"
+        - text: line. Switzer font files show up as
+        - code [ref=f1e484]: "!!"
+        - text: only after the first build, because they are downloaded on your PC and not stored in the repository. Do not hunt for them if they are missing.
+      - heading "Step 8. Save and upload your files" [level=2] [ref=f1e485]
+      - paragraph [ref=f1e486]:
+        - strong [ref=f1e487]: "Time:"
+        - text: 5 minutes.
+      - paragraph [ref=f1e488]:
+        - text: This step saves a snapshot (a
+        - strong [ref=f1e489]: commit
+        - text: ) and uploads it (a
+        - strong [ref=f1e490]: push
+        - text: ) to GitHub. The first upload also signs you in.
+      - heading "8a. Stage and commit" [level=3] [ref=f1e491]
+      - paragraph [ref=f1e492]:
+        - text: To
+        - strong [ref=f1e493]: stage
+        - text: files means to pick them for the next snapshot. This stages everything that Step 7 showed with
+        - code [ref=f1e494]: "??"
+        - text: ":"
+      - figure [ref=f1e495]:
+        - generic [ref=f1e496]:
+          - generic [ref=f1e497]: "Command: copy it, then paste it into PowerShell"
+          - button "Copy this block" [ref=f1e498] [cursor=pointer]: Copy
+        - code [ref=f1e500]: git add .
+      - paragraph [ref=f1e501]:
+        - strong [ref=f1e502]: "You should now see:"
+        - text: possibly many lines like the one below, or nothing at all. They are harmless. They only say that Windows and Git use different line endings, and Git handles that for you.
+      - figure [ref=f1e503]:
+        - generic [ref=f1e504]:
+          - generic [ref=f1e505]: What you should see (an example, do not paste it)
+          - button "Copy this block" [ref=f1e506] [cursor=pointer]: Copy
+        - code [ref=f1e508]: "warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it"
+      - paragraph [ref=f1e509]: "Now save the snapshot:"
+      - figure [ref=f1e510]:
+        - generic [ref=f1e511]:
+          - generic [ref=f1e512]: "Command: copy it, then paste it into PowerShell"
+          - button "Copy this block" [ref=f1e513] [cursor=pointer]: Copy
+        - code [ref=f1e515]: git commit -m "Launch portfolio"
+      - paragraph [ref=f1e516]:
+        - strong [ref=f1e517]: "You should now see:"
+        - text: a line starting with
+        - code [ref=f1e518]: "[main (root-commit)"
+        - text: "and ending with the commit message, followed by a count of files:"
+      - figure [ref=f1e519]:
+        - generic [ref=f1e520]:
+          - generic [ref=f1e521]: What you should see (an example, do not paste it)
+          - button "Copy this block" [ref=f1e522] [cursor=pointer]: Copy
+        - code [ref=f1e524]: "[main (root-commit) 4ab8d0a] Launch portfolio 43 files changed, 11235 insertions(+)"
+      - paragraph [ref=f1e525]:
+        - text: The code after
+        - code [ref=f1e526]: root-commit
+        - text: and the numbers will be different. A list of
+        - code [ref=f1e527]: create mode
+        - text: "lines follows, one per file. Two other results are possible:"
+      - list [ref=f1e528]:
+        - listitem [ref=f1e529]:
+          - code [ref=f1e530]: Author identity unknown
+          - text: means Step 2 was skipped. Do Step 2, then run the commit again.
+        - listitem [ref=f1e531]:
+          - code [ref=f1e532]: nothing to commit, working tree clean
+          - text: means a commit already exists. That is fine. Carry on.
+      - paragraph [ref=f1e533]: "Check that the commit carries your noreply address, not a private one:"
+      - figure [ref=f1e534]:
+        - generic [ref=f1e535]:
+          - generic [ref=f1e536]: "Command: copy it, then paste it into PowerShell"
+          - button "Copy this block" [ref=f1e537] [cursor=pointer]: Copy
+        - code [ref=f1e539]: git log --format="%an <%ae>"
+      - paragraph [ref=f1e540]:
+        - strong [ref=f1e541]: "You should now see:"
+        - text: one line per commit, all like this one. If any line shows another email, fix it with "Make one clean commit before you push" in the troubleshooting section before you continue.
+      - figure [ref=f1e542]:
+        - generic [ref=f1e543]:
+          - generic [ref=f1e544]: What you should see (an example, do not paste it)
+          - button "Copy this block" [ref=f1e545] [cursor=pointer]: Copy
+        - code [ref=f1e547]: Sai Suseel Mohan Saride <130822524+saisuseelmohan2003@users.noreply.github.com>
+      - heading "8b. Connect to GitHub" [level=3] [ref=f1e548]
+      - paragraph [ref=f1e549]:
+        - code [ref=f1e550]: origin
+        - text: "is the nickname Git uses for your repository on GitHub. This command prints nothing:"
+      - figure [ref=f1e551]:
+        - generic [ref=f1e552]:
+          - generic [ref=f1e553]: "Command: copy it, then paste it into PowerShell"
+          - button "Copy this block" [ref=f1e554] [cursor=pointer]: Copy
+        - code [ref=f1e556]: git remote add origin https://github.com/saisuseelmohan2003/saisuseelmohan2003.github.io.git
+      - paragraph [ref=f1e557]:
+        - text: If it says
+        - code [ref=f1e558]: "error: remote origin already exists"
+        - text: ", run this instead:"
+      - figure [ref=f1e559]:
+        - generic [ref=f1e560]:
+          - generic [ref=f1e561]: "Command: copy it, then paste it into PowerShell"
+          - button "Copy this block" [ref=f1e562] [cursor=pointer]: Copy
+        - code [ref=f1e564]: git remote set-url origin https://github.com/saisuseelmohan2003/saisuseelmohan2003.github.io.git
+      - paragraph [ref=f1e565]: "Check it:"
+      - figure [ref=f1e566]:
+        - generic [ref=f1e567]:
+          - generic [ref=f1e568]: "Command: copy it, then paste it into PowerShell"
+          - button "Copy this block" [ref=f1e569] [cursor=pointer]: Copy
+        - code [ref=f1e571]: git remote -v
+      - paragraph [ref=f1e572]:
+        - strong [ref=f1e573]: "You should now see:"
+        - text: two lines, ending in
+        - code [ref=f1e574]: (fetch)
+        - text: and
+        - code [ref=f1e575]: (push)
+        - text: ", with the address of your repository."
+      - heading "8c. Push" [level=3] [ref=f1e576]
+      - figure [ref=f1e577]:
+        - generic [ref=f1e578]:
+          - generic [ref=f1e579]: "Command: copy it, then paste it into PowerShell"
+          - button "Copy this block" [ref=f1e580] [cursor=pointer]: Copy
+        - code [ref=f1e582]: git push -u origin main
+      - paragraph [ref=f1e583]: "The first time, you have to sign in. Three screens appear one after another. Their wording can differ a little between Git versions:"
+      - list [ref=f1e584]:
+        - listitem [ref=f1e585]:
+          - strong [ref=f1e586]: A small window
+          - text: ", probably titled \"Connect to GitHub\", opens (look in the taskbar if you do not see it). Click"
+          - strong [ref=f1e587]: Sign in with your browser
+          - text: .
+        - listitem [ref=f1e588]:
+          - strong [ref=f1e589]: Your browser opens
+          - text: on github.com. Sign in with your GitHub username and password and the 2-factor code if you use one. GitHub then asks you to authorize Git Credential Manager. Click
+          - strong [ref=f1e590]: Authorize
+          - text: .
+        - listitem [ref=f1e591]:
+          - strong [ref=f1e592]: A page says sign-in worked
+          - text: and you can close the tab. Go back to the terminal, which carries on by itself.
+      - paragraph [ref=f1e593]: Windows remembers you, so later pushes do not ask again.
+      - paragraph [ref=f1e594]:
+        - strong [ref=f1e595]: "You should now see:"
+        - text: "progress lines, ending with these two (the middle lines and the numbers will differ):"
+      - figure [ref=f1e596]:
+        - generic [ref=f1e597]:
+          - generic [ref=f1e598]: What you should see (an example, do not paste it)
+          - button "Copy this block" [ref=f1e599] [cursor=pointer]: Copy
+        - code [ref=f1e601]: To https://github.com/saisuseelmohan2003/saisuseelmohan2003.github.io.git * [new branch] main -> main branch 'main' set up to track 'origin/main'.
+      - paragraph [ref=f1e602]: Refresh your repository page on github.com. It now lists your files.
+      - 'heading "If the sign-in window does not work: use a personal access token" [level=3] [ref=f1e603]'
+      - paragraph [ref=f1e604]:
+        - text: If no window appears, or you see
+        - code [ref=f1e605]: Authentication failed
+        - text: ", use a"
+        - strong [ref=f1e606]: personal access token
+        - text: . It is a long password made just for Git.
+      - list [ref=f1e607]:
+        - listitem [ref=f1e608]:
+          - text: On github.com, click your profile picture, then
+          - strong [ref=f1e609]: Settings
+          - text: .
+        - listitem [ref=f1e610]:
+          - text: At the bottom of the left sidebar, click
+          - strong [ref=f1e611]: Developer settings
+          - text: .
+        - listitem [ref=f1e612]:
+          - text: Click
+          - strong [ref=f1e613]: Personal access tokens
+          - text: ", then"
+          - strong [ref=f1e614]: Tokens (classic)
+          - text: .
+        - listitem [ref=f1e615]:
+          - text: Click
+          - strong [ref=f1e616]: Generate new token
+          - text: ", then"
+          - strong [ref=f1e617]: Generate new token (classic)
+          - text: .
+        - listitem [ref=f1e618]:
+          - strong [ref=f1e619]: "Note:"
+          - code [ref=f1e620]: publish portfolio
+          - text: .
+          - strong [ref=f1e621]: "Expiration:"
+          - text: 30 days.
+        - listitem [ref=f1e622]:
+          - text: Tick
+          - strong [ref=f1e623]: repo
+          - text: and also
+          - strong [ref=f1e624]: workflow
+          - text: . The project contains a workflow file, and GitHub refuses to accept it without the
+          - code [ref=f1e625]: workflow
+          - text: permission.
+        - listitem [ref=f1e626]:
+          - text: Click
+          - strong [ref=f1e627]: Generate token
+          - text: and copy the token now. GitHub shows it only once.
+        - listitem [ref=f1e628]:
+          - text: Run
+          - code [ref=f1e629]: git push -u origin main
+          - text: again. The sign-in window may come back. If it offers a
+          - strong [ref=f1e630]: Token
+          - text: "option, choose it and paste the token. Otherwise Git asks in the terminal: when it asks for"
+          - strong [ref=f1e631]: Username
+          - text: ", type"
+          - code [ref=f1e632]: saisuseelmohan2003
+          - text: . When it asks for
+          - strong [ref=f1e633]: Password
+          - text: ", paste the token and press"
+          - strong [ref=f1e634]: Enter
+          - text: . Nothing appears while you paste. That is normal.
+      - paragraph [ref=f1e635]: Treat the token like a password. Never put it in a file in the project. After your site is live, delete the token on the same page.
+      - heading "Step 9. Watch GitHub build your site" [level=2] [ref=f1e636]
+      - paragraph [ref=f1e637]:
+        - strong [ref=f1e638]: "Time:"
+        - text: 3 minutes, sometimes up to 10.
+      - list [ref=f1e639]:
+        - listitem [ref=f1e640]:
+          - text: In your repository on github.com, click the
+          - strong [ref=f1e641]: Actions
+          - text: tab.
+        - listitem [ref=f1e642]:
+          - text: Click the top run of the workflow
+          - strong [ref=f1e643]: Deploy to GitHub Pages
+          - text: . Each run is named after its commit message, so yours is called
+          - strong [ref=f1e644]: Launch portfolio
+          - text: if you made the commit in Step 8.
+        - listitem [ref=f1e645]: Wait. A yellow dot turns into a green tick. The first run installs the tools, downloads the Switzer font from Fontshare, builds the site, and then publishes it.
+      - paragraph [ref=f1e646]:
+        - strong [ref=f1e647]: "You should now see:"
+        - text: a green tick on the run, with two finished jobs,
+        - strong [ref=f1e648]: build
+        - text: and
+        - strong [ref=f1e649]: deploy
+        - text: . In the
+        - strong [ref=f1e650]: deploy
+        - text: job there is a link,
+        - code [ref=f1e651]: https://saisuseelmohan2003.github.io/
+        - text: . If you skipped Step 6, the run also shows a yellow warning titled
+        - strong [ref=f1e652]: Contact form not connected
+        - text: . That is expected until you add the key.
+      - paragraph [ref=f1e653]: If the run is red, do not panic. See "If something goes wrong". The most common cause is fixed with one click.
+      - heading "Step 10. Check the live site" [level=2] [ref=f1e654]
+      - paragraph [ref=f1e655]:
+        - strong [ref=f1e656]: "Time:"
+        - text: 5 minutes.
+      - paragraph [ref=f1e657]:
+        - text: Open
+        - link "https://saisuseelmohan2003.github.io" [ref=f1e658] [cursor=pointer]:
+          - /url: https://saisuseelmohan2003.github.io
+        - text: ". GitHub can take up to 10 minutes after the green tick to serve it. Check:"
+      - list [ref=f1e659]:
+        - listitem [ref=f1e660]: The home page, all four case studies and the archive page load.
+        - listitem [ref=f1e661]:
+          - text: Press
+          - strong [ref=f1e662]: Ctrl+K
+          - text: and the command palette opens.
+        - listitem [ref=f1e663]:
+          - code [ref=f1e664]: /resume.pdf
+          - text: "opens your resume. Look at the PDF: it shows the phone number printed on it, and so does every copy that people download."
+        - listitem [ref=f1e665]:
+          - text: Send a test message through the contact form. A confirmation starting with "Sent" appears under the form. Within a minute or two the message arrives at
+          - code [ref=f1e666]: saisuseelmohan@gmail.com
+          - text: . Check
+          - strong [ref=f1e667]: Spam
+          - text: if it does not.
+      - paragraph [ref=f1e668]:
+        - strong [ref=f1e669]: "You should now see:"
+        - text: every item above working. If the page looks old or broken, press
+        - strong [ref=f1e670]: Ctrl+Shift+R
+        - text: to reload it without the cache.
+      - heading "Step 11. Share it" [level=2] [ref=f1e671]
+      - paragraph [ref=f1e672]:
+        - strong [ref=f1e673]: "Time:"
+        - text: 5 minutes.
+      - list [ref=f1e674]:
+        - listitem [ref=f1e675]:
+          - text: Put the link in your LinkedIn
+          - strong [ref=f1e676]: Featured
+          - text: section and under
+          - strong [ref=f1e677]: Contact info
+          - text: ","
+          - strong [ref=f1e678]: Website
+          - text: .
+        - listitem [ref=f1e679]: Add it to your resume header and your GitHub profile.
+        - listitem [ref=f1e680]:
+          - text: Paste the link into
+          - link "https://www.opengraph.xyz" [ref=f1e681] [cursor=pointer]:
+            - /url: https://www.opengraph.xyz
+          - text: to see the preview image people get when they share your link. Social sites cache previews, so a new image can take a while to appear.
+      - paragraph [ref=f1e682]:
+        - strong [ref=f1e683]: "You should now see:"
+        - text: your site's name and preview image on the opengraph.xyz result page.
+      - heading "Updating the site later" [level=2] [ref=f1e684]
+      - paragraph [ref=f1e685]:
+        - strong [ref=f1e686]: "Time:"
+        - text: 5 minutes each time.
+      - paragraph [ref=f1e687]:
+        - text: "All your text and numbers live in one file:"
+        - code [ref=f1e688]: src/data/site.ts
+        - text: ". Open it in Notepad or any editor, change the text, and save. Then open a terminal in the project folder and run these three lines, one at a time:"
+      - figure [ref=f1e689]:
+        - generic [ref=f1e690]:
+          - generic [ref=f1e691]: "Command: copy it, then paste it into PowerShell"
+          - button "Copy this block" [ref=f1e692] [cursor=pointer]: Copy
+        - code [ref=f1e694]: git add . git commit -m "Update copy" git push
+      - paragraph [ref=f1e695]:
+        - strong [ref=f1e696]: "You should now see:"
+        - text: the last command ends with a line like
+        - code [ref=f1e697]: main -> main
+        - text: . In the
+        - strong [ref=f1e698]: Actions
+        - text: tab, a new run starts and turns green in about 3 minutes. Then your change is live. Reload with
+        - strong [ref=f1e699]: Ctrl+Shift+R
+        - text: .
+      - paragraph [ref=f1e700]:
+        - text: If you edited a file on github.com, run
+        - code [ref=f1e701]: git pull --rebase origin main
+        - text: before
+        - code [ref=f1e702]: git push
+        - text: . If you added the form key (Step 6) after the first deploy, open the
+        - strong [ref=f1e703]: Actions
+        - text: tab, click the latest run, and click
+        - strong [ref=f1e704]: Re-run all jobs
+        - text: .
+      - heading "Update your resume" [level=2] [ref=f1e705]
+      - paragraph [ref=f1e706]:
+        - strong [ref=f1e707]: "Time:"
+        - text: 5 minutes.
+      - list [ref=f1e708]:
+        - listitem [ref=f1e709]:
+          - text: Export your new resume as a PDF and copy it into the
+          - code [ref=f1e710]: public
+          - text: folder of the project. Replace the old file. The new file must be named exactly
+          - code [ref=f1e711]: resume.pdf
+          - text: .
+        - listitem [ref=f1e712]:
+          - text: Open
+          - code [ref=f1e713]: src/data/site.ts
+          - text: ", search for"
+          - code [ref=f1e714]: Updated
+          - text: ", and change the month and year (it appears in more than one place)."
+        - listitem [ref=f1e715]: Remember that the PDF shows the phone number printed on it, and that it is public. Remove the number from the PDF first if you do not want it public. Old versions of the file stay in the repository history.
+        - listitem [ref=f1e716]: Run the three lines from "Updating the site later".
+      - paragraph [ref=f1e717]:
+        - strong [ref=f1e718]: "You should now see:"
+        - code [ref=f1e719]: git status --short
+        - text: lists
+        - code [ref=f1e720]: M public/resume.pdf
+        - text: before you commit, and the live
+        - code [ref=f1e721]: /resume.pdf
+        - text: shows the new file after the deploy.
+      - heading "Preview on your own computer" [level=2] [ref=f1e722]
+      - paragraph [ref=f1e723]:
+        - strong [ref=f1e724]: "Time:"
+        - text: 10 minutes the first time. Needs Node.js from Step 1.
+      - paragraph [ref=f1e725]: "This shows the site on your PC before you publish. Open a terminal in the project folder and run these lines one at a time:"
+      - figure [ref=f1e726]:
+        - generic [ref=f1e727]:
+          - generic [ref=f1e728]: "Command: copy it, then paste it into PowerShell"
+          - button "Copy this block" [ref=f1e729] [cursor=pointer]: Copy
+        - code [ref=f1e731]: npm.cmd ci npm.cmd run build npm.cmd run dev
+      - paragraph [ref=f1e732]:
+        - code [ref=f1e733]: npm ci
+        - text: installs the libraries the site needs into a
+        - code [ref=f1e734]: node_modules
+        - text: folder. Git ignores that folder.
+        - code [ref=f1e735]: npm run build
+        - text: builds the site. It first downloads the Switzer font from Fontshare automatically, so the first build needs an internet connection. Later builds skip the download.
+        - code [ref=f1e736]: npm run dev
+        - text: starts the preview.
+      - paragraph [ref=f1e737]:
+        - strong [ref=f1e738]: "You should now see:"
+        - text: a line with a local address, probably
+        - code [ref=f1e739]: http://localhost:4321/
+        - text: . Open it in your browser. To stop the preview, click in the terminal and press
+        - strong [ref=f1e740]: Ctrl+C
+        - text: .
+      - heading "Take the site down (unpublish)" [level=2] [ref=f1e741]
+      - paragraph [ref=f1e742]:
+        - strong [ref=f1e743]: "Time:"
+        - text: 3 minutes.
+      - paragraph [ref=f1e744]: Pick one.
+      - paragraph [ref=f1e745]:
+        - strong [ref=f1e746]: "Option A: take the site offline and keep the repository."
+      - list [ref=f1e747]:
+        - listitem [ref=f1e748]:
+          - text: In the repository, click
+          - strong [ref=f1e749]: Settings
+          - text: ", then"
+          - strong [ref=f1e750]: Pages
+          - text: .
+        - listitem [ref=f1e751]:
+          - text: Next to
+          - strong [ref=f1e752]: Your site is live at
+          - text: ", click the three dots, then"
+          - strong [ref=f1e753]: Unpublish site
+          - text: .
+        - listitem [ref=f1e754]:
+          - text: Stop the next push from putting it back. Click the
+          - strong [ref=f1e755]: Actions
+          - text: tab, choose
+          - strong [ref=f1e756]: Deploy to GitHub Pages
+          - text: in the left list, open the
+          - strong [ref=f1e757]: ...
+          - text: menu at the top right, and click
+          - strong [ref=f1e758]: Disable workflow
+          - text: .
+      - paragraph [ref=f1e759]:
+        - text: To bring the site back, click
+        - strong [ref=f1e760]: Enable workflow
+        - text: ", then"
+        - strong [ref=f1e761]: Run workflow
+        - text: .
+      - paragraph [ref=f1e762]:
+        - strong [ref=f1e763]: "Option B: make the repository private."
+        - text: Click
+        - strong [ref=f1e764]: Settings
+        - text: ", then"
+        - strong [ref=f1e765]: General
+        - text: . Scroll to the
+        - strong [ref=f1e766]: Danger Zone
+        - text: at the bottom, click
+        - strong [ref=f1e767]: Change repository visibility
+        - text: ", and choose private. On the free plan GitHub Pages only serves public repositories, so the site stops being served."
+      - paragraph [ref=f1e768]:
+        - strong [ref=f1e769]: "Option C: delete the repository."
+        - text: In
+        - strong [ref=f1e770]: Settings
+        - text: ","
+        - strong [ref=f1e771]: General
+        - text: ","
+        - strong [ref=f1e772]: Danger Zone
+        - text: ", click"
+        - strong [ref=f1e773]: Delete this repository
+        - text: and type its name to confirm. This cannot be undone.
+      - note [ref=f1e774]:
+        - paragraph [ref=f1e775]: Warning
+        - paragraph [ref=f1e776]:
+          - strong [ref=f1e777]: Taking a site down does not take back what was already public.
+          - text: Search engines, web archives and anyone who copied or forked the repository may still have it. If you pushed a password or key by mistake, treat it as leaked and change it.
+      - 'heading "Optional: your own domain" [level=2] [ref=f1e778]'
+      - paragraph [ref=f1e779]:
+        - strong [ref=f1e780]: "Time:"
+        - text: 30 minutes of work, then up to 24 hours of waiting.
+      - paragraph [ref=f1e781]:
+        - text: A
+        - code [ref=f1e782]: .in
+        - text: or
+        - code [ref=f1e783]: .com
+        - text: name costs roughly 500 to 900 rupees a year. That is an estimate. Prices differ by seller and year, and renewals often cost more. It is the only paid thing here, and you can skip it. Your free address keeps working either way.
+      - paragraph [ref=f1e784]:
+        - strong [ref=f1e785]: 1. Buy the domain
+        - text: from a seller of your choice.
+      - paragraph [ref=f1e786]:
+        - strong [ref=f1e787]: 2. Verify the domain first.
+        - text: This stops anyone else from claiming it on GitHub. On github.com click your profile picture, then
+        - strong [ref=f1e788]: Settings
+        - text: ", then"
+        - strong [ref=f1e789]: Pages
+        - text: in the left sidebar. Click
+        - strong [ref=f1e790]: Add a domain
+        - text: ", type your domain, and click"
+        - strong [ref=f1e791]: Add domain
+        - text: . GitHub shows a DNS TXT record to create. Open your seller's DNS settings and create it. Its name looks like
+        - code [ref=f1e792]: _github-pages-challenge-saisuseelmohan2003
+        - text: followed by your domain. After a few minutes (up to 24 hours), return to this page, click the three dots next to the domain, then
+        - strong [ref=f1e793]: Continue verifying
+        - text: ", then"
+        - strong [ref=f1e794]: Verify
+        - text: . Keep the TXT record.
+      - paragraph [ref=f1e795]:
+        - strong [ref=f1e796]: 3. Add the domain to the repository.
+        - text: Open the repository, then
+        - strong [ref=f1e797]: Settings
+        - text: ","
+        - strong [ref=f1e798]: Pages
+        - text: . Under
+        - strong [ref=f1e799]: Custom domain
+        - text: ", type your domain and click"
+        - strong [ref=f1e800]: Save
+        - text: . Because you publish with Actions, GitHub adds no
+        - code [ref=f1e801]: CNAME
+        - text: file. That is normal.
+      - paragraph [ref=f1e802]:
+        - strong [ref=f1e803]: 4. Set the DNS records
+        - text: at your seller. Remove any default records they added for the same name. For a bare domain such as
+        - code [ref=f1e804]: example.com
+        - text: ", create four"
+        - strong [ref=f1e805]: A
+        - text: records with the host
+        - code [ref=f1e806]: "@"
+        - text: ", one for each of these addresses:"
+      - figure [ref=f1e807]:
+        - generic [ref=f1e808]:
+          - generic [ref=f1e809]: Values to copy
+          - button "Copy this block" [ref=f1e810] [cursor=pointer]: Copy
+        - code [ref=f1e812]: 185.199.108.153 185.199.109.153 185.199.110.153 185.199.111.153
+      - paragraph [ref=f1e813]:
+        - text: For
+        - code [ref=f1e814]: www
+        - text: ", create one"
+        - strong [ref=f1e815]: CNAME
+        - text: record with host
+        - code [ref=f1e816]: www
+        - text: and value
+        - code [ref=f1e817]: saisuseelmohan2003.github.io
+        - text: . Do not add the repository name or
+        - code [ref=f1e818]: https://
+        - text: . Do not create wildcard records.
+      - paragraph [ref=f1e819]:
+        - strong [ref=f1e820]: 5. Wait.
+        - text: DNS changes can take up to 24 hours. Open
+        - strong [ref=f1e821]: Settings
+        - text: ","
+        - strong [ref=f1e822]: Pages
+        - text: again and wait for the domain check to pass.
+      - paragraph [ref=f1e823]:
+        - strong [ref=f1e824]: 6. Turn on HTTPS.
+        - text: Tick
+        - strong [ref=f1e825]: Enforce HTTPS
+        - text: . It can stay greyed out for up to 24 hours after the DNS records are right.
+      - paragraph [ref=f1e826]:
+        - strong [ref=f1e827]: 7. Tell the site its new address.
+        - text: Open
+        - code [ref=f1e828]: astro.config.mjs
+        - text: ", change the"
+        - code [ref=f1e829]: site
+        - text: value from
+        - code [ref=f1e830]: https://saisuseelmohan2003.github.io
+        - text: to your new address (with
+        - code [ref=f1e831]: https://
+        - text: ), save, then run the three lines from "Updating the site later". This fixes the canonical links, the sitemap and the share previews.
+      - paragraph [ref=f1e832]:
+        - strong [ref=f1e833]: "You should now see:"
+        - text: your domain opening the site over
+        - code [ref=f1e834]: https://
+        - text: ", with a padlock."
+      - heading "If something goes wrong" [level=2] [ref=f1e835]
+      - table [ref=f1e837]:
+        - rowgroup [ref=f1e838]:
+          - row [ref=f1e839]:
+            - columnheader "What you see" [ref=f1e840]
+            - columnheader "What it means and the fix" [ref=f1e841]
+        - rowgroup [ref=f1e842]:
+          - row [ref=f1e843]:
+            - rowheader "The first run in Actions is red and the deploy job fails with a message about Pages, a 404, or \"Failed to create deployment\"" [ref=f1e844]:
+              - text: The first run in
+              - strong [ref=f1e845]: Actions
+              - text: is red and the
+              - strong [ref=f1e846]: deploy
+              - text: job fails with a message about Pages, a 404, or "Failed to create deployment"
+            - cell [ref=f1e847]:
+              - text: Pages was not switched to
+              - strong [ref=f1e848]: GitHub Actions
+              - text: before the first run. Do Step 5. Then open
+              - strong [ref=f1e849]: Actions
+              - text: ", click the red run, and click"
+              - strong [ref=f1e850]: Re-run all jobs
+              - text: .
+          - row [ref=f1e851]:
+            - rowheader "The build job is red at the npm run build step with a message about Switzer or Fontshare" [ref=f1e852]:
+              - text: The
+              - strong [ref=f1e853]: build
+              - text: job is red at the
+              - code [ref=f1e854]: npm run build
+              - text: step with a message about Switzer or Fontshare
+            - cell [ref=f1e855]:
+              - text: GitHub could not download the font. Wait a few minutes and click
+              - strong [ref=f1e856]: Re-run all jobs
+              - text: . If it keeps failing, the message says what to do.
+          - row [ref=f1e857]:
+            - rowheader "The build job is red somewhere else" [ref=f1e858]:
+              - text: The
+              - strong [ref=f1e859]: build
+              - text: job is red somewhere else
+            - cell "Click the red step, read the last lines, and copy them when you ask for help." [ref=f1e860]
+          - row [ref=f1e861]:
+            - rowheader "Your address shows a 404" [ref=f1e862]
+            - cell [ref=f1e863]:
+              - text: The repository name must be exactly
+              - code [ref=f1e864]: saisuseelmohan2003.github.io
+              - text: .
+              - strong [ref=f1e865]: Source
+              - text: must be
+              - strong [ref=f1e866]: GitHub Actions
+              - text: . Wait up to 10 minutes after the first green tick.
+          - row [ref=f1e867]:
+            - rowheader "The site shows old content" [ref=f1e868]
+            - cell [ref=f1e869]:
+              - text: Press
+              - strong [ref=f1e870]: Ctrl+Shift+R
+              - text: . Check that the latest run in
+              - strong [ref=f1e871]: Actions
+              - text: is green.
+          - row [ref=f1e872]:
+            - rowheader "The form says \"The form is not connected yet\", or the run shows a yellow Contact form not connected warning" [ref=f1e873]:
+              - text: The form says "The form is not connected yet", or the run shows a yellow
+              - strong [ref=f1e874]: Contact form not connected
+              - text: warning
+            - cell [ref=f1e875]:
+              - text: The variable is missing or misspelled. It must be named exactly
+              - code [ref=f1e876]: WEB3FORMS_KEY
+              - text: . Fix it (Step 6), then
+              - strong [ref=f1e877]: Actions
+              - text: ", latest run,"
+              - strong [ref=f1e878]: Re-run all jobs
+              - text: .
+          - row [ref=f1e879]:
+            - rowheader "The form says \"Not sent\"" [ref=f1e880]
+            - cell "Check the key in Step 6. Check Web3Forms for the monthly limit. Turn off ad blockers for the site." [ref=f1e881]
+          - row [ref=f1e882]:
+            - rowheader "Author identity unknown on git commit" [ref=f1e883]:
+              - code [ref=f1e884]: Author identity unknown
+              - text: "on"
+              - code [ref=f1e885]: git commit
+            - cell "Do Step 2, then run the commit again." [ref=f1e886]
+          - row [ref=f1e887]:
+            - 'rowheader "fatal: unable to auto-detect email address" [ref=f1e888]':
+              - code [ref=f1e889]: "fatal: unable to auto-detect email address"
+            - 'cell "Same cause as above: do Step 2." [ref=f1e890]'
+          - row [ref=f1e891]:
+            - rowheader "The first git push says ! [rejected] main -> main (fetch first)" [ref=f1e892]:
+              - text: The first
+              - code [ref=f1e893]: git push
+              - text: says
+              - code [ref=f1e894]: "! [rejected] main -> main (fetch first)"
+            - cell [ref=f1e895]:
+              - text: The repository was created with
+              - strong [ref=f1e896]: Add README
+              - text: switched on, so it is not empty. Delete it (
+              - strong [ref=f1e897]: Settings
+              - text: ","
+              - strong [ref=f1e898]: General
+              - text: ","
+              - strong [ref=f1e899]: Danger Zone
+              - text: ","
+              - strong [ref=f1e900]: Delete this repository
+              - text: ), create it again with
+              - strong [ref=f1e901]: Add README
+              - text: Off (Step 4), then run
+              - code [ref=f1e902]: git push -u origin main
+              - text: again.
+          - row [ref=f1e903]:
+            - rowheader "A later git push is rejected" [ref=f1e904]:
+              - text: A later
+              - code [ref=f1e905]: git push
+              - text: is rejected
+            - cell [ref=f1e906]:
+              - text: Something changed on GitHub that you do not have. Run
+              - code [ref=f1e907]: git pull --rebase origin main
+              - text: ", then"
+              - code [ref=f1e908]: git push
+              - text: .
+          - row [ref=f1e909]:
+            - 'rowheader "error: remote origin already exists" [ref=f1e910]':
+              - code [ref=f1e911]: "error: remote origin already exists"
+            - cell [ref=f1e912]:
+              - text: Run
+              - code [ref=f1e913]: git remote set-url origin https://github.com/saisuseelmohan2003/saisuseelmohan2003.github.io.git
+              - text: .
+          - row [ref=f1e914]:
+            - rowheader "GitHub says the repository name already exists on your account" [ref=f1e915]
+            - cell [ref=f1e916]:
+              - text: You created it earlier. Open
+              - link "https://github.com/saisuseelmohan2003/saisuseelmohan2003.github.io" [ref=f1e917] [cursor=pointer]:
+                - /url: https://github.com/saisuseelmohan2003/saisuseelmohan2003.github.io
+              - text: . If it is empty, use it and skip Step 4. If it has files you do not want, delete it (
+              - strong [ref=f1e918]: Settings
+              - text: ","
+              - strong [ref=f1e919]: General
+              - text: ","
+              - strong [ref=f1e920]: Danger Zone
+              - text: ") and create it again. Do not pick another name: the site would be served at a sub-path and its links would break."
+          - row [ref=f1e921]:
+            - 'rowheader "remote: Permission to ... denied, Authentication failed, or a 403" [ref=f1e922]':
+              - code [ref=f1e923]: "remote: Permission to ... denied"
+              - text: ","
+              - code [ref=f1e924]: Authentication failed
+              - text: ", or a 403"
+            - cell [ref=f1e925]:
+              - text: The wrong account is signed in, or the token lacks permission. Open
+              - strong [ref=f1e926]: Credential Manager
+              - text: from the Start menu, choose
+              - strong [ref=f1e927]: Windows Credentials
+              - text: ", remove the entries that start with"
+              - code [ref=f1e928]: git:https://github.com
+              - text: ", and push again."
+          - row [ref=f1e929]:
+            - rowheader "refusing to allow a Personal Access Token to create or update workflow ... without workflow scope" [ref=f1e930]:
+              - code [ref=f1e931]: refusing to allow a Personal Access Token to create or update workflow ... without workflow scope
+            - cell [ref=f1e932]:
+              - text: Your token lacks the
+              - strong [ref=f1e933]: workflow
+              - text: permission. Create a new token with both
+              - strong [ref=f1e934]: repo
+              - text: and
+              - strong [ref=f1e935]: workflow
+              - text: ticked (Step 8c).
+          - row [ref=f1e936]:
+            - 'rowheader "GH007: Your push would publish a private email address" [ref=f1e937]':
+              - code [ref=f1e938]: "GH007: Your push would publish a private email address"
+            - cell "A commit carries a private email. Do Step 2, then \"Make one clean commit before you push\" below." [ref=f1e939]
+          - row [ref=f1e940]:
+            - rowheader "git is not recognized" [ref=f1e941]:
+              - code [ref=f1e942]: git
+              - text: is not recognized
+            - cell "Close the terminal and open a new one. If it still fails, redo Step 1." [ref=f1e943]
+          - row [ref=f1e944]:
+            - rowheader "npm says \"running scripts is disabled on this system\"" [ref=f1e945]:
+              - code [ref=f1e946]: npm
+              - text: says "running scripts is disabled on this system"
+            - cell [ref=f1e947]:
+              - text: Type
+              - code [ref=f1e948]: npm.cmd
+              - text: instead of
+              - code [ref=f1e949]: npm
+              - text: .
+          - row [ref=f1e950]:
+            - rowheader "A wall of LF will be replaced by CRLF warnings" [ref=f1e951]:
+              - text: A wall of
+              - code [ref=f1e952]: LF will be replaced by CRLF
+              - text: warnings
+            - cell "Harmless. It is about Windows line endings. Ignore it." [ref=f1e953]
+          - row [ref=f1e954]:
+            - rowheader "Enforce HTTPS is greyed out" [ref=f1e955]:
+              - strong [ref=f1e956]: Enforce HTTPS
+              - text: is greyed out
+            - cell "Wait. It can take up to 24 hours after the DNS records are correct." [ref=f1e957]
+      - heading "Make one clean commit before you push" [level=3] [ref=f1e958]
+      - paragraph [ref=f1e959]:
+        - text: Use this only before your first successful push. Use it when a commit has the wrong author email, when a private file was already saved in a commit, or when you want a single tidy commit. It throws away your local commit history (not your files), then saves every allowed file again as one commit, using your Step 2 identity and the current
+        - code [ref=f1e960]: .gitignore
+        - text: ":"
+      - figure [ref=f1e961]:
+        - generic [ref=f1e962]:
+          - generic [ref=f1e963]: "Command: copy it, then paste it into PowerShell"
+          - button "Copy this block" [ref=f1e964] [cursor=pointer]: Copy
+        - code [ref=f1e966]: git update-ref -d refs/heads/main git rm -r -f --cached -q . git add . git commit -m "Launch portfolio"
+      - paragraph [ref=f1e967]:
+        - text: Then run
+        - code [ref=f1e968]: git log --format="%an <%ae>"
+        - text: and check that it shows one line with your noreply address. Run the check from Step 7 again too. If the wrong email is already on GitHub, it stays in the public history. The simplest cure is to do Step 2, delete the repository, create it again (Step 4), and push the clean commit.
+      - heading "Fonts and credits" [level=2] [ref=f1e969]
+      - paragraph [ref=f1e970]: The site uses two fonts. Neither needs any action from you.
+      - list [ref=f1e971]:
+        - listitem [ref=f1e972]:
+          - strong [ref=f1e973]: Switzer
+          - text: by Indian Type Foundry, distributed free by Fontshare under the ITF Free Font License (
+          - link "https://www.fontshare.com/fonts/switzer" [ref=f1e974] [cursor=pointer]:
+            - /url: https://www.fontshare.com/fonts/switzer
+          - text: ). Its licence does not allow publishing the font files in a public repository, so this repository does not contain them. The build downloads them from Fontshare automatically and checks them. That is why your first local
+          - code [ref=f1e975]: npm run build
+          - text: needs internet. If the download fails, the build stops with a message that says what to do. Never commit the Switzer files.
+        - listitem [ref=f1e976]:
+          - strong [ref=f1e977]: Commit Mono
+          - text: by Eigil Nikolajsen, under the SIL Open Font License 1.1. The licence text is in
+          - code [ref=f1e978]: public/fonts/OFL-CommitMono.txt
+          - text: .
+    - contentinfo [ref=f1e979]:
+      - paragraph [ref=f1e980]: This page is a self-contained copy of PUBLISHING.md. It makes no network requests. If the two ever differ, PUBLISHING.md is the source of truth.
+  - status [ref=f1e981]

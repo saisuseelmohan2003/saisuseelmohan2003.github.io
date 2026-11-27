@@ -1,0 +1,261 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pipeline from '../../components/Pipeline.astro';
+import { cases, orgName, record } from '../../data/site';
+
+export function getStaticPaths() {
+  return cases.map((c, i) => ({ params: { slug: c.slug }, props: { c, next: cases[(i + 1) % cases.length] } }));
+}
+const { c, next } = Astro.props;
+const org = orgName[c.org];
+const pct = (s: string) => parseFloat(s);
+// One plain dated line: "Data Analyst at Reliance Retail, May 2024 to Feb 2026".
+const dated = c.dates.replace(/\s[–-]\s/, ' to ');
+
+// Case 03 has no rate to draw, so it draws what it counts: one mark per source and one per app, from the ledger rows.
+const markFallback = {
+  '9+': { unit: 'sources a day.', count: 9, label: 'Nine marks, one per source; the plus means at least nine' },
+  '6+': { unit: 'internal apps.', count: 6, label: 'Six marks, one per app; the plus means at least six' },
+} as const;
+const markRows =
+  c.slug === 'merchandising-pipeline'
+    ? (['9+', '6+'] as const).map((fig) => {
+        const r = record.find((x) => x.fig === fig);
+        const f = markFallback[fig];
+        return {
+          fig,
+          unit: (r?.unit ?? f.unit).replace(/\.$/, ''),
+          count: r?.units?.count ?? f.count,
+          label: r?.units?.label ?? f.label,
+        };
+      })
+    : [];
+---
+<Base title={`${c.title} | Sai Suseel Mohan Saride`} description={c.tldr}>
+  <article data-org={c.org}>
+    <header class="case-head frame grid12" data-structure="asym">
+      <p class="crumb mono" data-nc><a href="/">~</a>/<a href="/#work">work</a>/{c.slug}/</p>
+      <div class="case-head__fig">
+        <span class="fig" transition:name={`fig-${c.slug}`}>{c.anchor.fig}</span>
+        <!-- The TLDR beside it says what the figure measures; the unit stays for assistive technology only. -->
+        <span class="sr-only">{c.anchor.unit}</span>
+      </div>
+      <div class="case-head__body">
+        <p class="case-head__meta">
+          <span class="mono" data-nc>Case {c.n}</span>
+          <span>{c.role} at {org}, <time>{dated}</time></span>
+        </p>
+        <h1>{c.title}</h1>
+        <p class="tldr"><span class="tldr__k mono">TLDR</span>{c.tldr}</p>
+      </div>
+    </header>
+
+    <section class="case-diagram" data-structure="diagram" aria-labelledby="h-arch">
+      <div class="frame">
+        <h2 id="h-arch" class="sr-only">Architecture</h2>
+        <Pipeline slug={c.slug} />
+        <!-- DROP-IN SLOT (diagram or screenshot): public/images/work/<slug>.png, 2400 x 1350 px, 16:9. Place an <img> here with width="1200" height="675" and a descriptive alt. -->
+      </div>
+    </section>
+
+    {c.slug === 'pnl-reporting' && (
+      <section class="case-data frame" aria-labelledby="h-units">
+        <h2 id="h-units">842 marks, one per store, every one reported monthly</h2>
+        <div class="unit-host" data-field-host style="margin-top:1.5rem">
+          <canvas data-field data-count="842" role="img" aria-label="842 marks, one per store in the monthly P&L run"></canvas>
+        </div>
+        <p class="case-data__cap muted">1 mark = 1 store. Order and shade carry no data; the count does.</p>
+      </section>
+    )}
+
+    {c.slug === 'merchandising-pipeline' && (
+      <section class="case-data case-data--marks frame" aria-labelledby="h-marks">
+        <h2 id="h-marks">Each mark is one source or one app. The plus means at least that many</h2>
+        <div class="marks">
+          {markRows.map((m) => (
+            <div class="marks__row">
+              <span class="fig marks__fig">{m.fig}</span>
+              <div class="units marks__draw" data-field-host>
+                <canvas
+                  data-field
+                  data-count={m.count}
+                  data-pitch="20"
+                  data-colour="#c26e12"
+                  role="img"
+                  aria-label={m.label}
+                ></canvas>
+              </div>
+              <span class="marks__label">{m.unit}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {c.slug === 'review-moderation' && (
+      <section class="case-data frame" aria-labelledby="h-acc">
+        <h2 id="h-acc">Accuracy. A full bar is every review judged correctly</h2>
+        <div class="bars" style="margin-top:1.5rem">
+          <div class="bar">
+            <span>Review-filtering classifiers</span>
+            <div class="bar__row">
+              <div class="bar__track" aria-hidden="true"><div class="bar__fill" style={`width:${pct('96.2%')}%`}></div></div>
+              <span class="bar__fig fig">96.2%</span>
+            </div>
+          </div>
+          <div class="bar">
+            <span>Manual moderation</span>
+            <div class="bar__row">
+              <div class="bar__track" aria-hidden="true"><div class="bar__fill bar__fill--base" style={`width:${pct('60%')}%`}></div></div>
+              <span class="bar__fig fig">60%</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    )}
+
+    {c.slug === 'ai-share-of-voice' && (
+      <section class="case-data frame" aria-labelledby="h-sov">
+        <h2 id="h-sov">Across 7 AI assistants. Bars drawn to scale, a full bar is the whole width</h2>
+        <div class="bars" style="margin-top:1.5rem">
+          <div class="bar">
+            <span>Aukera brand-mention rate</span>
+            <div class="bar__row">
+              <div class="bar__track" aria-hidden="true"><div class="bar__fill" style={`width:${pct('95.8%')}%`}></div></div>
+              <span class="bar__fig fig">95.8%</span>
+            </div>
+          </div>
+          <div class="bar">
+            <span>Aukera share of voice</span>
+            <div class="bar__row">
+              <div class="bar__track" aria-hidden="true"><div class="bar__fill" style={`width:${pct('36.1%')}%`}></div></div>
+              <span class="bar__fig fig">36.1%</span>
+            </div>
+          </div>
+          <div class="bar">
+            <span>Nearest rival's share of voice</span>
+            <div class="bar__row">
+              <div class="bar__track" aria-hidden="true"><div class="bar__fill bar__fill--base" style={`width:${pct('16.6%')}%`}></div></div>
+              <span class="bar__fig fig">16.6%</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    )}
+
+    <div class="frame" data-structure="index">
+      <div class="spine-pair">
+        <section aria-labelledby="h-context">
+          <h2 id="h-context">Context</h2>
+          <div class="prose">{c.context.map((p) => <p>{p}</p>)}</div>
+        </section>
+        <section aria-labelledby="h-challenge">
+          <h2 id="h-challenge">Challenge</h2>
+          <div class="prose">{c.challenge.map((p) => <p>{p}</p>)}</div>
+        </section>
+      </div>
+      <section class="spine__sec grid12" aria-labelledby="h-approach">
+        <h2 id="h-approach">Approach</h2>
+        <ol class="spine__body decisions" role="list">
+          {c.approach.map((a) => (
+            <li>
+              <p>{a.decision}</p>
+              {a.why && <p><span class="decisions__k mono">Why</span> {a.why}</p>}
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section class="spine__sec grid12" aria-labelledby="h-outcome">
+        <h2 id="h-outcome">Outcome</h2>
+        <div class="spine__body">
+          <table class="outcome">
+            <caption class="sr-only">Measured outcomes, {org}</caption>
+            <tbody>
+              {c.outcome.map((o) => (
+                <tr><td class="outcome__fig fig">{o.fig}</td><td>{o.label}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <section class="owned-band" aria-labelledby="h-owned">
+      <div class="frame owned-band__in">
+        <h2 id="h-owned">Ownership</h2>
+        <div class="owned-band__body">
+          <h3>Sai owned</h3>
+          <ul>{c.owned.map((x) => <li>{x}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="frame">
+      <nav class="case-next mono" aria-label="More work">
+        <a href="/#work">Back to all work</a>
+        <a href={`/work/${next.slug}/`} data-org={next.org}>
+          <span class="muted" data-nc>Next, case {next.n}</span>
+          <span class="case-next__title">{next.title}</span>
+        </a>
+      </nav>
+    </div>
+  </article>
+</Base>
+
+<style>
+  /* Head: one plain dated line in Switzer; the case index stays its own mono label. */
+  .case-head__meta { align-items: baseline; }
+
+  /* Case 02 caption is a sentence, so it is Switzer, not mono. */
+  .case-data__cap { margin-top: 1rem; font-size: var(--fs-14); line-height: 1.35; }
+
+  /* Context and Challenge share one band, so the page is not five identical rows. */
+  .spine-pair { display: grid; gap: 2rem var(--gap); padding-block: 2.25rem; border-top: 1px solid var(--hair); }
+  .spine-pair h2 { font-size: var(--fs-20); font-weight: 500; letter-spacing: 0; margin-bottom: 0.75rem; }
+  @media (min-width: 768px) {
+    .spine-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; }
+  }
+  @media (min-width: 1024px) {
+    .spine-pair { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(2.5rem, 6vw, 5rem); }
+  }
+
+  /* Ownership: a full-bleed surface step instead of a hairline row, with larger lines and no dead column. */
+  .owned-band { background: var(--s1); border-block: 1px solid var(--hair); padding-block: clamp(2.5rem, 5vw, 4rem); }
+  .owned-band__in { display: grid; gap: 1.25rem var(--gap); }
+  .owned-band h2 { font-size: var(--fs-20); font-weight: 500; letter-spacing: 0; }
+  .owned-band h3 { font-size: var(--fs-16); font-weight: 500; letter-spacing: 0; color: var(--muted); margin-bottom: 0.75rem; }
+  .owned-band ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; max-width: 52ch; }
+  .owned-band li { font-size: var(--fs-20); line-height: 1.45; }
+  @media (min-width: 768px) {
+    .owned-band__in { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .owned-band h2 { grid-column: 1 / span 3; }
+    .owned-band__body { grid-column: 4 / span 8; }
+  }
+  /* The band closes the page body with its own rule, so the nav below drops its hairline.
+     Astro scopes with :where() (no specificity), so rules that must beat global.css carry a second class. */
+  .frame .case-next { border-top: 0; }
+
+  /* Case 03 data: one mark per source and per app, amber, at one shared pitch so 9+ and 6+ compare by length. */
+  .case-data.case-data--marks { contain-intrinsic-size: auto 28rem; }
+  .marks { margin-top: 1.5rem; max-width: 60rem; }
+  .marks__row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "fig label" "draw draw";
+    align-items: baseline;
+    gap: 0.5rem 1.25rem;
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--hair);
+  }
+  .marks__row:last-child { border-bottom: 1px solid var(--hair); }
+  .marks__fig { grid-area: fig; font-size: clamp(2.75rem, 6vw, 4.5rem); color: var(--org-hi); }
+  .marks__label { grid-area: label; font-size: var(--fs-20); line-height: 1.45; }
+  .marks__row .marks__draw { grid-area: draw; height: 1.25rem; }
+  @media (min-width: 768px) {
+    .marks__row { grid-template-columns: 8rem 14rem minmax(0, 1fr); grid-template-areas: "fig draw label"; align-items: center; column-gap: 1.5rem; }
+  }
+</style>
+
+<script>
+  import '../../scripts/field';
+</script>

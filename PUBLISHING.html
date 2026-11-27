@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Step-by-step guide to publish the portfolio for free on GitHub Pages, for a first-time Windows user.">
+<link rel="icon" href="data:,">
+<title>Publish your portfolio for free (GitHub Pages)</title>
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#1a1a1c; --muted:#4b4b53; --line:#c9c6bd;
+  --link:#0a58a3; --code-bg:#efede6; --btn-bg:#1a1a1c; --btn-ink:#ffffff;
+  --warn-bg:#fff1ee; --warn-line:#a8200d; --note-bg:#edf3fa; --note-line:#0a58a3;
+  --ok-bg:#ecf6ee; --ok-line:#17692f; --time-bg:#e8e6df;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:1rem/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:.75rem 1rem;z-index:10}
+.skip:focus{left:0}
+.wrap{max-width:46rem;margin:0 auto;padding:1.5rem 1rem 4rem}
+h1{font-size:1.9rem;line-height:1.2;margin:1rem 0 1rem}
+h2{font-size:1.45rem;line-height:1.25;margin:2.75rem 0 .75rem;padding-top:1rem;border-top:2px solid var(--line)}
+h3{font-size:1.15rem;line-height:1.3;margin:1.75rem 0 .5rem}
+p,ul,ol{margin:.75rem 0}
+ul,ol{padding-left:1.4rem}
+li{margin:.35rem 0}
+a{color:var(--link);text-underline-offset:.15em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #0a58a3;outline-offset:2px;border-radius:2px}
+code{font:.92em/1.4 Consolas,"Cascadia Mono","Courier New",monospace;background:var(--code-bg);
+  padding:.1em .35em;border-radius:3px;overflow-wrap:anywhere}
+hr{border:0;border-top:1px solid var(--line);margin:2rem 0}
+strong{font-weight:700}
+.time{display:block;background:var(--time-bg);padding:.35rem .8rem;border-radius:6px;font-size:.95rem;margin:.6rem 0}
+.checkpoint{background:var(--ok-bg);border-left:6px solid var(--ok-line);padding:.7rem .9rem;border-radius:0 6px 6px 0}
+.alert{margin:1.25rem 0;padding:.9rem 1rem;border:2px solid;border-radius:6px}
+.alert p{margin:.4rem 0}
+.alert-title{font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:.85rem}
+.alert-warning{background:var(--warn-bg);border-color:var(--warn-line)}
+.alert-warning .alert-title{color:var(--warn-line)}
+.alert-note,.alert-tip,.alert-important{background:var(--note-bg);border-color:var(--note-line)}
+nav[aria-label="Contents"] ul{columns:1;list-style:none;padding-left:0}
+nav[aria-label="Contents"] li{margin:.3rem 0}
+nav[aria-label="Contents"] a{display:inline-block;padding:.15rem 0}
+.code{margin:1rem 0;border:1px solid var(--line);border-radius:6px;background:var(--code-bg);overflow:hidden}
+.code-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;
+  padding:.4rem .5rem .4rem .8rem;border-bottom:1px solid var(--line);background:#e4e1d8}
+.code-cap{font-size:.85rem;color:var(--muted)}
+.code pre{margin:0;padding:.8rem 1rem;overflow-x:auto;white-space:pre;
+  font:.9rem/1.5 Consolas,"Cascadia Mono","Courier New",monospace;color:var(--ink);tab-size:4}
+.code pre code{background:none;padding:0;font:inherit;overflow-wrap:normal}
+.code-out .code-head{background:#eceae3}
+.copy{flex:none;min-height:2.5rem;min-width:4.5rem;padding:.35rem .9rem;border:2px solid var(--btn-bg);
+  background:var(--btn-bg);color:var(--btn-ink);font:600 .9rem/1 "Segoe UI",system-ui,sans-serif;
+  border-radius:6px;cursor:pointer}
+.copy:hover{background:#34343a;border-color:#34343a}
+.copy[data-state="done"]{background:var(--ok-line);border-color:var(--ok-line)}
+.copy[data-state="fail"]{background:var(--warn-line);border-color:var(--warn-line)}
+.table-wrap{margin:1rem 0;overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{padding:.6rem .75rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:#e9e7e0}
+tbody th{font-weight:600;width:34%}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
+@media (max-width:40rem){
+  h1{font-size:1.6rem}
+  h2{font-size:1.3rem}
+  .copy{min-height:2.75rem;min-width:4.75rem}
+  table,thead,tbody,tr,th,td{display:block}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  tbody tr{padding:.5rem 0;border-bottom:2px solid var(--line)}
+  tbody tr:last-child{border-bottom:0}
+  th,td{border:0;padding:.25rem .75rem;width:auto!important}
+  td::before{content:attr(data-label) ": ";font-weight:600;color:var(--muted)}
+  tbody th{font-size:1rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.copy,.skip{display:none}.code-head{border-bottom:0}body{background:#fff}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the guide</a>
+<div class="wrap">
+<main id="main">
+<h1 id="publish-your-portfolio-for-free-github-pages">Publish your portfolio for free (GitHub Pages)</h1>
+<p>This guide takes you from a folder on your Windows 11 PC to a live website at <strong><a href="https://saisuseelmohan2003.github.io" target="_blank" rel="noopener noreferrer">https://saisuseelmohan2003.github.io</a></strong>. It assumes you have never used Git or GitHub. Every step has a time estimate, the exact buttons to click, text you can copy, and a &quot;You should now see&quot; check so you know it worked.</p>
+<p><strong>Cost:</strong> 0 rupees. The only optional paid thing is your own domain name (see the custom domain section near the end).</p>
+<p class="time"><strong>Time:</strong> about 45 minutes the first time, most of it waiting for installs and GitHub. Later updates take about 5 minutes.</p>
+<p>An HTML copy of this guide, <code>PUBLISHING.html</code>, sits next to this file. Double-click it to open it in your browser. It has a <strong>Copy</strong> button on every block of text you need to paste.</p>
+<p>If you are using this guide for a copy of the site under a different GitHub account, replace <code>saisuseelmohan2003</code>, the name, and the email address everywhere you see them.</p>
+<aside class="alert alert-warning" role="note"><p class="alert-title">Warning</p><p><strong>Everything you push (upload) to a public repository (your project's online home on GitHub) is public, and it stays public in the history.</strong> Anyone in the world can read every file, and deleting a file later does not remove it from earlier saves (commits). Copies can already exist in forks, caches and search engines. Never push passwords, access tokens, private notes, or files with private details. Step 7 checks exactly what will be uploaded before anything leaves your computer. Also note that <code>public/resume.pdf</code> is meant to be public, and the PDF shows the phone number printed on it.</p></aside>
+<h2 id="contents">Contents</h2>
+<nav aria-label="Contents"><ul><li><a href="#words-you-will-meet">Words you will meet</a></li><li><a href="#before-you-start-open-a-terminal-in-the-project-folder">Before you start: open a terminal in the project folder</a></li><li><a href="#step-1-install-git">Step 1. Install Git</a></li><li><a href="#step-2-tell-git-who-you-are">Step 2. Tell Git who you are</a></li><li><a href="#step-3-get-the-contact-form-key">Step 3. Get the contact form key</a></li><li><a href="#step-4-create-the-empty-repository-on-github">Step 4. Create the empty repository on GitHub</a></li><li><a href="#step-5-turn-on-github-pages">Step 5. Turn on GitHub Pages</a></li><li><a href="#step-6-add-the-form-key-as-a-variable">Step 6. Add the form key as a variable</a></li><li><a href="#step-7-check-what-will-be-uploaded">Step 7. Check what will be uploaded</a></li><li><a href="#step-8-save-and-upload-your-files">Step 8. Save and upload your files</a></li><li><a href="#step-9-watch-github-build-your-site">Step 9. Watch GitHub build your site</a></li><li><a href="#step-10-check-the-live-site">Step 10. Check the live site</a></li><li><a href="#step-11-share-it">Step 11. Share it</a></li><li><a href="#updating-the-site-later">Updating the site later</a></li><li><a href="#update-your-resume">Update your resume</a></li><li><a href="#preview-on-your-own-computer">Preview on your own computer</a></li><li><a href="#take-the-site-down-unpublish">Take the site down (unpublish)</a></li><li><a href="#optional-your-own-domain">Optional: your own domain</a></li><li><a href="#if-something-goes-wrong">If something goes wrong</a></li><li><a href="#fonts-and-credits">Fonts and credits</a></li></ul></nav>
+<h2 id="words-you-will-meet">Words you will meet</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Word</th><th scope="col">Plain meaning</th></tr></thead><tbody><tr><th scope="row" data-label="Word">Terminal</th><td data-label="Plain meaning">A window where you type commands instead of clicking. On Windows 11 yours is PowerShell.</td></tr><tr><th scope="row" data-label="Word">Git</th><td data-label="Plain meaning">A free program that records every version of your files, so nothing is lost.</td></tr><tr><th scope="row" data-label="Word">Repository (repo)</th><td data-label="Plain meaning">Your project folder plus its recorded history. GitHub keeps a copy online.</td></tr><tr><th scope="row" data-label="Word">Commit</th><td data-label="Plain meaning">One saved snapshot of the project, with a name, a date and a short message.</td></tr><tr><th scope="row" data-label="Word">Push</th><td data-label="Plain meaning">Upload your commits from your PC to the repository on GitHub.</td></tr><tr><th scope="row" data-label="Word">Branch</th><td data-label="Plain meaning">One line of history. Yours is called <code>main</code>, and GitHub publishes from it.</td></tr><tr><th scope="row" data-label="Word">GitHub Actions</th><td data-label="Plain meaning">GitHub's free robot. When you push, it builds your site for you.</td></tr><tr><th scope="row" data-label="Word">GitHub Pages</th><td data-label="Plain meaning">GitHub's free web hosting. It serves the site that Actions built.</td></tr><tr><th scope="row" data-label="Word">Variable</th><td data-label="Plain meaning">A named setting stored on GitHub. Yours holds the contact form key.</td></tr></tbody></table></div>
+<h2 id="before-you-start-open-a-terminal-in-the-project-folder">Before you start: open a terminal in the project folder</h2>
+<p class="time"><strong>Time:</strong> 2 minutes.</p>
+<p>You need a free GitHub account. If you do not have one, sign up at <a href="https://github.com/signup" target="_blank" rel="noopener noreferrer">https://github.com/signup</a> and confirm the email GitHub sends you. This guide assumes the username <code>saisuseelmohan2003</code>.</p>
+<p>A <strong>terminal</strong> is a window where you type commands. You will use it for every command in this guide. It must be opened inside the project folder, the one that contains <code>package.json</code> and the <code>src</code> folder.</p>
+<ol><li>Open the project folder in File Explorer.</li><li>Click once on the address bar at the top of the window (where the folder path is shown). The path turns into editable text.</li><li>Type <code>powershell</code> and press <strong>Enter</strong>.</li></ol>
+<p>A window opens with a prompt that starts with <code>PS</code> and ends with the folder path. You are in the right place. Another way: right-click an empty area inside the folder and choose <strong>Open in Terminal</strong> (on some PCs it is under <strong>Show more options</strong>).</p>
+<p>To run a command, copy it from this guide, click in the terminal window, paste with <strong>Ctrl+V</strong> or a right-click, and press <strong>Enter</strong>. Do not copy the <code>PS C:\...&gt;</code> prompt itself. If Windows warns that you are pasting several lines, choose <strong>Paste anyway</strong>. Lines run one after another.</p>
+<p>Check that you are in the right folder:</p>
+<figure class="code code-cmd"><div class="code-head"><span class="code-cap">Command: copy it, then paste it into PowerShell</span><button type="button" class="copy" aria-label="Copy this block">Copy</button></div><pre tabindex="0"><code>dir package.json</code></pre></figure>
+<p class="checkpoint"><strong>You should now see:</strong> a small table with one row named <code>package.json</code>.</p>
+<figure class="code code-out"><div class="code-head"><span class="code-cap">What you should see (an example, do not paste it)</span><button type="button" class="copy" aria-label="Copy this block">Copy</button></div><pre tabindex="0"><code>    Directory: C:\...\sai-site
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----        27-11-2026     10:00            538 package.json</code></pre></figure>
+<p>If you see <code>Cannot find path ... because it does not exist</code>, you opened the wrong folder. Close the window and try again from the folder that contains <code>package.json</code>.</p>
+<h2 id="step-1-install-git">Step 1. Install Git</h2>
+<p class="time"><strong>Time:</strong> 5 to 10 minutes.</p>
+<p><strong>Git</strong> is the free program that records your project's history and uploads it to GitHub. Check whether it is already installed:</p>
+<figure class="code code-cmd"><div class="code-head"><span class="code-cap">Command: copy it, then paste it into PowerShell</span><button type="button" class="copy" aria-label="Copy this block">Copy</button></div><pre tabindex="0"><code>git --version</code></pre></figure>
+<p>If that prints <code>git version 2.</code> and more numbers, skip to the checkpoint. If it says <code>git</code> is not recognized, install it:</p>
+<figure class="code code-cmd"><div class="code-head"><span class="code-cap">Command: copy it, then paste it into PowerShell</span><button type="button" class="copy" aria-label="Copy this block">Copy</button></div><pre tabindex="0"><code>winget install --id Git.Git -e --source winget --accept-source-agreements --accept-package-agreements</code></pre></figure>
+<p>Windows may ask &quot;Do you want to allow this app to make changes?&quot;. Click <strong>Yes</strong>. If <code>winget</code> is not recognized, download <strong>Git for Windows</strong> from <a href="https://git-scm.com/download/win" target="_blank" rel="noopener noreferrer">https://git-scm.com/download/win</a> instead, run it, and click <strong>Next</strong> on every screen. The defaults are fine.</p>
+<p>Now <strong>close the terminal window and open a new one</strong> (see the section above). Windows only finds newly installed programs in a new window. Then run:</p>
+<figure class="code code-cmd"><div class="code-head"><span class="code-cap">Command: copy it, then paste it into PowerShell</span><button type="button" class="copy" aria-label="Copy this block">Copy</button></div><pre tabindex="0"><code>git --version</code></pre></figure>
+<p class="checkpoint"><strong>You should now see:</strong> one line like the one below. Your numbers may differ.</p>
+<figure class="code code-out"><div class="code-head"><span class="code-cap">What you should see (an example, do not paste it)</span><button type="button" class="copy" aria-label="Copy this block">Copy</button></div><pre tabindex="0"><code>git version 2.56.1.windows.1</code></pre></figure>
+<h3 id="optional-install-nodejs-only-to-preview-the-site-on-your-pc">Optional: install Node.js (only to preview the site on your PC)</h3>
+<p>Skip this unless you want to preview the site before publishing. GitHub builds the site for you, so publishing does not need Node.js on your PC. <strong>Node.js</strong> is the program that builds the site. GitHub builds it with Node 24, and that is the version the site was tested on.</p>
+<figure class="code code-cmd"><div class="code-head"><span class="code-cap">Command: copy it, then paste it into PowerShell</span><button type="button" class="copy" aria-label="Copy this block">Copy</button></div><pre tabindex="0"><code>winget install --id OpenJS.NodeJS.LTS -e --source winget --accept-source-agreements --accept-package-agreements</code></pre></figure>
+<p>Close the terminal, open a new one, then run:</p>
+<figure class="code code-cmd"><div class="code-head"><span class="code-cap">Command: copy it, then paste it into PowerShell</span><button type="button" class="copy" aria-label="Copy this block">Copy</button></div><pre tabindex="0"><code>node --version
+npm.cmd --version</code></pre></figure>
+<p class="checkpoint"><strong>You should now see:</strong> two lines, each a version number. The first starts with <code>v</code>. If a newer long-term-support version of Node causes trouble in the preview, install Node 24 from <a href="https://nodejs.org/en/download" target="_blank" rel="noopener noreferrer">https://nodejs.org/en/download</a> instead.</p>
+<p>In Windows PowerShell, always type <code>npm.cmd</code> instead of <code>npm</code>. Plain <code>npm</code> can stop with &quot;running scripts is disabled on this system&quot;.</p>
+<h2 id="step-2-tell-git-who-you-are">Step 2. Tell Git who you are</h2>
+<p class="time"><strong>Time:</strong> 3 minutes.</p>
+<p>Git stamps every commit with a name and an email address. Without them your first commit fails with &quot;Author identity unknown&quot;. On a public repository that name and email become public in every commit, forever.</p>
+<p>GitHub gives you a private &quot;noreply&quot; address, so your real inbox stays hidden. Yours is <code>130822524+saisuseelmohan2003@users.noreply.github.com</code>. First make GitHub protect it:</p>
+<ol><li>On <a href="https://github.com" target="_blank" rel="noopener noreferrer">https://github.com</a>, click your profile picture (top right), then <strong>Settings</strong>.</li><li>In the left sidebar, under <strong>Access</strong>, click <strong>Emails</strong>.</li><li>Tick <strong>Keep my email addresses private</strong>.</li><li>Tick <strong>Block command line pushes that expose my email</strong>.</li><li>Check that the noreply address shown on that page matches the one above.</li></ol>
+<p class="checkpoint"><strong>You should now see:</strong> both boxes ticked, and your noreply address on the page.</p>
+<p>Now tell Git. Run these two lines:</p>
+<figure class="code code-cmd"><div class="code-head"><span class="code-cap">Command: copy it, then paste it into PowerShell</span><button type="button" class="copy" aria-label="Copy this block">Copy</button></div><pre tabindex="0"><code>git config --global user.name &quot;Sai Suseel Mohan Saride&quot;
+git config --global user.email &quot;130822524+saisuseelmohan2003@users.noreply.github.com&quot;</code></pre></figure>
+<p>Check them:</p>
+<figure class="code code-cmd"><div class="code-head"><span class="code-cap">Command: copy it, then paste it into PowerShell</span><button type="button" class="copy" aria-label="Copy this block">Copy</button></div><pre tabindex="0"><code>git config --global --list
+git config user.email</code></pre></figure>
+<p class="checkpoint"><strong>You should now see:</strong> the first command lists at least these two lines (you may see others too). The second prints the email on its own line.</p>
+<figure class="code code-out"><div class="code-head"><span class="code-cap">What you should see (an example, do not paste it)</span><button type="button" class="copy" aria-label="Copy this block">Copy</button></div><pre tabindex="0"><code>user.name=Sai Suseel Mohan Saride
+user.email=130822524+saisuseelmohan2003@users.noreply.github.com
+130822524+saisuseelmohan2003@users.noreply.github.com</code></pre></figure>
+<h2 id="step-3-get-the-contact-form-key">Step 3. Get the contact form key</h2>
+<p class="time"><strong>Time:</strong> 3 minutes.</p>
+<p>The contact form on your site sends messages through a free service called Web3Forms. It needs an <strong>access key</strong>. Without one, the form tells visitors to email you instead.</p>
+<ol><li>Go to <a href="https://web3forms.com" target="_blank" rel="noopener noreferrer">https://web3forms.com</a>.</li><li>Find <strong>Create your Access Key</strong>, type <code>saisuseelmohan@gmail.com</code>, and click the button to create the key.</li><li>Open the Gmail inbox for that address and find the email from Web3Forms. If it is not in your inbox after a few minutes, check <strong>Spam</strong>.</li><li>Copy the <strong>access key</strong>: a long code made of letters, digits and dashes. Paste it into Notepad for now. Do not save it inside the project folder.</li></ol>
+<p class="checkpoint"><strong>You should now see:</strong> the key in Notepad. Visitor messages will arrive at <code>saisuseelmohan@gmail.com</code>. If Web3Forms asks you to confirm anything, follow the instructions in its email.</p>
+<p>Good to know:</p>
+<ul><li>The key is public by design. It ends up in your website's code, and anyone can read it. All it does is let someone send a message to your inbox, not read it. Locking a key to one website is a paid Web3Forms feature, so skip it.</li><li>The free plan allows a limited number of messages each month (currently 250). Check <a href="https://web3forms.com/pricing" target="_blank" rel="noopener noreferrer">https://web3forms.com/pricing</a> for today's number.</li><li>You can skip this step. The form then shows a message asking visitors to email you directly. Add the key later with Step 6, then re-run the deploy (see the troubleshooting table).</li></ul>
+<h2 id="step-4-create-the-empty-repository-on-github">Step 4. Create the empty repository on GitHub</h2>
+<p class="time"><strong>Time:</strong> 3 minutes.</p>
+<p>A <strong>repository</strong> (repo) is your project plus its history. This step creates an empty one on GitHub.</p>
+<ol><li>Sign in at <a href="https://github.com" target="_blank" rel="noopener noreferrer">https://github.com</a>.</li><li>Click the <strong>+</strong> icon at the top right (its tooltip says &quot;Create something new&quot;), then <strong>New repository</strong>. You can also go straight to <a href="https://github.com/new" target="_blank" rel="noopener noreferrer">https://github.com/new</a>.</li><li><strong>Owner:</strong> <code>saisuseelmohan2003</code>.</li><li><strong>Repository name:</strong> type exactly <code>saisuseelmohan2003.github.io</code>, all lowercase. A repository named <code>&lt;username&gt;.github.io</code> is the one GitHub publishes at <code>https://&lt;username&gt;.github.io</code>. Any other name publishes at a sub-path and breaks this site's links.</li><li><strong>Visibility:</strong> choose <strong>Public</strong>. On the free plan, GitHub Pages only works for public repositories.</li><li>Leave <strong>Add README</strong> switched <strong>Off</strong>. Also leave the <strong>.gitignore</strong> and <strong>license</strong> menus on &quot;No&quot;. The repository must be completely empty, because this folder already has its own <code>README.md</code>.</li><li>Click <strong>Create repository</strong>.</li></ol>
+<p class="checkpoint"><strong>You should now see:</strong> a page titled <code>saisuseelmohan2003/saisuseelmohan2003.github.io</code> with a &quot;Quick setup&quot; box showing this address, and no list of files:</p>
+<figure class="code code-out"><div class="code-head"><span class="code-cap">What you should see (an example, do not paste it)</span><button type="button" class="copy" aria-label="Copy this block">Copy</button></div><pre tabindex="0"><code>https://github.com/saisuseelmohan2003/saisuseelmohan2003.github.io.git</code></pre></figure>
+<p>GitHub changes its layout from time to time. If a label differs slightly, look for the closest match.</p>
+<h2 id="step-5-turn-on-github-pages">Step 5. Turn on GitHub Pages</h2>
+<p class="time"><strong>Time:</strong> 1 minute.</p>
+<p><strong>GitHub Pages</strong> is GitHub's free web hosting. Tell it that your own workflow (GitHub Actions) will deliver the site.</p>
+<ol><li>In your repository, click the <strong>Settings</strong> tab near the top. If you cannot see it, open the <strong>...</strong> menu and click <strong>Settings</strong>.</li><li>In the left sidebar, under <strong>Code, planning, and automation</strong>, click <strong>Pages</strong>.</li><li>Under <strong>Build and deployment</strong>, find <strong>Source</strong> and choose <strong>GitHub Actions</strong>.</li><li>GitHub may show cards for suggested workflows such as Jekyll or Static HTML. Ignore them. Do not click <strong>Configure</strong>, because the project already has its own workflow in <code>.github/workflows/deploy.yml</code>.</li></ol>
+<p class="checkpoint"><strong>You should now see:</strong> <strong>Source</strong> set to <strong>GitHub Actions</strong>. There is no live-site message yet. It appears after the first successful deploy.</p>
+<h2 id="step-6-add-the-form-key-as-a-variable">Step 6. Add the form key as a variable</h2>
+<p class="time"><strong>Time:</strong> 2 minutes. Skip this step if you skipped Step 3.</p>
+<p>A <strong>variable</strong> is a named setting stored on GitHub. The build reads yours to put the form key into the site. Add it now, before your first upload, so the first build already has the key.</p>
+<ol><li>In your repository, click <strong>Settings</strong>.</li><li>In the left sidebar, under <strong>Security</strong>, click <strong>Secrets and variables</strong>, then <strong>Actions</strong>.</li><li>Click the <strong>Variables</strong> tab.</li><li>Click <strong>New repository variable</strong>.</li><li><strong>Name:</strong> <code>WEB3FORMS_KEY</code> (capital letters, exactly like this).</li><li><strong>Value:</strong> paste the key from Step 3.</li><li>Click <strong>Add variable</strong>.</li></ol>
+<p>You use a variable and not a secret because the key is public by design.</p>
+<p class="checkpoint"><strong>You should now see:</strong> on the <strong>Variables</strong> tab, a table of repository variables with one row named <code>WEB3FORMS_KEY</code>.</p>
+<h2 id="step-7-check-what-will-be-uploaded">Step 7. Check what will be uploaded</h2>
+<p class="time"><strong>Time:</strong> 3 minutes.</p>
+<aside class="alert alert-warning" role="note"><p class="alert-title">Warning</p><p><strong>Do this check before your first upload, and again whenever you add new kinds of files.</strong> Once something is pushed, it is public and stays in the history. A file that is not in your project folder cannot leak. A file that is in the folder but not listed in <code>.gitignore</code> will be uploaded.</p></aside>
+<p>Open a terminal in the project folder. First turn the folder into a Git repository and name the branch <code>main</code>:</p>
+<figure class="code code-cmd"><div class="code-head"><span class="code-cap">Command: copy it, then paste it into PowerShell</span><button type="button" class="copy" aria-label="Copy this block">Copy</button></div><pre tabindex="0"><code>git init
+git branch -M main</code></pre></figure>
+<p class="checkpoint"><strong>You should now see:</strong> the first command prints one of these. A paragraph of <code>hint:</code> lines about the name <code>master</code> may follow the first. It is harmless.</p>
+<figure class="code code-out"><div class="code-head"><span class="code-cap">What you should see (an example, do not paste it)</span><button type="button" class="copy" aria-label="Copy this block">Copy</button></div><pre tabindex="0"><code>Initialized empty Git repository in C:/.../sai-site/.git/
+Reinitialized existing Git repository in C:/.../sai-site/.git/</code></pre></figure>
+<p>The second command prints nothing. A <strong>branch</strong> is one line of history, and GitHub publishes from <code>main</code>.</p>
+<p>Now list what Git would upload. <code>-n</code> means dry run: nothing is changed, it only shows what would happen.</p>
+<figure class="code code-cmd"><div class="code-head"><span class="code-cap">Command: copy it, then paste it into PowerShell</span><button type="button" class="copy" aria-label="Copy this block">Copy</button></div><pre tabindex="0"><code>git add -n .</code></pre></figure>
+<p class="checkpoint"><strong>You should now see:</strong> one line per file, each like <code>add 'src/pages/index.astro'</code>. These must be in the list:</p>
+<ul><li><code>.github/workflows/deploy.yml</code>, <code>.gitignore</code>, <code>package.json</code>, <code>package-lock.json</code>, <code>astro.config.mjs</code></li><li><code>README.md</code>, <code>PUBLISHING.md</code>, <code>PUBLISHING.html</code></li><li><code>public/resume.pdf</code></li><li><code>scripts/fetch-fonts.mjs</code></li><li>many files under <code>src/</code></li></ul>
+<p>If this prints nothing, a commit already exists, so every file is already saved. Run <code>git ls-files</code> instead, which lists the same files without the <code>add</code> prefix.</p>
+<p>None of these may appear: <code>.claude</code>, <code>.mcp.json</code>, any <code>.env</code> file, <code>CONTENT.md</code> (or other project notes such as <code>CLAUDE.md</code>, <code>DESIGN.md</code>), the <code>qa</code> folder, <code>node_modules</code>, <code>dist</code>, and <strong>any Switzer font file</strong> (anything with <code>switzer</code> in its name). Let the computer check this for you. This command looks at every file that is saved or would be saved, so it works whether or not a commit exists:</p>
+<figure class="code code-cmd"><div class="code-head"><span class="code-cap">Command: copy it, then paste it into PowerShell</span><button type="button" class="copy" aria-label="Copy this block">Copy</button></div><pre tabindex="0"><code>$bad = git ls-files --cached --others --exclude-standard | Select-String -Pattern &quot;switzer|\.claude|\.mcp|\.env|\.handoff|CLAUDE\.md|CONTENT\.md|DESIGN\.md|RUBRIC|SCORECARD|node_modules|qa/|dist/&quot; | ForEach-Object { $_.Line }
+if ($bad) { $bad; &quot;STOP: the lines above must not be uploaded.&quot; } else { &quot;OK: nothing private is listed.&quot; }</code></pre></figure>
+<p class="checkpoint"><strong>You should now see:</strong> <code>OK: nothing private is listed.</code> If you see <code>STOP</code> instead, the lines above it name the files that would be uploaded. Do not continue. Open <code>.gitignore</code> in Notepad, add the name of each offending file on a new line (add a <code>/</code> after a folder name), and save. If the file was never saved in a commit, run the check again until it says <code>OK</code>. If it was already saved in a commit, adding it to <code>.gitignore</code> is not enough: use &quot;Make one clean commit before you push&quot; in the troubleshooting section, then run the check again.</p>
+<p>Now see what Git ignores:</p>
+<figure class="code code-cmd"><div class="code-head"><span class="code-cap">Command: copy it, then paste it into PowerShell</span><button type="button" class="copy" aria-label="Copy this block">Copy</button></div><pre tabindex="0"><code>git status --ignored --short</code></pre></figure>
+<p class="checkpoint"><strong>You should now see:</strong> two groups of lines. Lines starting with <code>??</code> are new files that will be uploaded. Lines starting with <code>!!</code> are ignored and stay on your computer. Your list will differ a little from this shortened example. If a commit already exists, the <code>??</code> group may be empty or shorter, because those files are already saved. Only the <code>!!</code> group matters then.</p>
+<figure class="code code-out"><div class="code-head"><span class="code-cap">What you should see (an example, do not paste it)</span><button type="button" class="copy" aria-label="Copy this block">Copy</button></div><pre tabindex="0"><code>?? .github/
+?? .gitignore
+?? PUBLISHING.html
+?? PUBLISHING.md
+?? README.md
+?? astro.config.mjs
+?? package-lock.json
+?? package.json
+?? public/
+?? scripts/
+?? src/
+?? tsconfig.json
+!! .claude/
+!! .env.example
+!! .mcp.json
+!! CONTENT.md
+!! dist/
+!! node_modules/
+!! public/fonts/switzer-var.woff2
+!! qa/
+!! src/assets/fonts-ttf/Switzer-Medium.otf
+!! src/assets/fonts-ttf/Switzer-Regular.otf
+!! src/assets/fonts-ttf/Switzer-Semibold.otf</code></pre></figure>
+<p>Rules for reading it: every private name you have (such as <code>.claude/</code>, <code>.mcp.json</code>, <code>CONTENT.md</code>, <code>qa/</code>, <code>node_modules/</code>) must be on a <code>!!</code> line, never on a <code>??</code> line. Switzer font files show up as <code>!!</code> only after the first build, because they are downloaded on your PC and not stored in the repository. Do not hunt for them if they are missing.</p>
+<h2 id="step-8-save-and-upload-your-files">Step 8. Save and upload your files</h2>
+<p class="time"><strong>Time:</strong> 5 minutes.</p>
+<p>This step saves a snapshot (a <strong>commit</strong>) and uploads it (a <strong>push</strong>) to GitHub. The first upload also signs you in.</p>
+<h3 id="8a-stage-and-commit">8a. Stage and commit</h3>
+<p>To <strong>stage</strong> files means to pick them for the next snapshot. This stages everything that Step 7 showed with <code>??</code>:</p>
+<figure class="code code-cmd"><div class="code-head"><span class="code-cap">Command: copy it, then paste it into PowerShell</span><button type="button" class="copy" aria-label="Copy this block">Copy</button></div><pre tabindex="0"><code>git add .</code></pre></figure>
+<p class="checkpoint"><strong>You should now see:</strong> possibly many lines like the one below, or nothing at all. They are harmless. They only say that Windows and Git use different line endings, and Git handles that for you.</p>
+<figure class="code code-out"><div class="code-head"><span class="code-cap">What you should see (an example, do not paste it)</span><button type="button" class="copy" aria-label="Copy this block">Copy</button></div><pre tabindex="0"><code>warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it</code></pre></figure>
+<p>Now save the snapshot:</p>
+<figure class="code code-cmd"><div class="code-head"><span class="code-cap">Command: copy it, then paste it into PowerShell</span><button type="button" class="copy" aria-label="Copy this block">Copy</button></div><pre tabindex="0"><code>git commit -m &quot;Launch portfolio&quot;</code></pre></figure>
+<p class="checkpoint"><strong>You should now see:</strong> a line starting with <code>[main (root-commit)</code> and ending with the commit message, followed by a count of files:</p>
+<figure class="code code-out"><div class="code-head"><span class="code-cap">What you should see (an example, do not paste it)</span><button type="button" class="copy" aria-label="Copy this block">Copy</button></div><pre tabindex="0"><code>[main (root-commit) 4ab8d0a] Launch portfolio
+ 43 files changed, 11235 insertions(+)</code></pre></figure>
+<p>The code after <code>root-commit</code> and the numbers will be different. A list of <code>create mode</code> lines follows, one per file. Two other results are possible:</p>
+<ul><li><code>Author identity unknown</code> means Step 2 was skipped. Do Step 2, then run the commit again.</li><li><code>nothing to commit, working tree clean</code> means a commit already exists. That is fine. Carry on.</li></ul>
+<p>Check that the commit carries your noreply address, not a private one:</p>
+<figure class="code code-cmd"><div class="code-head"><span class="code-cap">Command: copy it, then paste it into PowerShell</span><button type="button" class="copy" aria-label="Copy this block">Copy</button></div><pre tabindex="0"><code>git log --format=&quot;%an &lt;%ae&gt;&quot;</code></pre></figure>
+<p class="checkpoint"><strong>You should now see:</strong> one line per commit, all like this one. If any line shows another email, fix it with &quot;Make one clean commit before you push&quot; in the troubleshooting section before you continue.</p>
+<figure class="code code-out"><div class="code-head"><span class="code-cap">What you should see (an example, do not paste it)</span><button type="button" class="copy" aria-label="Copy this block">Copy</button></div><pre tabindex="0"><code>Sai Suseel Mohan Saride &lt;130822524+saisuseelmohan2003@users.noreply.github.com&gt;</code></pre></figure>
+<h3 id="8b-connect-to-github">8b. Connect to GitHub</h3>
+<p><code>origin</code> is the nickname Git uses for your repository on GitHub. This command prints nothing:</p>
+<figure class="code code-cmd"><div class="code-head"><span class="code-cap">Command: copy it, then paste it into PowerShell</span><button type="button" class="copy" aria-label="Copy this block">Copy</button></div><pre tabindex="0"><code>git remote add origin https://github.com/saisuseelmohan2003/saisuseelmohan2003.github.io.git</code></pre></figure>
+<p>If it says <code>error: remote origin already exists</code>, run this instead:</p>
+<figure class="code code-cmd"><div class="code-head"><span class="code-cap">Command: copy it, then paste it into PowerShell</span><button type="button" class="copy" aria-label="Copy this block">Copy</button></div><pre tabindex="0"><code>git remote set-url origin https://github.com/saisuseelmohan2003/saisuseelmohan2003.github.io.git</code></pre></figure>
+<p>Check it:</p>
+<figure class="code code-cmd"><div class="code-head"><span class="code-cap">Command: copy it, then paste it into PowerShell</span><button type="button" class="copy" aria-label="Copy this block">Copy</button></div><pre tabindex="0"><code>git remote -v</code></pre></figure>
+<p class="checkpoint"><strong>You should now see:</strong> two lines, ending in <code>(fetch)</code> and <code>(push)</code>, with the address of your repository.</p>
+<h3 id="8c-push">8c. Push</h3>
+<figure class="code code-cmd"><div class="code-head"><span class="code-cap">Command: copy it, then paste it into PowerShell</span><button type="button" class="copy" aria-label="Copy this block">Copy</button></div><pre tabindex="0"><code>git push -u origin main</code></pre></figure>
+<p>The first time, you have to sign in. Three screens appear one after another. Their wording can differ a little between Git versions:</p>
+<ol><li><strong>A small window</strong>, probably titled &quot;Connect to GitHub&quot;, opens (look in the taskbar if you do not see it). Click <strong>Sign in with your browser</strong>.</li><li><strong>Your browser opens</strong> on github.com. Sign in with your GitHub username and password and the 2-factor code if you use one. GitHub then asks you to authorize Git Credential Manager. Click <strong>Authorize</strong>.</li><li><strong>A page says sign-in worked</strong> and you can close the tab. Go back to the terminal, which carries on by itself.</li></ol>
+<p>Windows remembers you, so later pushes do not ask again.</p>
+<p class="checkpoint"><strong>You should now see:</strong> progress lines, ending with these two (the middle lines and the numbers will differ):</p>
+<figure class="code code-out"><div class="code-head"><span class="code-cap">What you should see (an example, do not paste it)</span><button type="button" class="copy" aria-label="Copy this block">Copy</button></div><pre tabindex="0"><code>To https://github.com/saisuseelmohan2003/saisuseelmohan2003.github.io.git
+ * [new branch]      main -&gt; main
+branch 'main' set up to track 'origin/main'.</code></pre></figure>
+<p>Refresh your repository page on github.com. It now lists your files.</p>
+<h3 id="if-the-sign-in-window-does-not-work-use-a-personal-access-token">If the sign-in window does not work: use a personal access token</h3>
+<p>If no window appears, or you see <code>Authentication failed</code>, use a <strong>personal access token</strong>. It is a long password made just for Git.</p>
+<ol><li>On github.com, click your profile picture, then <strong>Settings</strong>.</li><li>At the bottom of the left sidebar, click <strong>Developer settings</strong>.</li><li>Click <strong>Personal access tokens</strong>, then <strong>Tokens (classic)</strong>.</li><li>Click <strong>Generate new token</strong>, then <strong>Generate new token (classic)</strong>.</li><li><strong>Note:</strong> <code>publish portfolio</code>. <strong>Expiration:</strong> 30 days.</li><li>Tick <strong>repo</strong> and also <strong>workflow</strong>. The project contains a workflow file, and GitHub refuses to accept it without the <code>workflow</code> permission.</li><li>Click <strong>Generate token</strong> and copy the token now. GitHub shows it only once.</li><li>Run <code>git push -u origin main</code> again. The sign-in window may come back. If it offers a <strong>Token</strong> option, choose it and paste the token. Otherwise Git asks in the terminal: when it asks for <strong>Username</strong>, type <code>saisuseelmohan2003</code>. When it asks for <strong>Password</strong>, paste the token and press <strong>Enter</strong>. Nothing appears while you paste. That is normal.</li></ol>
+<p>Treat the token like a password. Never put it in a file in the project. After your site is live, delete the token on the same page.</p>
+<h2 id="step-9-watch-github-build-your-site">Step 9. Watch GitHub build your site</h2>
+<p class="time"><strong>Time:</strong> 3 minutes, sometimes up to 10.</p>
+<ol><li>In your repository on github.com, click the <strong>Actions</strong> tab.</li><li>Click the top run of the workflow <strong>Deploy to GitHub Pages</strong>. Each run is named after its commit message, so yours is called <strong>Launch portfolio</strong> if you made the commit in Step 8.</li><li>Wait. A yellow dot turns into a green tick. The first run installs the tools, downloads the Switzer font from Fontshare, builds the site, and then publishes it.</li></ol>
+<p class="checkpoint"><strong>You should now see:</strong> a green tick on the run, with two finished jobs, <strong>build</strong> and <strong>deploy</strong>. In the <strong>deploy</strong> job there is a link, <code>https://saisuseelmohan2003.github.io/</code>. If you skipped Step 6, the run also shows a yellow warning titled <strong>Contact form not connected</strong>. That is expected until you add the key.</p>
+<p>If the run is red, do not panic. See &quot;If something goes wrong&quot;. The most common cause is fixed with one click.</p>
+<h2 id="step-10-check-the-live-site">Step 10. Check the live site</h2>
+<p class="time"><strong>Time:</strong> 5 minutes.</p>
+<p>Open <a href="https://saisuseelmohan2003.github.io" target="_blank" rel="noopener noreferrer">https://saisuseelmohan2003.github.io</a>. GitHub can take up to 10 minutes after the green tick to serve it. Check:</p>
+<ul><li>The home page, all four case studies and the archive page load.</li><li>Press <strong>Ctrl+K</strong> and the command palette opens.</li><li><code>/resume.pdf</code> opens your resume. Look at the PDF: it shows the phone number printed on it, and so does every copy that people download.</li><li>Send a test message through the contact form. A confirmation starting with &quot;Sent&quot; appears under the form. Within a minute or two the message arrives at <code>saisuseelmohan@gmail.com</code>. Check <strong>Spam</strong> if it does not.</li></ul>
+<p class="checkpoint"><strong>You should now see:</strong> every item above working. If the page looks old or broken, press <strong>Ctrl+Shift+R</strong> to reload it without the cache.</p>
+<h2 id="step-11-share-it">Step 11. Share it</h2>
+<p class="time"><strong>Time:</strong> 5 minutes.</p>
+<ul><li>Put the link in your LinkedIn <strong>Featured</strong> section and under <strong>Contact info</strong>, <strong>Website</strong>.</li><li>Add it to your resume header and your GitHub profile.</li><li>Paste the link into <a href="https://www.opengraph.xyz" target="_blank" rel="noopener noreferrer">https://www.opengraph.xyz</a> to see the preview image people get when they share your link. Social sites cache previews, so a new image can take a while to appear.</li></ul>
+<p class="checkpoint"><strong>You should now see:</strong> your site's name and preview image on the opengraph.xyz result page.</p>
+<h2 id="updating-the-site-later">Updating the site later</h2>
+<p class="time"><strong>Time:</strong> 5 minutes each time.</p>
+<p>All your text and numbers live in one file: <code>src/data/site.ts</code>. Open it in Notepad or any editor, change the text, and save. Then open a terminal in the project folder and run these three lines, one at a time:</p>
+<figure class="code code-cmd"><div class="code-head"><span class="code-cap">Command: copy it, then paste it into PowerShell</span><button type="button" class="copy" aria-label="Copy this block">Copy</button></div><pre tabindex="0"><code>git add .
+git commit -m &quot;Update copy&quot;
+git push</code></pre></figure>
+<p class="checkpoint"><strong>You should now see:</strong> the last command ends with a line like <code>main -&gt; main</code>. In the <strong>Actions</strong> tab, a new run starts and turns green in about 3 minutes. Then your change is live. Reload with <strong>Ctrl+Shift+R</strong>.</p>
+<p>If you edited a file on github.com, run <code>git pull --rebase origin main</code> before <code>git push</code>. If you added the form key (Step 6) after the first deploy, open the <strong>Actions</strong> tab, click the latest run, and click <strong>Re-run all jobs</strong>.</p>
+<h2 id="update-your-resume">Update your resume</h2>
+<p class="time"><strong>Time:</strong> 5 minutes.</p>
+<ol><li>Export your new resume as a PDF and copy it into the <code>public</code> folder of the project. Replace the old file. The new file must be named exactly <code>resume.pdf</code>.</li><li>Open <code>src/data/site.ts</code>, search for <code>Updated</code>, and change the month and year (it appears in more than one place).</li><li>Remember that the PDF shows the phone number printed on it, and that it is public. Remove the number from the PDF first if you do not want it public. Old versions of the file stay in the repository history.</li><li>Run the three lines from &quot;Updating the site later&quot;.</li></ol>
+<p class="checkpoint"><strong>You should now see:</strong> <code>git status --short</code> lists <code> M public/resume.pdf</code> before you commit, and the live <code>/resume.pdf</code> shows the new file after the deploy.</p>
+<h2 id="preview-on-your-own-computer">Preview on your own computer</h2>
+<p class="time"><strong>Time:</strong> 10 minutes the first time. Needs Node.js from Step 1.</p>
+<p>This shows the site on your PC before you publish. Open a terminal in the project folder and run these lines one at a time:</p>
+<figure class="code code-cmd"><div class="code-head"><span class="code-cap">Command: copy it, then paste it into PowerShell</span><button type="button" class="copy" aria-label="Copy this block">Copy</button></div><pre tabindex="0"><code>npm.cmd ci
+npm.cmd run build
+npm.cmd run dev</code></pre></figure>
+<p><code>npm ci</code> installs the libraries the site needs into a <code>node_modules</code> folder. Git ignores that folder. <code>npm run build</code> builds the site. It first downloads the Switzer font from Fontshare automatically, so the first build needs an internet connection. Later builds skip the download. <code>npm run dev</code> starts the preview.</p>
+<p class="checkpoint"><strong>You should now see:</strong> a line with a local address, probably <code>http://localhost:4321/</code>. Open it in your browser. To stop the preview, click in the terminal and press <strong>Ctrl+C</strong>.</p>
+<h2 id="take-the-site-down-unpublish">Take the site down (unpublish)</h2>
+<p class="time"><strong>Time:</strong> 3 minutes.</p>
+<p>Pick one.</p>
+<p><strong>Option A: take the site offline and keep the repository.</strong></p>
+<ol><li>In the repository, click <strong>Settings</strong>, then <strong>Pages</strong>.</li><li>Next to <strong>Your site is live at</strong>, click the three dots, then <strong>Unpublish site</strong>.</li><li>Stop the next push from putting it back. Click the <strong>Actions</strong> tab, choose <strong>Deploy to GitHub Pages</strong> in the left list, open the <strong>...</strong> menu at the top right, and click <strong>Disable workflow</strong>.</li></ol>
+<p>To bring the site back, click <strong>Enable workflow</strong>, then <strong>Run workflow</strong>.</p>
+<p><strong>Option B: make the repository private.</strong> Click <strong>Settings</strong>, then <strong>General</strong>. Scroll to the <strong>Danger Zone</strong> at the bottom, click <strong>Change repository visibility</strong>, and choose private. On the free plan GitHub Pages only serves public repositories, so the site stops being served.</p>
+<p><strong>Option C: delete the repository.</strong> In <strong>Settings</strong>, <strong>General</strong>, <strong>Danger Zone</strong>, click <strong>Delete this repository</strong> and type its name to confirm. This cannot be undone.</p>
+<aside class="alert alert-warning" role="note"><p class="alert-title">Warning</p><p><strong>Taking a site down does not take back what was already public.</strong> Search engines, web archives and anyone who copied or forked the repository may still have it. If you pushed a password or key by mistake, treat it as leaked and change it.</p></aside>
+<h2 id="optional-your-own-domain">Optional: your own domain</h2>
+<p class="time"><strong>Time:</strong> 30 minutes of work, then up to 24 hours of waiting.</p>
+<p>A <code>.in</code> or <code>.com</code> name costs roughly 500 to 900 rupees a year. That is an estimate. Prices differ by seller and year, and renewals often cost more. It is the only paid thing here, and you can skip it. Your free address keeps working either way.</p>
+<p><strong>1. Buy the domain</strong> from a seller of your choice.</p>
+<p><strong>2. Verify the domain first.</strong> This stops anyone else from claiming it on GitHub. On github.com click your profile picture, then <strong>Settings</strong>, then <strong>Pages</strong> in the left sidebar. Click <strong>Add a domain</strong>, type your domain, and click <strong>Add domain</strong>. GitHub shows a DNS TXT record to create. Open your seller's DNS settings and create it. Its name looks like <code>_github-pages-challenge-saisuseelmohan2003</code> followed by your domain. After a few minutes (up to 24 hours), return to this page, click the three dots next to the domain, then <strong>Continue verifying</strong>, then <strong>Verify</strong>. Keep the TXT record.</p>
+<p><strong>3. Add the domain to the repository.</strong> Open the repository, then <strong>Settings</strong>, <strong>Pages</strong>. Under <strong>Custom domain</strong>, type your domain and click <strong>Save</strong>. Because you publish with Actions, GitHub adds no <code>CNAME</code> file. That is normal.</p>
+<p><strong>4. Set the DNS records</strong> at your seller. Remove any default records they added for the same name. For a bare domain such as <code>example.com</code>, create four <strong>A</strong> records with the host <code>@</code>, one for each of these addresses:</p>
+<figure class="code code-val"><div class="code-head"><span class="code-cap">Values to copy</span><button type="button" class="copy" aria-label="Copy this block">Copy</button></div><pre tabindex="0"><code>185.199.108.153
+185.199.109.153
+185.199.110.153
+185.199.111.153</code></pre></figure>
+<p>For <code>www</code>, create one <strong>CNAME</strong> record with host <code>www</code> and value <code>saisuseelmohan2003.github.io</code>. Do not add the repository name or <code>https://</code>. Do not create wildcard records.</p>
+<p><strong>5. Wait.</strong> DNS changes can take up to 24 hours. Open <strong>Settings</strong>, <strong>Pages</strong> again and wait for the domain check to pass.</p>
+<p><strong>6. Turn on HTTPS.</strong> Tick <strong>Enforce HTTPS</strong>. It can stay greyed out for up to 24 hours after the DNS records are right.</p>
+<p><strong>7. Tell the site its new address.</strong> Open <code>astro.config.mjs</code>, change the <code>site</code> value from <code>https://saisuseelmohan2003.github.io</code> to your new address (with <code>https://</code>), save, then run the three lines from &quot;Updating the site later&quot;. This fixes the canonical links, the sitemap and the share previews.</p>
+<p class="checkpoint"><strong>You should now see:</strong> your domain opening the site over <code>https://</code>, with a padlock.</p>
+<h2 id="if-something-goes-wrong">If something goes wrong</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">What you see</th><th scope="col">What it means and the fix</th></tr></thead><tbody><tr><th scope="row" data-label="What you see">The first run in <strong>Actions</strong> is red and the <strong>deploy</strong> job fails with a message about Pages, a 404, or &quot;Failed to create deployment&quot;</th><td data-label="What it means and the fix">Pages was not switched to <strong>GitHub Actions</strong> before the first run. Do Step 5. Then open <strong>Actions</strong>, click the red run, and click <strong>Re-run all jobs</strong>.</td></tr><tr><th scope="row" data-label="What you see">The <strong>build</strong> job is red at the <code>npm run build</code> step with a message about Switzer or Fontshare</th><td data-label="What it means and the fix">GitHub could not download the font. Wait a few minutes and click <strong>Re-run all jobs</strong>. If it keeps failing, the message says what to do.</td></tr><tr><th scope="row" data-label="What you see">The <strong>build</strong> job is red somewhere else</th><td data-label="What it means and the fix">Click the red step, read the last lines, and copy them when you ask for help.</td></tr><tr><th scope="row" data-label="What you see">Your address shows a 404</th><td data-label="What it means and the fix">The repository name must be exactly <code>saisuseelmohan2003.github.io</code>. <strong>Source</strong> must be <strong>GitHub Actions</strong>. Wait up to 10 minutes after the first green tick.</td></tr><tr><th scope="row" data-label="What you see">The site shows old content</th><td data-label="What it means and the fix">Press <strong>Ctrl+Shift+R</strong>. Check that the latest run in <strong>Actions</strong> is green.</td></tr><tr><th scope="row" data-label="What you see">The form says &quot;The form is not connected yet&quot;, or the run shows a yellow <strong>Contact form not connected</strong> warning</th><td data-label="What it means and the fix">The variable is missing or misspelled. It must be named exactly <code>WEB3FORMS_KEY</code>. Fix it (Step 6), then <strong>Actions</strong>, latest run, <strong>Re-run all jobs</strong>.</td></tr><tr><th scope="row" data-label="What you see">The form says &quot;Not sent&quot;</th><td data-label="What it means and the fix">Check the key in Step 6. Check Web3Forms for the monthly limit. Turn off ad blockers for the site.</td></tr><tr><th scope="row" data-label="What you see"><code>Author identity unknown</code> on <code>git commit</code></th><td data-label="What it means and the fix">Do Step 2, then run the commit again.</td></tr><tr><th scope="row" data-label="What you see"><code>fatal: unable to auto-detect email address</code></th><td data-label="What it means and the fix">Same cause as above: do Step 2.</td></tr><tr><th scope="row" data-label="What you see">The first <code>git push</code> says <code>! [rejected] main -&gt; main (fetch first)</code></th><td data-label="What it means and the fix">The repository was created with <strong>Add README</strong> switched on, so it is not empty. Delete it (<strong>Settings</strong>, <strong>General</strong>, <strong>Danger Zone</strong>, <strong>Delete this repository</strong>), create it again with <strong>Add README</strong> Off (Step 4), then run <code>git push -u origin main</code> again.</td></tr><tr><th scope="row" data-label="What you see">A later <code>git push</code> is rejected</th><td data-label="What it means and the fix">Something changed on GitHub that you do not have. Run <code>git pull --rebase origin main</code>, then <code>git push</code>.</td></tr><tr><th scope="row" data-label="What you see"><code>error: remote origin already exists</code></th><td data-label="What it means and the fix">Run <code>git remote set-url origin https://github.com/saisuseelmohan2003/saisuseelmohan2003.github.io.git</code>.</td></tr><tr><th scope="row" data-label="What you see">GitHub says the repository name already exists on your account</th><td data-label="What it means and the fix">You created it earlier. Open <a href="https://github.com/saisuseelmohan2003/saisuseelmohan2003.github.io" target="_blank" rel="noopener noreferrer">https://github.com/saisuseelmohan2003/saisuseelmohan2003.github.io</a>. If it is empty, use it and skip Step 4. If it has files you do not want, delete it (<strong>Settings</strong>, <strong>General</strong>, <strong>Danger Zone</strong>) and create it again. Do not pick another name: the site would be served at a sub-path and its links would break.</td></tr><tr><th scope="row" data-label="What you see"><code>remote: Permission to ... denied</code>, <code>Authentication failed</code>, or a 403</th><td data-label="What it means and the fix">The wrong account is signed in, or the token lacks permission. Open <strong>Credential Manager</strong> from the Start menu, choose <strong>Windows Credentials</strong>, remove the entries that start with <code>git:https://github.com</code>, and push again.</td></tr><tr><th scope="row" data-label="What you see"><code>refusing to allow a Personal Access Token to create or update workflow ... without workflow scope</code></th><td data-label="What it means and the fix">Your token lacks the <strong>workflow</strong> permission. Create a new token with both <strong>repo</strong> and <strong>workflow</strong> ticked (Step 8c).</td></tr><tr><th scope="row" data-label="What you see"><code>GH007: Your push would publish a private email address</code></th><td data-label="What it means and the fix">A commit carries a private email. Do Step 2, then &quot;Make one clean commit before you push&quot; below.</td></tr><tr><th scope="row" data-label="What you see"><code>git</code> is not recognized</th><td data-label="What it means and the fix">Close the terminal and open a new one. If it still fails, redo Step 1.</td></tr><tr><th scope="row" data-label="What you see"><code>npm</code> says &quot;running scripts is disabled on this system&quot;</th><td data-label="What it means and the fix">Type <code>npm.cmd</code> instead of <code>npm</code>.</td></tr><tr><th scope="row" data-label="What you see">A wall of <code>LF will be replaced by CRLF</code> warnings</th><td data-label="What it means and the fix">Harmless. It is about Windows line endings. Ignore it.</td></tr><tr><th scope="row" data-label="What you see"><strong>Enforce HTTPS</strong> is greyed out</th><td data-label="What it means and the fix">Wait. It can take up to 24 hours after the DNS records are correct.</td></tr></tbody></table></div>
+<h3 id="make-one-clean-commit-before-you-push">Make one clean commit before you push</h3>
+<p>Use this only before your first successful push. Use it when a commit has the wrong author email, when a private file was already saved in a commit, or when you want a single tidy commit. It throws away your local commit history (not your files), then saves every allowed file again as one commit, using your Step 2 identity and the current <code>.gitignore</code>:</p>
+<figure class="code code-cmd"><div class="code-head"><span class="code-cap">Command: copy it, then paste it into PowerShell</span><button type="button" class="copy" aria-label="Copy this block">Copy</button></div><pre tabindex="0"><code>git update-ref -d refs/heads/main
+git rm -r -f --cached -q .
+git add .
+git commit -m &quot;Launch portfolio&quot;</code></pre></figure>
+<p>Then run <code>git log --format=&quot;%an &lt;%ae&gt;&quot;</code> and check that it shows one line with your noreply address. Run the check from Step 7 again too. If the wrong email is already on GitHub, it stays in the public history. The simplest cure is to do Step 2, delete the repository, create it again (Step 4), and push the clean commit.</p>
+<h2 id="fonts-and-credits">Fonts and credits</h2>
+<p>The site uses two fonts. Neither needs any action from you.</p>
+<ul><li><strong>Switzer</strong> by Indian Type Foundry, distributed free by Fontshare under the ITF Free Font License (<a href="https://www.fontshare.com/fonts/switzer" target="_blank" rel="noopener noreferrer">https://www.fontshare.com/fonts/switzer</a>). Its licence does not allow publishing the font files in a public repository, so this repository does not contain them. The build downloads them from Fontshare automatically and checks them. That is why your first local <code>npm run build</code> needs internet. If the download fails, the build stops with a message that says what to do. Never commit the Switzer files.</li><li><strong>Commit Mono</strong> by Eigil Nikolajsen, under the SIL Open Font License 1.1. The licence text is in <code>public/fonts/OFL-CommitMono.txt</code>.</li></ul>
+</main>
+<footer><p>This page is a self-contained copy of PUBLISHING.md. It makes no network requests. If the two ever differ, PUBLISHING.md is the source of truth.</p></footer>
+</div>
+<div id="live" class="sr-only" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  var live = document.getElementById('live');
+  function say(msg) { if (live) { live.textContent = ''; setTimeout(function () { live.textContent = msg; }, 30); } }
+  function fallbackCopy(text, btn) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '0';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (btn) btn.focus();
+    return ok;
+  }
+  function copyText(text, btn) {
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return fallbackCopy(text, btn); });
+    }
+    return Promise.resolve(fallbackCopy(text, btn));
+  }
+  function reset(btn) { setTimeout(function () { btn.textContent = 'Copy'; btn.removeAttribute('data-state'); }, 2200); }
+  var buttons = document.querySelectorAll('.copy');
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].addEventListener('click', function (e) {
+      var btn = e.currentTarget;
+      var pre = btn.closest('.code').querySelector('pre');
+      var text = pre.textContent.replace(/\s+$/, '');
+      copyText(text, btn).then(function (ok) {
+        if (ok) {
+          btn.textContent = 'Copied';
+          btn.setAttribute('data-state', 'done');
+          say('Copied to the clipboard.');
+        } else {
+          btn.textContent = 'Press Ctrl+C';
+          btn.setAttribute('data-state', 'fail');
+          var sel = window.getSelection();
+          var range = document.createRange();
+          range.selectNodeContents(pre);
+          sel.removeAllRanges();
+          sel.addRange(range);
+          say('Copy was blocked. The text is selected: press Control and C to copy it.');
+        }
+        reset(btn);
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>

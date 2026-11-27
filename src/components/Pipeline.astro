@@ -1,0 +1,148 @@
+---
+// Stroke-drawn pipeline diagram generated from src/data/pipelines.ts.
+// Horizontal layered layout on wide screens; a vertical rail layout under 900px.
+import { pipelines, type PNode } from '../data/pipelines';
+
+interface Props {
+  slug: string;
+  variant?: 'full' | 'compact';
+}
+const { slug, variant = 'full' } = Astro.props;
+const p = pipelines[slug];
+const compact = variant === 'compact';
+const uid = `pipe-${slug}-${variant}`;
+
+// ---- horizontal ----
+const colW = compact ? 184 : 232;
+const nodeW = compact ? 156 : 196;
+const gapX = colW - nodeW;
+const hOf = (n: PNode) => (compact ? 32 : 46 + 16 * (n.sub?.length ?? 0));
+const maxH = Math.max(...p.nodes.map(hOf));
+const pitch = maxH + 24;
+const maxCol = Math.max(...p.nodes.map((n) => n.col));
+const maxRow = Math.max(...p.nodes.map((n) => n.row));
+
+const pos = new Map(
+  p.nodes.map((n) => {
+    const h = hOf(n);
+    const cy = 2 + n.row * pitch + maxH / 2;
+    return [n.id, { n, x: 2 + n.col * colW, y: cy - h / 2, h, cy }];
+  }),
+);
+const W = 4 + maxCol * colW + nodeW;
+const H = 4 + maxRow * pitch + maxH;
+
+function elbow(sx: number, sy: number, tx: number, ty: number) {
+  if (Math.abs(ty - sy) < 0.5) return `M${sx} ${sy}H${tx}`;
+  const midX = tx - gapX / 2;
+  const dir = Math.sign(ty - sy);
+  const r = Math.min(8, Math.abs(ty - sy) / 2, gapX / 2 - 2);
+  return `M${sx} ${sy}H${midX - r}Q${midX} ${sy} ${midX} ${sy + dir * r}V${ty - dir * r}Q${midX} ${ty} ${midX + r} ${ty}H${tx}`;
+}
+
+const hEdges = p.edges.map(([a, b]) => {
+  const s = pos.get(a)!;
+  const t = pos.get(b)!;
+  const tx = t.x - 1;
+  return {
+    d: elbow(s.x + nodeW, s.cy, tx, t.cy),
+    head: `M${tx - 5} ${t.cy - 3.5}L${tx} ${t.cy}L${tx - 5} ${t.cy + 3.5}`,
+    i: s.n.col + 1,
+  };
+});
+
+// ---- vertical rail (full variant only) ----
+const vW = 340;
+const railX = 8;
+const vNodeX = 30;
+const vNodeW = vW - vNodeX - 2;
+const layers = [...new Set(p.nodes.map((n) => n.col))].sort((a, b) => a - b);
+let y = 4;
+const vNodes: Array<{ n: PNode; x: number; y: number; h: number; cy: number; layer: number }> = [];
+const vDots: number[] = [];
+layers.forEach((col, li) => {
+  if (li > 0) y += 22;
+  vDots.push(y + 23);
+  p.nodes
+    .filter((n) => n.col === col)
+    .sort((a, b) => a.row - b.row)
+    .forEach((n) => {
+      const h = 46 + 16 * (n.sub?.length ?? 0);
+      vNodes.push({ n, x: vNodeX, y, h, cy: y + 23, layer: li });
+      y += h + 8;
+    });
+});
+const vH = y + 2;
+const railTop = vNodes[0].cy;
+const railBottom = vNodes[vNodes.length - 1].cy;
+---
+{
+  compact ? (
+    <svg
+      class="pipe pipe--h pipe--compact"
+      viewBox={`0 0 ${W} ${H}`}
+      style={`--pipe-w:${W}px`}
+      role="img"
+      aria-labelledby={`${uid}-t`}
+    >
+      <title id={`${uid}-t`}>{p.title}. {p.desc}</title>
+      {hEdges.map((e) => (
+        <g style={`--i:${e.i}`}>
+          <path class="pipe__edge pipe__edge--data draw" d={e.d} pathLength="1" />
+          <path class="pipe__edge pipe__edge--data draw" d={e.head} pathLength="1" />
+        </g>
+      ))}
+      {[...pos.values()].map((b) => (
+        <g style={`--i:${b.n.col}`}>
+          <rect class:list={['pipe__node draw', { 'pipe__node--data': b.n.data }]} x={b.x} y={b.y} width={nodeW} height={b.h} rx="2" pathLength="1" />
+          <text class="pipe__label" x={b.x + 12} y={b.y + 21}>{b.n.label}</text>
+        </g>
+      ))}
+    </svg>
+  ) : (
+    <div class="pipe-wrap">
+      <svg
+        class="pipe pipe--h"
+        viewBox={`0 0 ${W} ${H}`}
+        style={`--pipe-w:${W}px`}
+        role="img"
+        aria-labelledby={`${uid}-t ${uid}-d`}
+      >
+        <title id={`${uid}-t`}>{p.title}</title>
+        <desc id={`${uid}-d`}>{p.desc}</desc>
+        {hEdges.map((e) => (
+          <g style={`--i:${e.i}`}>
+            <path class="pipe__edge pipe__edge--data draw" d={e.d} pathLength="1" />
+            <path class="pipe__edge pipe__edge--data draw" d={e.head} pathLength="1" />
+          </g>
+        ))}
+        {[...pos.values()].map((b) => (
+          <g style={`--i:${b.n.col}`}>
+            <rect class:list={['pipe__node draw', { 'pipe__node--data': b.n.data }]} x={b.x} y={b.y} width={nodeW} height={b.h} rx="2" pathLength="1" />
+            <text class="pipe__label" x={b.x + 14} y={b.y + 29}>{b.n.label}</text>
+            {(b.n.sub ?? []).map((s, k) => (
+              <text class="pipe__sub" x={b.x + 14} y={b.y + 47 + k * 16}>{s}</text>
+            ))}
+          </g>
+        ))}
+      </svg>
+      <svg class="pipe pipe--v" viewBox={`0 0 ${vW} ${vH}`} role="img" aria-labelledby={`${uid}-vt`}>
+        <title id={`${uid}-vt`}>{p.title}. {p.desc}</title>
+        <path class="pipe__edge pipe__edge--data draw" d={`M${railX} ${railTop}V${railBottom}`} pathLength="1" />
+        {vDots.map((dy) => (
+          <rect class="pipe__node pipe__node--data" x={railX - 3} y={dy - 3} width="6" height="6" />
+        ))}
+        {vNodes.map((b) => (
+          <g style={`--i:${b.layer}`}>
+            <path class="pipe__edge pipe__edge--data draw" d={`M${railX} ${b.cy}H${b.x - 1}`} pathLength="1" />
+            <rect class:list={['pipe__node draw', { 'pipe__node--data': b.n.data }]} x={b.x} y={b.y} width={vNodeW} height={b.h} rx="2" pathLength="1" />
+            <text class="pipe__label" x={b.x + 14} y={b.y + 29}>{b.n.label}</text>
+            {(b.n.sub ?? []).map((s, k) => (
+              <text class="pipe__sub" x={b.x + 14} y={b.y + 47 + k * 16}>{s}</text>
+            ))}
+          </g>
+        ))}
+      </svg>
+    </div>
+  )
+}

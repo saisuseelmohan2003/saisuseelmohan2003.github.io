@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found | Sai Suseel Mohan Saride" noindex>
+  <header class="nf frame grid12" data-org="general">
+    <h1>Page not found</h1>
+    <p>Nothing is published at this address; go to the <a href="/">home page</a> or the <a href="/archive/">archive</a>.</p>
+  </header>
+</Base>
+
+<style>
+  .nf { padding-block: clamp(2rem, 6vw, 4rem) clamp(4rem, 12vw, 8rem); row-gap: 1rem; }
+  .nf h1 { grid-column: 1 / -1; font-size: var(--fs-44); }
+  .nf p { grid-column: 1 / -1; max-width: 62ch; color: var(--muted); }
+  .nf a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--muted); }
+  .nf a:hover { text-decoration-color: var(--ink); }
+  @media (min-width: 1024px) {
+    .nf h1 { grid-column: 1 / span 4; }
+    .nf p { grid-column: 5 / span 8; align-self: end; }
+  }
+</style>

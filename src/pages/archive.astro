@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import { archive, orgName } from '../data/site';
+---
+<Base
+  title="Archive | Sai Suseel Mohan Saride"
+  description="The projects Sai Suseel Mohan Saride lists on his resume for Reliance Retail and Aukera Jewellery, with stack and measured outcome."
+>
+  <header class="arch-head frame grid12" data-org="general">
+    <h1>Archive</h1>
+    <p>The projects listed on the resume, newest employer first. Rows with a case study link to it.</p>
+  </header>
+  <section class="frame" data-structure="table" data-density="dense" aria-label="Projects listed on the resume">
+    <table class="arch">
+      <caption class="sr-only">Projects by year, organisation, stack and outcome</caption>
+      <thead class="mono">
+        <tr>
+          <th scope="col">Year</th>
+          <th scope="col">Project</th>
+          <th scope="col">Organisation</th>
+          <th scope="col">Stack</th>
+          <th scope="col">Outcome</th>
+        </tr>
+      </thead>
+      <tbody>
+        {archive.map((a) => (
+          <tr id={a.id} data-org={a.org}>
+            <td class="arch__year mono"><time>{a.year}</time></td>
+            <td class="arch__project">{a.href ? <a href={a.href}>{a.project}</a> : a.project}</td>
+            <td class="arch__org mono">{orgName[a.org]}</td>
+            <td class="arch__stack">{a.stack}</td>
+            <td class="arch__outcome">{a.outcome}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+</Base>
+
+<style>
+  /* Stack and outcome are sentences, so they read in Switzer; the mono face stays on year, organisation and headers. */
+  .arch__stack, .arch__outcome { font-family: var(--sans); font-size: var(--fs-14); color: var(--muted); }
+</style>

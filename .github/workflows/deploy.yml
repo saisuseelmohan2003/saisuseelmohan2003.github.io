@@ -1,0 +1,54 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Never cancel a deploy that is already running: an interrupted Pages deploy can leave the site half-updated.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # The contact form key lives under Settings > Secrets and variables > Actions > Variables,
+      # in a variable named WEB3FORMS_KEY. A Web3Forms access key is public by design, so a variable is fine.
+      - name: Warn when the contact form key is missing
+        env:
+          WEB3FORMS_KEY: ${{ vars.WEB3FORMS_KEY }}
+        run: |
+          if [ -z "$WEB3FORMS_KEY" ]; then
+            echo "::warning title=Contact form not connected::The WEB3FORMS_KEY variable is empty, so the form will say it is not connected. Add it under Settings > Secrets and variables > Actions > Variables, then re-run this workflow."
+          fi
+      # "npm run build" first downloads the Switzer font files from Fontshare (the prebuild script).
+      - run: npm run build
+        env:
+          PUBLIC_WEB3FORMS_KEY: ${{ vars.WEB3FORMS_KEY }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

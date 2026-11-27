@@ -1,0 +1,64 @@
+# build output
+dist/
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+
+# environment variables: every .env file, including .env.local and .env.development
+.env*
+*.local
+
+# macOS-specific files
+.DS_Store
+
+# Windows-specific files
+Thumbs.db
+Desktop.ini
+
+# jetbrains setting folder
+.idea/
+
+# private notes, not for the public repo
+Extra info on my projects.txt
+
+# Private project docs and QA output: kept on this computer, not published.
+# (Owner decision 2026-11-27: the public repo is site + README + guide only.)
+CLAUDE.md
+CONTENT.md
+DESIGN.md
+RUBRIC.md
+SCORECARD.md
+qa/
+.env.example
+.vscode/
+# duplicate of public/resume.pdf, which is the copy the site serves
+Sai_Suseel_Mohan_Resume_Latest.pdf
+# Switzer font files: the licence does not allow them in a public repo.
+# `npm run build` downloads them from Fontshare (scripts/fetch-fonts.mjs).
+src/assets/fonts-ttf/Switzer-Regular.otf
+src/assets/fonts-ttf/Switzer-Medium.otf
+src/assets/fonts-ttf/Switzer-Semibold.otf
+src/assets/fonts-ttf/Switzer-Variable.ttf
+public/fonts/switzer-var.woff2
+
+# QA tooling: stays on this computer with the private docs and qa/ output
+scripts/qa.mjs
+scripts/lighthouse.mjs
+scripts/peek.mjs
+
+# Added by code-review-graph
+.code-review-graph/
+
+# local tooling config and session state: never public
+.claude/
+.mcp.json
+.handoff/

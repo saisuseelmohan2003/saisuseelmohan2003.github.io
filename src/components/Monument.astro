@@ -1,0 +1,24 @@
+---
+// One number per viewport. Weight and mask reveal are scroll-driven in CSS; the default state is final.
+import type { Org } from '../data/site';
+interface Props {
+  id: string;
+  fig: string;
+  pre?: string;
+  post?: string;
+  unit: string;
+  caption: string;
+  org: Org;
+  href: string;
+  hrefLabel: string;
+}
+const { id, fig, pre, post, unit, caption, org, href, hrefLabel } = Astro.props;
+---
+<div class="monument" data-structure="monument" data-density="open" data-org={org} role="group" aria-labelledby={id}>
+  <div class="monument__mask">
+    <p class="monument__num fig" id={id}>
+      {pre && <span class="monument__affix monument__affix--pre">{pre}</span>}{fig}{post && <span class="monument__affix monument__affix--post">{post}</span>}
+    </p>
+  </div>
+  <p class="monument__cap frame"><strong>{unit}</strong> {caption} <a href={href}>{hrefLabel}</a></p>
+</div>

@@ -1,0 +1,46 @@
+---
+// ⌘K / Ctrl K palette over the site's own content. Without JavaScript it never opens and the footer index does the same job.
+import { cases, archive, person, orgName } from '../data/site';
+
+const items = [
+  ...cases.map((c) => ({ label: c.title, hint: `case ${c.n}, ${orgName[c.org]}`, href: `/work/${c.slug}/` })),
+  { label: 'Record', hint: 'section 01', href: '/#record' },
+  { label: 'Work', hint: 'section 02', href: '/#work' },
+  { label: 'Experience', hint: 'section 03', href: '/#experience' },
+  { label: 'Capabilities', hint: 'section 04', href: '/#capabilities' },
+  { label: 'Changelog', hint: 'section 05', href: '/#changelog' },
+  { label: 'Contact', hint: 'section 06', href: '/#contact' },
+  { label: 'Archive', hint: 'every project, one table', href: '/archive/' },
+  ...archive.map((a) => ({ label: a.project, hint: `archive, ${orgName[a.org]}`, href: `/archive/#${a.id}` })),
+  { label: 'Copy email address', hint: person.email, action: 'copy' },
+  { label: 'Email', hint: 'opens your mail app', href: `mailto:${person.email}` },
+  { label: 'Resume PDF', hint: person.resumeLabel, href: '/resume.pdf' },
+  { label: 'LinkedIn', hint: person.linkedinLabel, href: person.linkedin },
+  { label: 'GitHub', hint: person.githubLabel, href: person.github },
+  { label: 'llms.txt', hint: 'this site, for agents', href: '/llms.txt' },
+];
+// Escape "<" so no item text can close the script element.
+const itemsJson = JSON.stringify(items).replace(/</g, '\\u003c');
+---
+<dialog class="palette" data-palette aria-label="Search this site">
+  <input
+    class="palette__input"
+    type="text"
+    role="combobox"
+    aria-expanded="true"
+    aria-controls="palette-list"
+    aria-autocomplete="list"
+    aria-label="Search pages, projects and actions"
+    placeholder="Search pages, projects, actions"
+    autocomplete="off"
+    spellcheck="false"
+    data-palette-input
+  />
+  <ul class="palette__list" id="palette-list" role="listbox" tabindex="-1" aria-label="Results" data-palette-list></ul>
+  <p class="palette__hint mono" data-palette-hint aria-live="polite">Arrow keys to move, Enter to open, Esc to close</p>
+  <script type="application/json" data-palette-items set:html={itemsJson} />
+</dialog>
+
+<script>
+  import '../scripts/palette';
+</script>
