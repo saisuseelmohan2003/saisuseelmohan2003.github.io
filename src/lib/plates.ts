@@ -39,8 +39,8 @@ function reviewModeration() {
   const gap = 80;
   const bw = (W - 160 - gap) / 2;
   return wrap(
-    markGrid(1000, 962, { x: 80, y: 95, w: bw, h: 560 }, BLUE, 40) +
-      markGrid(1000, 600, { x: 80 + bw + gap, y: 95, w: bw, h: 560 }, '#6f7f96', 40),
+    markGrid(1000, 962, { x: 80, y: 95, w: bw, h: 560 }, BLUE) +
+      markGrid(1000, 600, { x: 80 + bw + gap, y: 95, w: bw, h: 560 }, "#6f7f96"),
   );
 }
 
@@ -144,22 +144,33 @@ function invoiceValidation() {
   return wrap(s);
 }
 
-export const plates: Record<string, { svg: () => string; alt: string }> = {
+// 40% accuracy improvement: two bands on one pitch, the second 40% longer (scale only, not a sample).
+function ragQa() {
+  const p = (W - 160) / 28;
+  const band = (cols: number, y: number, colour: string) => markGrid(cols * 5, cols * 5, { x: 80, y, w: cols * p, h: 5 * p }, colour, cols);
+  const top = (H - (10 * p + 70)) / 2;
+  return wrap(band(20, top, '#6f7f96') + band(28, top + 5 * p + 70, BLUE));
+}
+
+// crop: the marks sit inside the middle 600px, so case pages may show the plate at 2:1 on desktop.
+export const plates: Record<string, { svg: () => string; alt: string; crop?: boolean }> = {
   'review-moderation': {
     svg: reviewModeration,
-    alt: 'Two fields of 1,000 marks each: 962 lit for classifier accuracy, 600 lit for manual moderation.',
+    crop: true,
+    alt: 'Two fields of marks drawn to scale: the left lit to 96.2% for classifier accuracy, the right to 60% for manual moderation.',
   },
-  'pnl-reporting': { svg: pnlReporting, alt: 'One continuous line through 842 marks, one per store reported every month.' },
+  'pnl-reporting': { svg: pnlReporting, crop: true, alt: 'One continuous line through 842 marks, one per store reported every month.' },
   'merchandising-pipeline': {
     svg: merchandising,
     alt: 'Nine source lines merging into one report that fans out to every store, with six app squares below.',
   },
   'ai-share-of-voice': {
     svg: shareOfVoice,
-    alt: 'A spiral of 1,000 dots: 361 amber for Aukera’s share of voice, 166 light for the nearest rival.',
+    alt: 'A spiral of dots drawn to scale: the amber share is Aukera’s 36.1% share of voice, the light share the nearest rival’s 16.6%.',
   },
   'store-reputation-monitor': { svg: storeMonitor, alt: 'A ring of 31 marks, one per store, with 13 ticks for the complaint categories.' },
   'pricing-tracker': { svg: pricingTracker, alt: 'A grid of 86 marks, one per verified data point.' },
   'seo-audit': { svg: seoAudit, alt: 'Two grids: 28 marks for pages audited, 55 for queries in the gap analysis.' },
+  'rag-qa': { svg: ragQa, alt: 'Two bands of marks on one pitch: the lower band is 40% longer, for the accuracy improvement.' },
   'invoice-validation': { svg: invoiceValidation, alt: 'Seven bands, one per gigabyte of monthly vendor billing data.' },
 };

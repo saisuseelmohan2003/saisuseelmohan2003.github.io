@@ -163,7 +163,7 @@ img { display: block; max-width: 100%; height: auto; }
 .hero { padding-top: clamp(1.25rem, 3.5vh, 2.75rem); padding-bottom: clamp(3rem, 8vw, 6rem); }
 .hero__meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1.5rem; color: var(--muted); }
 .hero__avail { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--ink); }
-.hero__avail::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #5bd18b; box-shadow: 0 0 0 3px #5bd18b33; }
+.hero__avail::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--ink); }
 .hero__name {
   margin-top: clamp(0.75rem, 2.5vh, 1.75rem);
   font-size: var(--t-mega);
@@ -174,7 +174,14 @@ img { display: block; max-width: 100%; height: auto; }
 .hero__line { display: block; white-space: nowrap; }
 .hero__line + .hero__line { color: var(--muted); }
 .ch { display: inline-block; }
-.hero__body { margin-top: clamp(1.25rem, 4vh, 2.75rem); row-gap: 2rem; align-items: end; }
+.hero__body { margin-top: clamp(1.25rem, 4vh, 2.75rem); row-gap: 1.75rem; align-items: end; }
+/* Phones: the name fills the width and the field starts inside the first screen. */
+@media (max-width: 1023.98px) {
+  .hero__name { font-size: 15.2vw; }
+  .hero__body { margin-top: 1.25rem; }
+  .hero__cta { flex-wrap: nowrap; gap: 0.4rem; }
+  .hero__cta .btn { padding-inline: 0.95rem; }
+}
 .hero__intro { grid-column: 1 / -1; }
 .hero__role { font-size: var(--t-lg); font-weight: 600; letter-spacing: -0.015em; }
 .hero__thesis { margin-top: 0.5rem; font-size: var(--t-xl); font-weight: 500; line-height: 1.08; letter-spacing: -0.03em; max-width: 18ch; }
@@ -200,8 +207,17 @@ img { display: block; max-width: 100%; height: auto; }
   transition: opacity 160ms var(--ease-std);
 }
 .field[data-probing] .field__probe { opacity: 1; }
-.field__read { margin-top: 0.75rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1.25rem; color: var(--muted); }
-.field__now { color: var(--ink); }
+.field__read { margin-top: 0.75rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.25rem 1.25rem; color: var(--muted); }
+/* The live readout is a big number (>=28px), so it follows the number rule: Switzer, tabular. */
+.field__count { display: inline-flex; align-items: baseline; gap: 0.6rem; }
+.field__now { color: var(--ink); font-size: var(--t-xl); min-width: 5.2ch; }
+/* A label on the object itself, on a solid chip so it reads over any mark. */
+.field__tag {
+  position: absolute; left: 0.75rem; top: 0.75rem; z-index: 1; pointer-events: none;
+  display: grid; gap: 0.35rem; padding: 0.7rem 0.85rem 0.75rem; border-radius: 4px;
+  background: var(--bg); color: var(--ink);
+}
+.field__tag .fig { font-size: var(--t-xl); color: var(--blue); }
 .field__cap { margin-top: 0.4rem; color: var(--muted); font-size: var(--t-sm); max-width: 62ch; }
 .field__static { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
@@ -231,7 +247,7 @@ img { display: block; max-width: 100%; height: auto; }
 .wrow__line { margin-top: 0.9rem; max-width: 52ch; color: var(--muted); }
 .wrow__go { margin-top: 1.25rem; display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; font-size: var(--t-sm); }
 .wrow__plate { grid-column: 1 / -1; overflow: hidden; border-radius: 6px; background: var(--s1); }
-.zoom { display: block; transition: transform 700ms var(--ease-out); }
+.zoom { display: block; transition: transform 450ms var(--ease-out); }
 .wrow__plate img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 .wrow:hover .zoom { transform: scale(1.035); }
 .wrow:hover .wrow__title a { text-decoration: underline; text-decoration-thickness: 2px; }
@@ -248,7 +264,8 @@ img { display: block; max-width: 100%; height: auto; }
 }
 
 /* ---------- monument: one number per viewport ---------- */
-.monument { padding-block: var(--sec); text-align: center; overflow: hidden; }
+/* The neighbouring sections already pad by --sec; padding here too left a 300px dead band. */
+.monument { padding-block: 0; text-align: center; overflow: hidden; }
 .monument__num { margin: 0; font-size: clamp(5rem, 24vw, 22rem); color: var(--org, var(--ink)); white-space: nowrap; }
 .monument__cap { margin: 1.75rem auto 0; max-width: 40ch; font-size: var(--t-lg); line-height: 1.4; color: var(--muted); padding-inline: var(--gutter); }
 .monument__cap strong { color: var(--ink); }
@@ -259,8 +276,6 @@ img { display: block; max-width: 100%; height: auto; }
 .card { position: relative; display: flex; flex-direction: column; background: var(--s1); border: 1px solid var(--hair); border-radius: 6px; overflow: hidden; }
 .card__art { aspect-ratio: 16 / 10; background: var(--s1); border-bottom: 1px solid var(--hair); overflow: hidden; }
 .card__art img { width: 100%; height: 100%; object-fit: cover; }
-.card__type { aspect-ratio: 16 / 10; display: grid; place-content: center; text-align: center; gap: 0.9rem; border-bottom: 1px solid var(--hair); background: radial-gradient(circle at 50% 45%, #4f9ef02e, transparent 62%), var(--s1); }
-.card__type .fig { font-size: clamp(4rem, 12vw, 9rem); color: var(--org); }
 .card__body { padding: clamp(1.25rem, 2.5vw, 2rem); display: grid; gap: 0.6rem; align-content: start; }
 .card__fig { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.25rem 0.75rem; }
 .card__fig .fig { font-size: var(--t-2xl); color: var(--org); white-space: nowrap; }
@@ -373,6 +388,8 @@ img { display: block; max-width: 100%; height: auto; }
 .case-fig__unit { font-size: var(--t-lg); font-weight: 600; letter-spacing: -0.015em; max-width: 14ch; line-height: 1.2; }
 .case-plate { margin-top: clamp(2rem, 4vw, 3.5rem); border-radius: 6px; overflow: hidden; background: var(--s1); }
 .case-plate img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+/* Desktop: crop the plate's empty margins so the marks fill the frame. */
+@media (min-width: 1024px) { .case-plate[data-crop] img { aspect-ratio: 2 / 1; } }
 .case-plate__cap { margin-top: 0.75rem; color: var(--muted); font-size: var(--t-sm); max-width: 70ch; }
 .case-body { padding-block: var(--sec); }
 .case-nav { display: none; }
@@ -384,7 +401,12 @@ img { display: block; max-width: 100%; height: auto; }
 .did { list-style: none; margin: 0; padding: 0; counter-reset: did; display: grid; gap: 1.25rem; max-width: 56ch; }
 .did li { counter-increment: did; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 0.75rem; font-size: var(--t-lg); line-height: 1.45; }
 .did li::before { content: counter(did, decimal-leading-zero); font-family: var(--mono); font-size: var(--t-xs); color: var(--org, var(--muted)); padding-top: 0.45rem; }
-.res { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 2rem var(--gap); }
+.res { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem var(--gap); }
+/* Two columns; an odd count gives the first (anchor) result a full row, so no tile is orphaned. */
+@media (min-width: 640px) {
+  .res { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .res:has(> :last-child:nth-child(odd)) > :first-child { grid-column: 1 / -1; }
+}
 .res__item { padding: 1.5rem 0 0; border-top: 2px solid var(--org, var(--ink)); }
 .res__fig { display: block; font-size: clamp(3rem, 7vw, 5.5rem); }
 .res__label { display: block; margin-top: 0.6rem; color: var(--muted); max-width: 24ch; }
@@ -410,7 +432,7 @@ img { display: block; max-width: 100%; height: auto; }
 /* ---------- pipelines (case diagrams) ---------- */
 .pipe { display: block; width: 100%; height: auto; overflow: visible; }
 .pipe--h { max-width: var(--pipe-w, 1128px); }
-.pipe--v { display: block; max-width: 30rem; }
+.pipe--v { display: block; max-width: 30rem; margin-inline: auto; }
 .pipe-wrap .pipe--h { display: none; }
 @media (min-width: 900px) {
   .pipe-wrap .pipe--h { display: block; }
@@ -496,8 +518,9 @@ img { display: block; max-width: 100%; height: auto; }
   ::view-transition-group(*) { animation-duration: 420ms; animation-timing-function: var(--ease-out); }
 
   /* Load: the name's letters rise into place. They start visible (no hidden LCP), only offset. */
-  .hero__name .ch { animation: ch-in 700ms var(--ease-out) backwards; animation-delay: calc(var(--i) * 22ms); }
-  .hero__intro, .hero__fieldwrap { animation: fade-up 700ms var(--ease-out) 180ms backwards; }
+  /* Whole reveal ends by 700ms: 460ms per letter + 12ms stagger over ~19 letters. */
+  .hero__name .ch { animation: ch-in 460ms var(--ease-out) backwards; animation-delay: calc(var(--i) * 12ms); }
+  .hero__intro, .hero__fieldwrap { animation: fade-up 500ms var(--ease-out) 150ms backwards; }
 
   @supports (animation-timeline: scroll()) {
     .hdr__progress { animation: grow linear both; animation-timeline: scroll(root); }

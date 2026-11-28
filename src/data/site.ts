@@ -9,7 +9,7 @@ export const orgName: Record<Exclude<Org, 'general'>, string> = {
 
 export const person = {
   name: 'Sai Suseel Mohan Saride',
-  title: 'AI Solutions & Business Analyst',
+  title: 'AI Solutions and Business Analyst',
   // The value proposition: an outcome, in under ten words.
   thesis: ['I turn manual retail work', 'into systems that run.'],
   // Resume summary, condensed: "2+ years building automated data pipelines, BI dashboards, and AI/LLM-powered tools for retail and D2C brands".
@@ -22,11 +22,11 @@ export const person = {
   city: 'Bengaluru',
   availability: 'Open to AI, analytics and data roles, in India or remote.',
   description:
-    'Sai Suseel Mohan Saride, AI Solutions & Business Analyst in Bengaluru: data pipelines, ML classifiers and LLM tools for Reliance Retail and Aukera Jewellery.',
+    'Sai Suseel Mohan Saride, AI Solutions and Business Analyst in Bengaluru: data pipelines, ML classifiers and LLM tools for Reliance Retail and Aukera Jewellery.',
 };
 
 export const hero = {
-  latest: { role: 'AI Solutions & Business Analyst', org: 'Aukera Jewellery', dates: 'Feb 2026 – Sep 2026' },
+  latest: { role: 'AI Solutions and Business Analyst', org: 'Aukera Jewellery', dates: 'Feb 2026 – Sep 2026' },
   before: { role: 'Data Analyst', org: 'Reliance Retail', dates: 'May 2024 – Feb 2026' },
   field: {
     dataset: 'A chunk-processing pipeline over 19.8M delivery records',
@@ -64,6 +64,7 @@ export const record: Array<{
     line: 'A RAG-based Q&A system built on LLaMA 3 and Ollama.',
     org: 'reliance',
     kind: 'RAG',
+    plate: 'rag-qa',
   },
   {
     fig: '86+',
@@ -144,8 +145,8 @@ export const cases: CaseStudy[] = [
     role: 'Data Analyst',
     anchor: { fig: '20x', unit: 'moderation capacity' },
     tldr: 'Moderation went from 20 days to real time: 20x capacity, 83% lower cost and 2,400+ hours a month saved.',
-    line: 'Moderation went from 20 days to real time, at 83% lower cost, with 2,400+ hours a month saved.',
-    plateCap: 'Plate: two fields of 1,000 marks each, drawn to scale. Left, 962 lit: classifier accuracy of 96.2%. Right, 600 lit: manual moderation at 60%.',
+    line: 'Moderation went from 20 days to real time, at 83% lower cost, with Gemma LLM classifiers screening reviews and images.',
+    plateCap: 'Plate: two fields of 1,000 marks each, drawn to scale. Left field lit to 96.2%, the classifier’s accuracy. Right field lit to 60%, manual moderation.',
     summary: 'From 20 days to real time.',
     problem:
       'Customer reviews and review images were moderated by hand. Moderation took 20 days, and manual review filtering was 60% accurate.',
@@ -161,7 +162,12 @@ export const cases: CaseStudy[] = [
       { fig: '96.2%', label: 'classifier accuracy, against 60% manual' },
       { fig: '40%', label: 'lift in high-quality published reviews' },
     ],
-    tools: ['ML classifiers', 'Image moderation'],
+    tools: [
+      'Gemma LLM classifiers for text reviews',
+      'Separate models for relevance, inappropriate content, language and keyword enrichment',
+      'Gemma LLM image pipelines per product category: PII, nudity and violence, screenshots, packaging photos',
+      'Adaptive prompts and rejection logic per category',
+    ],
   },
   {
     slug: 'pnl-reporting',
@@ -186,14 +192,19 @@ export const cases: CaseStudy[] = [
       { fig: '93', label: 'cities covered' },
       { fig: '16', label: 'analytical templates generated' },
     ],
-    tools: ['Automated reporting pipeline', 'Multi-source data'],
+    tools: [
+      'End-to-end pipeline automation, no manual steps',
+      'Multi-source data consolidation',
+      'Templated analytical reports, generated monthly',
+      'Removing manual errors from financial analysis',
+    ],
   },
   {
     slug: 'merchandising-pipeline',
     title: 'Merchandising pipeline and internal apps',
     org: 'aukera',
     dates: 'Feb 2026 – Sep 2026',
-    role: 'AI Solutions & Business Analyst',
+    role: 'AI Solutions and Business Analyst',
     anchor: { fig: '9+', unit: 'sources merged daily' },
     tldr: 'Every day, 9+ raw sources merge into one master Stock & Sales Report that feeds replenishment for every store, and 6+ internal apps replaced spreadsheet workflows.',
     line: 'A master Stock & Sales Report, built daily, feeds replenishment for every store; 6+ internal apps replaced spreadsheets.',
@@ -217,11 +228,11 @@ export const cases: CaseStudy[] = [
     title: 'AI share-of-voice audit',
     org: 'aukera',
     dates: 'Feb 2026 – Sep 2026',
-    role: 'AI Solutions & Business Analyst',
+    role: 'AI Solutions and Business Analyst',
     anchor: { fig: '36.1%', unit: 'AI share of voice' },
     tldr: 'Across 7 AI assistants, Aukera had a 95.8% brand-mention rate and 36.1% share of voice, against 16.6% for the nearest rival.',
     line: 'A brand audit across 7 AI assistants: a 95.8% brand-mention rate, against a 16.6% share of voice for the nearest rival.',
-    plateCap: 'Plate: 1,000 dots, scale only. 361 amber dots are Aukera’s 36.1% share of voice; 166 light dots are the nearest rival’s 16.6%.',
+    plateCap: 'Plate: 1,000 dots, scale only. The amber share is Aukera’s 36.1% share of voice; the light share is the nearest rival’s 16.6%.',
     summary: '7 AI assistants audited.',
     problem: 'How visible is Aukera when people ask AI assistants, and how does it compare with its nearest rival?',
     did: [
@@ -309,7 +320,7 @@ export const experience = [
   {
     org: 'aukera' as const,
     name: 'Aukera Jewellery',
-    role: 'AI Solutions & Business Analyst',
+    role: 'AI Solutions and Business Analyst',
     dates: 'Feb 2026 – Sep 2026',
     place: 'Bengaluru',
     scope: 'Owned analytics, automation and AI initiatives across merchandising, growth and competitive intelligence.',

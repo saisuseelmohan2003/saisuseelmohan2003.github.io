@@ -27,12 +27,17 @@ echo.
 set "MSG="
 set /p "MSG=Describe your change in a few words (or press Enter for 'Update site'): "
 if not defined MSG set "MSG=Update site"
-git add -A
+rem Save only the site itself. Notes, QA output and anything else in the folder stay on this computer.
+git add -A -- src public .github README.md UPDATE-GUIDE.md astro.config.mjs package.json package-lock.json tsconfig.json preview-site.cmd publish-site.cmd .gitignore scripts/fetch-fonts.mjs scripts/make-assets.mjs
 git diff --cached --quiet || git commit -m "%MSG%"
+echo.
+echo Not published (other files in the folder, left as they are):
+git status --short --untracked-files=normal -- . ":(exclude)src" ":(exclude)public"
 
 if /i not "%BRANCH%"=="main" (
   echo.
-  echo [3/4] Moving "%BRANCH%" into main...
+  echo [3/4] Moving "%BRANCH%" into main. These saved changes will go live:
+  git log --oneline main..%BRANCH%
   git switch main || goto :fail
   git pull origin main || goto :fail
   git merge --no-ff --no-edit "%BRANCH%" || goto :fail

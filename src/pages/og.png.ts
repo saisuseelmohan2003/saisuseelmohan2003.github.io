@@ -10,7 +10,7 @@ export const GET: APIRoute = () => {
   <text x="56" y="76" font-family="Switzer" font-weight="500" font-size="34" fill="#ecedee">${person.name}</text>
   <text x="54" y="150" font-family="Switzer" font-weight="500" font-size="58" letter-spacing="-2" fill="#ecedee">${person.thesis[0]}</text>
   <text x="54" y="208" font-family="Switzer" font-weight="500" font-size="58" letter-spacing="-2" fill="#ecedee">${person.thesis[1]}</text>
-  <text x="1144" y="76" text-anchor="end" font-family="CommitMono" font-size="20" fill="#8e9196">AI Solutions &amp; Business Analyst, Bengaluru</text>
+  <text x="1144" y="76" text-anchor="end" font-family="CommitMono" font-size="20" fill="#8e9196">AI Solutions and Business Analyst, Bengaluru</text>
   ${fieldSvg(19800, { x: 56, y: 250, w: 1088, h: 322 })}
   <text x="56" y="606" font-family="CommitMono" font-size="20" fill="#8e9196">19.8M delivery records, Reliance Retail. 1 mark = 1,000 records.</text>
 </svg>`;

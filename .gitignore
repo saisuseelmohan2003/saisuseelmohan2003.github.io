@@ -76,3 +76,5 @@ scripts/lh-one.mjs
 scripts/axe-one.cjs
 scripts/trace-one.cjs
 qa/trace.json
+scripts/kbd.mjs
+.impeccable/
