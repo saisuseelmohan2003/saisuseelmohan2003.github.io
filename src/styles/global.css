@@ -21,15 +21,27 @@
 
 :root {
   color-scheme: dark;
-  --bg: #0a0a0b;
-  --s1: #111113;
-  --s2: #18181b;
-  --ink: #f2f1ee;
-  --muted: #9a9da3;
-  --hair: #222326;
-  --hair-2: #34363a;
-  --blue: #4f9ef0;
-  --amber: #eaa24a;
+  /* Dark palette, kept as constants: plates and the hero field use it in both themes. */
+  --dk-bg: #0a0a0b;
+  --dk-s1: #111113;
+  --dk-s2: #18181b;
+  --dk-ink: #f2f1ee;
+  --dk-muted: #9a9da3;
+  --dk-hair: #222326;
+  --dk-hair-2: #34363a;
+  --dk-blue: #4f9ef0;
+  --dk-amber: #eaa24a;
+  --bg: var(--dk-bg);
+  --s1: var(--dk-s1);
+  --s2: var(--dk-s2);
+  --ink: var(--dk-ink);
+  --muted: var(--dk-muted);
+  --hair: var(--dk-hair);
+  --hair-2: var(--dk-hair-2);
+  --blue: var(--dk-blue);
+  --amber: var(--dk-amber);
+  --backdrop: rgb(10 10 11 / 0.75);
+  --grain: 0.05;
 
   --sans: "Switzer", ui-sans-serif, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --mono: "Commit Mono", ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
@@ -59,6 +71,54 @@
   :root { --gutter: 48px; --gap: 32px; }
 }
 
+/* Light theme: set by the head script (saved choice, else system preference, else dark).
+   Without JS, the system preference alone decides. Text tokens are 4.5:1 or better on bg, s1 and s2. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f1f2f4;
+  --s1: #e8e9ec;
+  --s2: #dfe1e5;
+  --ink: #15161a;
+  --muted: #565a62;
+  --hair: #d3d6db;
+  --hair-2: #b6bac1;
+  --blue: #1f5fae;
+  --amber: #8a4f0a;
+  --backdrop: rgb(21 22 26 / 0.4);
+  --grain: 0.03;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+    --bg: #f1f2f4;
+    --s1: #e8e9ec;
+    --s2: #dfe1e5;
+    --ink: #15161a;
+    --muted: #565a62;
+    --hair: #d3d6db;
+    --hair-2: #b6bac1;
+    --blue: #1f5fae;
+    --amber: #8a4f0a;
+    --backdrop: rgb(21 22 26 / 0.4);
+    --grain: 0.03;
+  }
+}
+/* Plates and the hero field are drawn for a dark ground, so they keep the dark palette in both themes. */
+.field, .wrow__plate, .card__art, .case-plate, .next__plate {
+  color-scheme: dark;
+  --bg: var(--dk-bg);
+  --s1: var(--dk-s1);
+  --s2: var(--dk-s2);
+  --ink: var(--dk-ink);
+  --muted: var(--dk-muted);
+  --hair: var(--dk-hair);
+  --hair-2: var(--dk-hair-2);
+  --blue: var(--dk-blue);
+  --amber: var(--dk-amber);
+  color: var(--ink);
+}
+.field { background: var(--bg); }
+
 html {
   background: var(--bg);
   color: var(--ink);
@@ -85,7 +145,7 @@ body::after {
   pointer-events: none;
   background: url("/grain.png") repeat;
   background-size: 128px 128px;
-  opacity: 0.05;
+  opacity: var(--grain);
   mix-blend-mode: overlay;
 }
 
@@ -152,6 +212,14 @@ img { display: block; max-width: 100%; height: auto; }
   align-items: center; line-height: 1;
 }
 .hdr__search:hover { color: var(--ink); border-color: var(--ink); }
+/* Theme toggle: shown at every width, 44px target. The half-filled disc turns over when light is on. */
+.hdr__theme {
+  display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-inline: -0.6rem -0.4rem;
+  padding: 0; border: 0; border-radius: 999px; background: transparent; color: var(--ink); cursor: pointer;
+}
+.hdr__theme svg { transition: transform 300ms var(--ease-out); }
+.hdr__theme[aria-pressed="true"] svg { transform: rotate(180deg); }
+.hdr__theme:hover svg { color: var(--muted); }
 @media (min-width: 768px) {
   .hdr__time { display: inline; }
   .hdr__wide { display: inline-flex !important; }
@@ -290,6 +358,10 @@ img { display: block; max-width: 100%; height: auto; }
   .card:nth-child(3) { grid-column: 1 / span 4; }
   .card:nth-child(4) { grid-column: 5 / span 4; }
   .card:nth-child(5) { grid-column: 9 / span 4; }
+  /* Sixth card: a full row, plate left and text right, so no card is left alone in a narrow track. */
+  .card:nth-child(6) { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .card:nth-child(6) .card__art { grid-column: 1 / span 7; border-bottom: 0; border-right: 1px solid var(--hair); }
+  .card:nth-child(6) .card__body { grid-column: 8 / span 5; align-content: center; }
 }
 
 /* ---------- where the work fits ---------- */
@@ -410,6 +482,24 @@ img { display: block; max-width: 100%; height: auto; }
 .res__item { padding: 1.5rem 0 0; border-top: 2px solid var(--org, var(--ink)); }
 .res__fig { display: block; font-size: clamp(3rem, 7vw, 5.5rem); }
 .res__label { display: block; margin-top: 0.6rem; color: var(--muted); max-width: 24ch; }
+/* Classifier stack: one row per model, 100 ticks per bar, lit to its accuracy (a range lights a lighter tail). */
+.stack__intro { color: var(--muted); max-width: 56ch; }
+.stack { list-style: none; margin: 1.75rem 0 0; padding: 0; display: grid; gap: 1.75rem; max-width: 64rem; }
+.stack__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0.6rem var(--gap); padding-top: 1rem; border-top: 1px solid var(--hair); }
+.stack__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; }
+.stack__name { font-size: var(--t-lg); font-weight: 500; letter-spacing: -0.015em; line-height: 1.15; }
+.stack__dates { font-size: var(--t-xs); color: var(--muted); }
+.stack__fig { font-size: var(--t-xl); letter-spacing: -0.03em; color: var(--org, var(--ink)); white-space: nowrap; }
+.stack__bar {
+  grid-column: 1 / -1;
+  display: block;
+  height: 1.25rem;
+  background: linear-gradient(90deg, var(--org, var(--blue)) calc(var(--v) * 1%), color-mix(in oklch, var(--org, var(--blue)) 45%, var(--bg)) 0 calc(var(--to) * 1%), var(--hair-2) 0);
+  -webkit-mask: repeating-linear-gradient(90deg, var(--ink) 0 calc(1% - 1px), transparent 0 1%);
+  mask: repeating-linear-gradient(90deg, var(--ink) 0 calc(1% - 1px), transparent 0 1%);
+}
+.stack__note { grid-column: 1 / -1; color: var(--muted); font-size: var(--t-sm); max-width: 62ch; }
+.card__link { justify-self: start; font-size: var(--t-sm); text-underline-offset: 0.2em; }
 .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .chips li { border: 1px solid var(--hair-2); border-radius: 999px; padding: 0.45rem 0.9rem; font-size: var(--t-sm); }
 .cs__note { margin-top: 0.9rem; color: var(--muted); font-size: var(--t-sm); }
@@ -493,7 +583,7 @@ img { display: block; max-width: 100%; height: auto; }
   border: 1px solid var(--hair-2);
   border-radius: 10px;
 }
-.palette::backdrop { background: rgb(10 10 11 / 0.75); }
+.palette::backdrop { background: var(--backdrop, rgb(10 10 11 / 0.75)); }
 .palette[open] { animation: palette-in 260ms var(--ease-out); }
 .palette__input {
   width: 100%; font: inherit; font-size: var(--t-lg); color: var(--ink);

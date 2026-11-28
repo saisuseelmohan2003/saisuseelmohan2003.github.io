@@ -152,6 +152,12 @@ function ragQa() {
   return wrap(band(20, top, '#6f7f96') + band(28, top + 5 * p + 70, BLUE));
 }
 
+// 70%+ fewer vague reviews: a grid of 100 marks, scale only; the first 30 stay lit, the other 70 go dark.
+function keywordSuggestion() {
+  const side = 560;
+  return wrap(markGrid(100, 30, { x: (W - side) / 2, y: (H - side) / 2, w: side, h: side }, '#6f7f96', 10));
+}
+
 // crop: the marks sit inside the middle 600px, so case pages may show the plate at 2:1 on desktop.
 export const plates: Record<string, { svg: () => string; alt: string; crop?: boolean }> = {
   'review-moderation': {
@@ -171,6 +177,7 @@ export const plates: Record<string, { svg: () => string; alt: string; crop?: boo
   'store-reputation-monitor': { svg: storeMonitor, alt: 'A ring of 31 marks, one per store, with 13 ticks for the complaint categories.' },
   'pricing-tracker': { svg: pricingTracker, alt: 'A grid of 86 marks, one per verified data point.' },
   'seo-audit': { svg: seoAudit, alt: 'Two grids: 28 marks for pages audited, 55 for queries in the gap analysis.' },
+  'keyword-suggestion': { svg: keywordSuggestion, alt: 'A grid of marks, scale only: under a third stay lit, for 70%+ fewer vague reviews.' },
   'rag-qa': { svg: ragQa, alt: 'Two bands of marks on one pitch: the lower band is 40% longer, for the accuracy improvement.' },
   'invoice-validation': { svg: invoiceValidation, alt: 'Seven bands, one per gigabyte of monthly vendor billing data.' },
 };

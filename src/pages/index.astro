@@ -94,7 +94,7 @@ const letters = nameLines.map((l) => [...l].map((ch) => ({ ch: ch === ' ' ? ' '
   <Monument id="m-hours" {...monuments.hours} />
 
   <section id="also" class="sec frame" aria-labelledby="h-also">
-    <SectionHead title="Also built" id="h-also">Five more projects from the resume: AI classification, RAG, competitive intelligence and automation.</SectionHead>
+    <SectionHead title="Also built" id="h-also">Six more projects from the resume: AI classification, an LLM feature, RAG, competitive intelligence and automation.</SectionHead>
     <ul class="also" role="list">
       {record.map((r) => (
         <li class="card" data-org={r.org}>
@@ -105,6 +105,7 @@ const letters = nameLines.map((l) => [...l].map((ch) => ({ ch: ch === ' ' ? ' '
             <p class="card__fig"><span class="fig">{r.fig}</span><span class="card__unit">{r.unit}</span></p>
             <p class="card__line">{r.line}</p>
             <p class="card__where mono">{orgName[r.org]}, {r.kind}</p>
+            {r.href && <a class="card__link" href={r.href}>Code on GitHub <span class="btn__arrow" aria-hidden="true">↗</span></a>}
           </div>
         </li>
       ))}
@@ -133,7 +134,7 @@ const letters = nameLines.map((l) => [...l].map((ch) => ({ ch: ch === ' ' ? ' '
       class="tenure mono"
       style={`--months:${months.length}`}
       role="img"
-      aria-label="Tenure by month. Reliance Retail from May 2024 to Feb 2026, starting as Data Science Intern from May to Aug 2024. Aukera Jewellery from Feb 2026 to Sep 2026."
+      aria-label="Tenure by month. Reliance Retail from May 2024 to Feb 2026, starting as Summer Intern from May to Aug 2024. Aukera Jewellery from Feb 2026 to Sep 2026."
     >
       {lanes.map((l) => (
         <div class="tenure__lane" data-org={l.org}>

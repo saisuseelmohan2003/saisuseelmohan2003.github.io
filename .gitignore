@@ -78,3 +78,11 @@ scripts/trace-one.cjs
 qa/trace.json
 scripts/kbd.mjs
 .impeccable/
+
+# Resume and ATS run (owner decision 2026-11-28): private source docs and outputs stay local
+My Work & Project Details in detail.docx
+Latex code of ATS Friendly Resume Template.docx
+ATS Friendly Resume Template.pdf
+RESUME-PORTFOLIO-PLAN.md
+ATS-REPORT.md
+resume/

@@ -47,7 +47,46 @@ function initCopy() {
   });
 }
 
+// Light/dark toggle. The head script already set data-theme before paint; this keeps the button,
+// the saved choice and the browser theme colour in step, and follows the system while nothing is saved.
+function initTheme() {
+  const root = document.documentElement;
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]');
+  const saved = () => {
+    try {
+      return localStorage.getItem('theme');
+    } catch {
+      return null;
+    }
+  };
+  const sync = () => {
+    const light = root.dataset.theme === 'light';
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(light)));
+    if (meta) meta.content = light ? '#f1f2f4' : '#0a0a0b';
+  };
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        /* storage blocked: the choice lasts for this page only */
+      }
+      sync();
+    }),
+  );
+  window.matchMedia?.('(prefers-color-scheme: light)').addEventListener('change', (e) => {
+    if (saved()) return;
+    root.dataset.theme = e.matches ? 'light' : 'dark';
+    sync();
+  });
+  sync();
+}
+
 function init() {
+  initTheme();
   window.clearInterval(clock);
   tick();
   clock = window.setInterval(tick, 20_000);

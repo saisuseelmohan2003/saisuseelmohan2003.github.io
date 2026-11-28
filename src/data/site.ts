@@ -1,5 +1,5 @@
-// Every word and figure on the site. The only source is the resume PDF (public/resume.pdf).
-// No figure, tool or claim appears here unless a resume line states it.
+// Every word and figure on the site. Sources: the resume (public/resume.pdf, built from resume/*.tex, Nov 2026)
+// and the owner's detailed project notes (CONTENT.md). Every figure shown here also appears on the resume.
 export type Org = 'reliance' | 'aukera' | 'general';
 
 export const orgName: Record<Exclude<Org, 'general'>, string> = {
@@ -13,7 +13,7 @@ export const person = {
   // The value proposition: an outcome, in under ten words.
   thesis: ['I turn manual retail work', 'into systems that run.'],
   // Resume summary, condensed: "2+ years building automated data pipelines, BI dashboards, and AI/LLM-powered tools for retail and D2C brands".
-  lede: '2+ years building data pipelines, BI dashboards and AI/LLM tools at Reliance Retail and Aukera Jewellery.',
+  lede: '2+ years building LLM moderation, data pipelines and internal tools at Reliance Retail and Aukera Jewellery.',
   email: 'saisuseelmohan@gmail.com',
   linkedin: 'https://www.linkedin.com/in/sai-suseel-mohan-saride/',
   linkedinLabel: 'linkedin.com/in/sai-suseel-mohan-saride',
@@ -22,12 +22,12 @@ export const person = {
   city: 'Bengaluru',
   availability: 'Open to AI, analytics and data roles, in India or remote.',
   description:
-    'Sai Suseel Mohan Saride, AI Solutions and Business Analyst in Bengaluru: data pipelines, ML classifiers and LLM tools for Reliance Retail and Aukera Jewellery.',
+    'Sai Suseel Mohan Saride, AI Solutions and Business Analyst in Bengaluru: LLM classifiers, data pipelines and internal tools for Reliance Retail (JioMart) and Aukera Jewellery.',
 };
 
 export const hero = {
   latest: { role: 'AI Solutions and Business Analyst', org: 'Aukera Jewellery', dates: 'Feb 2026 – Sep 2026' },
-  before: { role: 'Data Analyst', org: 'Reliance Retail', dates: 'May 2024 – Feb 2026' },
+  before: { role: 'Data Analyst', org: 'Reliance Retail', dates: 'Aug 2024 – Feb 2026' },
   field: {
     dataset: 'A chunk-processing pipeline over 19.8M delivery records',
     use: 'Rs. 26.2 Cr in distance-based incentives computed across 3,240 stores',
@@ -59,12 +59,21 @@ export const record: Array<{
     units: { count: 31, label: '31 marks, one per store' },
   },
   {
+    fig: '70%+',
+    unit: 'fewer vague reviews.',
+    line: 'A Gemma 2 tool that suggests product-specific keywords while a customer writes a review: “Battery Life”, “Camera Quality” and “Performance” for a smartphone.',
+    org: 'reliance',
+    kind: 'LLM feature',
+    plate: 'keyword-suggestion',
+  },
+  {
     fig: '40%',
     unit: 'accuracy improvement.',
-    line: 'A RAG-based Q&A system built on LLaMA 3 and Ollama.',
+    line: 'A product Q&A system from the internship: web scraping and RAG ground Llama 3 answers, run on Ollama, in a MySQL table, with JSON output and rules that reject foul language, prohibited content, personal details and non-English scripts.',
     org: 'reliance',
-    kind: 'RAG',
+    kind: 'RAG, internship',
     plate: 'rag-qa',
+    href: 'https://github.com/saisuseelmohan2003/Automated-Question-Answering-System-Using-Web-Scraping-RAG-and-Llama-3-with-Ollama',
   },
   {
     fig: '86+',
@@ -87,9 +96,9 @@ export const record: Array<{
   {
     fig: 'Rs. 175 Cr',
     unit: 'of vendor billing a month.',
-    line: 'An automated invoice-validation system over 7 GB of monthly billing data, checking for base-price discrepancies. Projection: Rs. 96 Lakh to 1.2 Cr in annual savings.',
+    line: 'Automated invoice validation in Python and Jupyter over 7 GB a month of delivery-partner billing, checking multi-component invoices for base-price discrepancies. Projection: Rs. 96 Lakh to 1.2 Cr in annual savings.',
     org: 'reliance',
-    kind: 'Automation',
+    kind: 'Automation, Finance team',
     plate: 'invoice-validation',
   },
 ];
@@ -132,8 +141,10 @@ export type CaseStudy = {
   problem: string;
   did: string[];
   result: Array<{ fig: string; label: string }>;
-  // Only tools or methods the resume line itself names (see AUDIT.md TODOs for the missing tool names).
+  // Tools and methods named in the resume or the owner's project notes.
   tools: string[];
+  // Optional: one row per classifier, drawn to scale (100 ticks a row, lit to the accuracy).
+  stack?: Array<{ name: string; dates: string; acc: number; accTo?: number; fig: string; note: string }>;
 };
 
 export const cases: CaseStudy[] = [
@@ -141,50 +152,62 @@ export const cases: CaseStudy[] = [
     slug: 'review-moderation',
     title: 'Review and image moderation',
     org: 'reliance',
-    dates: 'May 2024 – Feb 2026',
-    role: 'Data Analyst',
+    dates: 'Aug 2024 – Sep 2025',
+    role: 'Data Analyst, JioMart Product & Program Analytics',
     anchor: { fig: '20x', unit: 'moderation capacity' },
-    tldr: 'Moderation went from 20 days to real time: 20x capacity, 83% lower cost and 2,400+ hours a month saved.',
+    tldr: 'Five Gemma 2 classifiers and a Gemma 3 12B image pipeline took moderation from 20 days to real time: 20x capacity, 83% lower cost and 2,400+ hours a month saved.',
     line: 'Moderation went from 20 days to real time, at 83% lower cost, with Gemma LLM classifiers screening reviews and images.',
     plateCap: 'Plate: two fields of 1,000 marks each, drawn to scale. Left field lit to 96.2%, the classifier’s accuracy. Right field lit to 60%, manual moderation.',
     summary: 'From 20 days to real time.',
     problem:
-      'Customer reviews and review images were moderated by hand. Moderation took 20 days, and manual review filtering was 60% accurate.',
+      'JioMart’s customer reviews and review images were moderated by hand. A review waited 20 days for a decision, and manual filtering was 60% accurate.',
     did: [
-      'Designed and deployed automated review-moderation and image-moderation systems.',
-      'Built ML classifiers for review filtering that reach 96.2% accuracy, against 60% for manual moderation.',
-      'Delivered weekly insights to category managers.',
+      'Built five Gemma 2 LLM classifiers, one per check, each returning a structured decision: product relevance, inappropriate content, unclear reviews, seller and service issues, and non-English text.',
+      'Combined them into one text-moderation pipeline that reaches 96.2% accuracy, against 60% for manual moderation, and delivered weekly insights to category managers.',
+      'Added keyword suggestions with Gemma 2: while a customer writes a review, the tool suggests product-specific keywords, such as “Battery Life”, “Camera Quality” and “Performance” for a smartphone.',
+      'In the next phase, moved review images onto Gemma 3 12B pipelines across 12 product categories, with adaptive prompts and rejection logic per category for PII, nudity and violence, screenshots and packaging photos.',
+    ],
+    stack: [
+      { name: 'Review relevance', dates: 'Aug – Oct 2024', acc: 95, fig: '95%', note: 'Rejects reviews about a different product: “Peanut butter was too salty” on an almond-butter page.' },
+      { name: 'Inappropriate content', dates: 'Aug – Oct 2024', acc: 94, fig: '94%', note: 'Rule-based prompts; every decision comes back with a justification.' },
+      { name: 'Unclear reviews', dates: 'Oct – Dec 2024', acc: 92, fig: '92%', note: 'Spam, gibberish, repetition and vague text, judged in structured JSON, on 3,000+ reviews.' },
+      { name: 'Non-English', dates: 'Oct – Dec 2024', acc: 86, fig: '86%', note: 'Transliterated Hindi and mixed-language reviews, with typos, brand names and slang, on 1,600+ reviews.' },
+      { name: 'Seller and service', dates: 'Dec 2024 – Jan 2025', acc: 90, fig: '90%', note: '“Box was damaged” is rejected; “Battery drains fast” is kept. Tested on 3,000+ reviews.' },
+      { name: 'Review images', dates: 'Feb – Sep 2025', acc: 90, accTo: 97.5, fig: '90–97.5%', note: 'Gemma 3 12B across 12 product categories, from groceries and electronics to fashion and beauty.' },
     ],
     result: [
       { fig: '20x', label: 'moderation capacity, now in real time' },
       { fig: '83%', label: 'lower moderation cost' },
       { fig: '2,400+', label: 'hours a month saved' },
-      { fig: '96.2%', label: 'classifier accuracy, against 60% manual' },
+      { fig: '96.2%', label: 'text-moderation accuracy, against 60% manual' },
       { fig: '40%', label: 'lift in high-quality published reviews' },
+      { fig: '70%+', label: 'fewer vague reviews after keyword suggestions' },
     ],
     tools: [
-      'Gemma LLM classifiers for text reviews',
-      'Separate models for relevance, inappropriate content, language and keyword enrichment',
-      'Gemma LLM image pipelines per product category: PII, nudity and violence, screenshots, packaging photos',
-      'Adaptive prompts and rejection logic per category',
+      'Gemma 2 LLM classifiers for review text',
+      'Gemma 3 12B pipelines for review images',
+      'Prompt engineering with structured JSON output',
+      'Adaptive prompts and rejection logic per product category',
+      'Python',
     ],
   },
   {
     slug: 'pnl-reporting',
     title: 'P&L reporting automation',
     org: 'reliance',
-    dates: 'May 2024 – Feb 2026',
-    role: 'Data Analyst',
+    dates: 'Dec 2025 – Jan 2026',
+    role: 'Data Analyst, JioMart Finance team',
     anchor: { fig: '95%', unit: 'less monthly reporting time' },
-    tldr: 'One automated pipeline produces the monthly P&L reports for 842 stores across 93 cities, in 95% less time.',
+    tldr: 'One automated pipeline produces the monthly P&L reports for 842 stores across 93 cities: a cycle that took weeks now delivers in real time, in 95% less time.',
     line: 'One automated pipeline produces the monthly P&L reports for 842 stores across 93 cities.',
     plateCap: 'Plate: one continuous line through 842 marks, one per store reported every month.',
     summary: '842 stores, one monthly pipeline.',
     problem:
-      'Every month, P&L reports for 842 stores across 93 cities had to be put together from multi-source data.',
+      'Every month, P&L reports for 842 stores across 93 cities were put together from multi-source data. The cycle took weeks, and manual steps let errors into the financial analysis and reconciliation.',
     did: [
-      'Automated the P&L reporting pipeline end to end, from the multi-source data to the finished reports.',
-      'Generated 16 analytical templates from that data, every month.',
+      'Automated the P&L reporting pipeline end to end in Python and Excel, from the multi-source data to the finished reports.',
+      'Consolidated the data into 16 standardised analytical templates, generated every month.',
+      'Removed the manual errors from the financial analysis and the reconciliation.',
     ],
     result: [
       { fig: '95%', label: 'less monthly reporting time' },
@@ -192,12 +215,7 @@ export const cases: CaseStudy[] = [
       { fig: '93', label: 'cities covered' },
       { fig: '16', label: 'analytical templates generated' },
     ],
-    tools: [
-      'End-to-end pipeline automation, no manual steps',
-      'Multi-source data consolidation',
-      'Templated analytical reports, generated monthly',
-      'Removing manual errors from financial analysis',
-    ],
+    tools: ['Python', 'Microsoft Excel', 'Multi-source data consolidation', 'Standardised analytical templates, generated monthly', 'Financial reconciliation'],
   },
   {
     slug: 'merchandising-pipeline',
@@ -254,19 +272,23 @@ export const cases: CaseStudy[] = [
 export const fit: Array<{ kind: string; roles: string; evidence: Array<{ text: string; href?: string }>; skills: string }> = [
   {
     kind: 'AI, LLMs and prompt engineering',
-    roles: 'LLM, prompt and AI roles',
+    roles: 'GenAI, LLM and AI engineering roles',
     evidence: [
-      { text: 'RAG-based Q&A system on LLaMA 3 and Ollama', href: '#also' },
-      { text: 'AI-based complaint classification of Google reviews', href: '#also' },
-      { text: 'Brand audit across 7 AI assistants', href: '/work/ai-share-of-voice/' },
+      { text: 'Gemma LLM review and image moderation in production', href: '/work/review-moderation/' },
+      { text: 'Keyword suggestions for review writers', href: '#also' },
+      { text: 'RAG Q&A system on Llama and Ollama', href: '#also' },
+      { text: 'Brand audit across AI assistants', href: '/work/ai-share-of-voice/' },
     ],
-    skills: 'Claude, GPT, Gemini, LLaMA, RAG, LangChain, prompt engineering, AI agents',
+    skills: 'Gemma, Llama, GPT, Claude, Gemini, RAG, LangChain, Ollama, prompt engineering, structured JSON output, AI agents',
   },
   {
     kind: 'Machine learning and data science',
-    roles: 'Data scientist roles',
-    evidence: [{ text: 'ML classifiers for review filtering', href: '/work/review-moderation/' }],
-    skills: 'Python (Pandas, NumPy, Scikit-learn), regression, random forest, XGBoost, clustering, time-series forecasting, NLP, A/B testing, statistical analysis',
+    roles: 'Data scientist roles, NLP and LLM',
+    evidence: [
+      { text: 'Five NLP review classifiers, each measured for accuracy', href: '/work/review-moderation/#stack' },
+      { text: 'Multimodal image classification by product category', href: '/work/review-moderation/#stack' },
+    ],
+    skills: 'Python (Pandas, NumPy, Scikit-learn), text and image classification, model evaluation, regression, random forest, XGBoost, clustering, time-series forecasting, A/B testing, statistical analysis',
   },
   {
     kind: 'Business and data analysis',
@@ -285,7 +307,7 @@ export const fit: Array<{ kind: string; roles: string; evidence: Array<{ text: s
       { text: 'Daily merchandising pipeline and internal apps', href: '/work/merchandising-pipeline/' },
       { text: 'Invoice validation and delivery-incentive pipelines', href: '/archive/#invoice-validation' },
     ],
-    skills: 'Cloudflare Workers, D1 and R2, JavaScript and React, Git, ETL and workflow automation',
+    skills: 'Python, Jupyter, Cloudflare Workers, Pages, D1 and R2, JavaScript and React, Git, ETL and workflow automation',
   },
 ];
 
@@ -308,12 +330,18 @@ export const archive: Array<{
   { id: 'pricing-tracker', year: '2026', project: 'Pricing tracker dashboard', org: 'aukera', stack: 'Competitive intelligence', outcome: '86+ verified data points, 16 metrics, gaps up to 742%' },
   { id: 'seo-audit', year: '2026', project: 'SEO audit dashboard', org: 'aukera', stack: 'Competitive intelligence', outcome: '28 pages, 55-query gap analysis, 4-vs-16 visibility' },
   { id: 'growth-reports', year: '2026', project: 'Strategic growth reports', org: 'aukera', stack: 'Pricing, retail expansion and operations analysis', outcome: 'Across the 23-store network, benchmarked against a Rs. 1,000 Cr revenue target' },
-  { id: 'review-moderation', year: '2024 – 2026', project: 'Review and image moderation', org: 'reliance', stack: 'Automated review and image moderation', outcome: '20 days to real time, 20x capacity, 83% lower cost, 2,400+ hours a month saved', href: '/work/review-moderation/' },
-  { id: 'review-classifiers', year: '2024 – 2026', project: 'Review-filtering classifiers', org: 'reliance', stack: 'ML classifiers', outcome: '96.2% accuracy against 60% manual; 40% lift in high-quality published reviews', href: '/work/review-moderation/' },
-  { id: 'pnl-reporting', year: '2024 – 2026', project: 'P&L reporting pipeline', org: 'reliance', stack: 'End-to-end pipeline, multi-source data', outcome: '842 stores, 93 cities, 16 analytical templates, 95% less reporting time', href: '/work/pnl-reporting/' },
-  { id: 'invoice-validation', year: '2024 – 2026', project: 'Invoice validation', org: 'reliance', stack: 'Automated validation', outcome: '7 GB a month of vendor billing (Rs. 175 Cr a month); projected annual savings of Rs. 96 Lakh to 1.2 Cr (a projection)' },
+  { id: 'invoice-validation', year: 'Jan 2026', project: 'Invoice validation', org: 'reliance', stack: 'Python, Jupyter; Finance team', outcome: '7 GB a month of delivery-partner billing (Rs. 175 Cr a month) checked for base-price discrepancies; projected annual savings of Rs. 96 Lakh to 1.2 Cr (a projection)' },
+  { id: 'pnl-reporting', year: 'Dec 2025 – Jan 2026', project: 'P&L reporting pipeline', org: 'reliance', stack: 'Python, Excel; Finance team', outcome: '842 stores, 93 cities, 16 analytical templates; a cycle of weeks now delivers in real time, with 95% less reporting time', href: '/work/pnl-reporting/' },
   { id: 'delivery-incentives', year: '2024 – 2026', project: 'Delivery-incentive pipeline', org: 'reliance', stack: 'Chunk processing', outcome: '19.8M delivery records, Rs. 26.2 Cr in distance-based incentives, 3,240 stores' },
-  { id: 'rag-qa', year: '2024 – 2026', project: 'RAG Q&A system', org: 'reliance', stack: 'LLaMA 3, Ollama, RAG', outcome: 'Accuracy improved by 40%' },
+  { id: 'review-moderation', year: 'Aug 2024 – Sep 2025', project: 'Review and image moderation', org: 'reliance', stack: 'Gemma 2 and Gemma 3 12B LLM pipelines', outcome: '96.2% accuracy against 60% manual; 20 days to real time, 20x capacity, 83% lower cost, 2,400+ hours a month saved', href: '/work/review-moderation/' },
+  { id: 'image-moderation', year: 'Feb – Sep 2025', project: 'Image review moderation', org: 'reliance', stack: 'Gemma 3 12B, adaptive prompts, rejection logic', outcome: '90–97.5% accuracy across 12 product categories; flags PII, nudity and violence, screenshots and packaging photos', href: '/work/review-moderation/#stack' },
+  { id: 'keyword-suggestion', year: 'Jan – Mar 2025', project: 'Keyword suggestion for reviews', org: 'reliance', stack: 'Gemma 2, prompt engineering', outcome: '70%+ fewer vague reviews; 40% more high-quality, keyword-rich reviews' },
+  { id: 'seller-service-filter', year: 'Dec 2024 – Jan 2025', project: 'Seller and service review filter', org: 'reliance', stack: 'LLM classifier, Python', outcome: '90% accuracy on 3,000+ reviews; keeps delivery, packaging and seller complaints out of product feedback', href: '/work/review-moderation/#stack' },
+  { id: 'unclear-review-detector', year: 'Oct – Dec 2024', project: 'Unclear review detector', org: 'reliance', stack: 'LLM, structured JSON output', outcome: '92% accuracy on 3,000+ reviews: spam, gibberish, repetition and vague text', href: '/work/review-moderation/#stack' },
+  { id: 'non-english-filter', year: 'Oct – Dec 2024', project: 'Non-English review filter', org: 'reliance', stack: 'LLM classification, Python', outcome: '86% accuracy on 1,600+ reviews, including transliterated Hindi and mixed-language text', href: '/work/review-moderation/#stack' },
+  { id: 'inappropriate-content', year: 'Aug – Oct 2024', project: 'Inappropriate content detector', org: 'reliance', stack: 'LLM, rule-based prompts', outcome: '94% accuracy; every decision returned with a justification', href: '/work/review-moderation/#stack' },
+  { id: 'relevance-classifier', year: 'Aug – Oct 2024', project: 'Review relevance classifier', org: 'reliance', stack: 'Gemma 2, structured prompt logic', outcome: '95% accuracy; rejects reviews written about a different product', href: '/work/review-moderation/#stack' },
+  { id: 'rag-qa', year: 'May – Jul 2024', project: 'RAG Q&A system (internship)', org: 'reliance', stack: 'Web scraping, RAG, Llama 3, Ollama, MySQL', outcome: 'Accuracy improved by 40%; JSON output; rejects foul language, prohibited content, personal details and non-English scripts', href: 'https://github.com/saisuseelmohan2003/Automated-Question-Answering-System-Using-Web-Scraping-RAG-and-Llama-3-with-Ollama' },
 ];
 
 export const experience = [
@@ -323,17 +351,17 @@ export const experience = [
     role: 'AI Solutions and Business Analyst',
     dates: 'Feb 2026 – Sep 2026',
     place: 'Bengaluru',
-    scope: 'Owned analytics, automation and AI initiatives across merchandising, growth and competitive intelligence.',
+    scope: 'A lab-grown diamond jewellery brand. Owned analytics, automation and AI initiatives across merchandising, growth and competitive intelligence, with briefings for the co-founders.',
     work: ['merchandising-pipeline', 'internal-apps', 'store-reputation-monitor', 'ai-share-of-voice', 'pricing-tracker', 'seo-audit', 'growth-reports'],
   },
   {
     org: 'reliance' as const,
     name: 'Reliance Retail',
-    role: 'Data Analyst, previously Data Science Intern (May – Aug 2024)',
+    role: 'Data Analyst, JioMart (Aug 2024 – Feb 2026); Summer Intern (May – Aug 2024)',
     dates: 'May 2024 – Feb 2026',
     place: 'Bengaluru',
-    scope: 'Automated review-moderation and financial-reporting systems.',
-    work: ['review-moderation', 'review-classifiers', 'pnl-reporting', 'invoice-validation', 'delivery-incentives', 'rag-qa'],
+    scope: 'Product & Program Analytics team: LLM review and image moderation. Finance team: P&L and invoice automation. Started as a Summer Intern doing data science work.',
+    work: ['review-moderation', 'image-moderation', 'keyword-suggestion', 'pnl-reporting', 'invoice-validation', 'delivery-incentives', 'rag-qa'],
   },
 ];
 

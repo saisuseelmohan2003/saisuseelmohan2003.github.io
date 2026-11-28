@@ -20,12 +20,12 @@ export type Pipeline = {
 export const pipelines: Record<string, Pipeline> = {
   'review-moderation': {
     title: 'Review and image moderation pipeline',
-    desc: 'Reviews go through ML classifiers and review images through automated image moderation. Both reach a publish decision in real time instead of 20 days, and the results feed weekly insights for category managers.',
+    desc: 'Reviews go through five Gemma 2 LLM classifiers and review images through Gemma 3 12B pipelines per product category. Both reach a publish decision in real time instead of 20 days, and the results feed weekly insights for category managers.',
     nodes: [
       { id: 'text', col: 0, row: 0, label: 'Reviews', sub: ['customer text'] },
       { id: 'images', col: 0, row: 1, label: 'Review images' },
-      { id: 'cls', col: 1, row: 0, label: 'ML classifiers', sub: ['review filtering'] },
-      { id: 'img', col: 1, row: 1, label: 'Image moderation', sub: ['automated'] },
+      { id: 'cls', col: 1, row: 0, label: 'Gemma 2 classifiers', sub: ['five checks, JSON decisions'] },
+      { id: 'img', col: 1, row: 1, label: 'Gemma 3 12B', sub: ['12 product categories'] },
       { id: 'decide', col: 2, row: 0.5, label: 'Publish or reject', sub: ['real time, was 20 days'], data: true },
       { id: 'insights', col: 3, row: 0.5, label: 'Weekly insights', sub: ['to category managers'] },
     ],
@@ -42,7 +42,7 @@ export const pipelines: Record<string, Pipeline> = {
     desc: 'Multi-source data goes through one automated pipeline, end to end, which generates 16 analytical templates every month for 842 stores across 93 cities.',
     nodes: [
       { id: 'src', col: 0, row: 0, label: 'Multi-source data' },
-      { id: 'pipe', col: 1, row: 0, label: 'Automated pipeline', sub: ['end to end'] },
+      { id: 'pipe', col: 1, row: 0, label: 'Automated pipeline', sub: ['Python and Excel', 'end to end'] },
       { id: 'tpl', col: 2, row: 0, label: '16 templates', sub: ['analytical'], data: true },
       { id: 'out', col: 3, row: 0, label: 'P&L reports', sub: ['842 stores, 93 cities', 'every month'], data: true },
     ],

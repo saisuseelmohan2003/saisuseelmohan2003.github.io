@@ -13,6 +13,7 @@ const dated = c.dates.replace(/\s[–-]\s/, ' to ');
 const sections = [
   { id: 'problem', label: 'Problem' },
   { id: 'did', label: 'What I did' },
+  ...(c.stack ? [{ id: 'stack', label: 'Classifier stack' }] : []),
   { id: 'result', label: 'Result' },
   { id: 'tools', label: 'Tools and methods' },
   { id: 'flow', label: 'How it flows' },
@@ -46,6 +47,25 @@ const sections = [
           <h2 id="h-did">What I did</h2>
           <ol class="did" role="list">{c.did.map((d) => <li>{d}</li>)}</ol>
         </section>
+        {c.stack && (
+          <section id="stack" class="cs" aria-labelledby="h-stack">
+            <h2 id="h-stack">Classifier stack</h2>
+            <p class="stack__intro">One model per check, in the order they were built. Each bar has 100 ticks, lit to that model’s accuracy.</p>
+            <ol class="stack" role="list">
+              {c.stack.map((r) => (
+                <li class="stack__row">
+                  <div class="stack__head">
+                    <h3 class="stack__name">{r.name}</h3>
+                    <time class="stack__dates mono">{r.dates}</time>
+                  </div>
+                  <p class="stack__fig fig">{r.fig}</p>
+                  <span class="stack__bar" style={`--v:${r.acc};--to:${r.accTo ?? r.acc}`} aria-hidden="true"></span>
+                  <p class="stack__note">{r.note}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
         <section id="result" class="cs" aria-labelledby="h-result">
           <h2 id="h-result">Result</h2>
           <ul class="res" role="list">
