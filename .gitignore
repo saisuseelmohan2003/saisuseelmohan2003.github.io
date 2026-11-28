@@ -72,3 +72,7 @@ scripts/resume-numbers.mjs
 _archive/local/
 REDESIGN-PLAN.md
 scripts/fold-tmp.cjs
+scripts/lh-one.mjs
+scripts/axe-one.cjs
+scripts/trace-one.cjs
+qa/trace.json

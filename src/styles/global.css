@@ -65,7 +65,7 @@ html {
   font-family: var(--sans);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--hdr) + 1rem);
+  scroll-padding-top: 1rem;
 }
 body {
   background: var(--bg);
@@ -90,7 +90,7 @@ body::after {
 }
 
 h1, h2, h3 { font-weight: 600; line-height: 1.02; letter-spacing: -0.035em; text-wrap: balance; }
-p, li, dd, td { text-wrap: pretty; }
+.hero__lede, .cs__lead, .wrow__line, .card__line, .monument__cap { text-wrap: pretty; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
 strong { font-weight: 600; color: var(--ink); }
 ::selection { background: var(--blue); color: var(--bg); }
@@ -134,7 +134,11 @@ img { display: block; max-width: 100%; height: auto; }
 .btn:hover .btn__arrow { transform: translate(2px, -2px); }
 
 /* ---------- header ---------- */
-.hdr { position: sticky; top: 0; z-index: 50; background: var(--bg); }
+.hdr { position: relative; z-index: 50; background: var(--bg); }
+/* Sticky only on wide screens: on phones the header scrolls away and gives the content the full height. */
+@media (min-width: 1024px) {
+  .hdr { position: sticky; top: 0; }
+}
 .hdr__in { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: var(--hdr); }
 .hdr__mark { font-weight: 600; font-size: var(--t-sm); letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; min-height: 2.75rem; }
 .hdr__time { color: var(--muted); display: none; }
@@ -203,7 +207,7 @@ img { display: block; max-width: 100%; height: auto; }
 
 /* ---------- sections ---------- */
 .sec { padding-block: var(--sec); }
-main > .sec, main > .monument { content-visibility: auto; contain-intrinsic-size: auto 1000px; }
+/* No content-visibility: skipped subtrees report false geometry to accessibility tools (axe target-size). */
 .sec-head { display: grid; gap: 1rem; margin-bottom: clamp(2.5rem, 6vw, 5rem); }
 .sec-head h2 { font-size: var(--t-2xl); }
 .sec-head__note { color: var(--muted); max-width: 46ch; }
@@ -259,7 +263,8 @@ main > .sec, main > .monument { content-visibility: auto; contain-intrinsic-size
 .card__type .fig { font-size: clamp(4rem, 12vw, 9rem); color: var(--org); }
 .card__body { padding: clamp(1.25rem, 2.5vw, 2rem); display: grid; gap: 0.6rem; align-content: start; }
 .card__fig { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.25rem 0.75rem; }
-.card__fig .fig { font-size: var(--t-2xl); color: var(--org); }
+.card__fig .fig { font-size: var(--t-2xl); color: var(--org); white-space: nowrap; }
+.card:nth-child(n+3) .card__fig .fig { font-size: var(--t-xl); }
 .card__unit { font-weight: 600; font-size: var(--t-lg); letter-spacing: -0.015em; }
 .card__line { color: var(--muted); max-width: 52ch; }
 .card__where { color: var(--muted); }
@@ -333,7 +338,7 @@ main > .sec, main > .monument { content-visibility: auto; contain-intrinsic-size
   background-size: 0% 2px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size 400ms var(--ease-out);
 }
 .cta__email:hover { background-size: 100% 2px; }
-.cta__actions { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.cta__actions { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .cta__status { margin-top: 0.75rem; min-height: 1.4em; }
 .cta__meta { margin-top: clamp(2.5rem, 5vw, 4rem); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; color: var(--muted); }
 
@@ -359,7 +364,7 @@ main > .sec, main > .monument { content-visibility: auto; contain-intrinsic-size
 .case-back { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; color: var(--muted); text-decoration: none; }
 .case-back:hover { color: var(--ink); }
 .case-meta { margin-top: 1.5rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
-.case-title { margin-top: 0.75rem; font-size: var(--t-3xl); max-width: 14ch; }
+.case-title { margin-top: 0.75rem; font-size: var(--t-3xl); max-width: 17ch; }
 .case-fig { margin-top: clamp(1.5rem, 4vw, 3rem); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1.25rem; }
 .case-fig .fig { font-size: clamp(4rem, 16vw, 13rem); color: var(--org); }
 .case-fig__unit { font-size: var(--t-lg); font-weight: 600; letter-spacing: -0.015em; max-width: 14ch; line-height: 1.2; }
@@ -393,7 +398,7 @@ main > .sec, main > .monument { content-visibility: auto; contain-intrinsic-size
 .next { padding-block: var(--sec); border-top: 1px solid var(--hair); }
 .next__link { position: relative; display: grid; gap: 1.5rem; text-decoration: none; }
 .next__k { color: var(--muted); }
-.next__title { font-size: var(--t-3xl); }
+.next__title { display: block; font-size: var(--t-3xl); font-weight: 600; line-height: 1; letter-spacing: -0.04em; text-wrap: balance; }
 .next__link:hover .next__title { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.12em; }
 .next__plate { border-radius: 6px; overflow: hidden; max-width: 40rem; }
 .next__plate img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
@@ -423,7 +428,11 @@ main > .sec, main > .monument { content-visibility: auto; contain-intrinsic-size
 .page-head p { margin-top: 1rem; max-width: 52ch; color: var(--muted); font-size: var(--t-lg); line-height: 1.45; }
 .arch { width: 100%; border-collapse: collapse; margin-bottom: var(--sec); }
 .arch th, .arch td { text-align: left; vertical-align: baseline; padding: 1.1rem 1.25rem 1.1rem 0; border-bottom: 1px solid var(--hair); }
-.arch thead th { font-weight: 400; color: var(--muted); border-bottom-color: var(--hair-2); position: sticky; top: var(--hdr); background: var(--bg); z-index: 1; }
+.arch thead th { font-weight: 400; color: var(--muted); border-bottom-color: var(--hair-2); position: sticky; top: 0; background: var(--bg); z-index: 1; }
+@media (min-width: 1024px) {
+  html { scroll-padding-top: calc(var(--hdr) + 1rem); }
+  .arch thead th { top: var(--hdr); }
+}
 .arch__project { font-size: var(--t-lg); font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; }
 .arch__project a { text-decoration-color: var(--hair-2); }
 .arch__project a:hover { text-decoration-color: var(--ink); }
@@ -479,11 +488,13 @@ main > .sec, main > .monument { content-visibility: auto; contain-intrinsic-size
 
 /* ---------- motion: the final state is the default; animation is opt-in ---------- */
 @media (prefers-reduced-motion: no-preference) {
+  /* Native cross-document view transitions: the plate and figure morph from the work list into the case page. */
+  @view-transition { navigation: auto; }
   ::view-transition-group(*) { animation-duration: 420ms; animation-timing-function: var(--ease-out); }
 
   /* Load: the name's letters rise into place. They start visible (no hidden LCP), only offset. */
-  .hero__name .ch { animation: ch-in 700ms var(--ease-out) both; animation-delay: calc(var(--i) * 22ms); }
-  .hero__intro, .hero__fieldwrap { animation: fade-up 700ms var(--ease-out) 180ms both; }
+  .hero__name .ch { animation: ch-in 700ms var(--ease-out) backwards; animation-delay: calc(var(--i) * 22ms); }
+  .hero__intro, .hero__fieldwrap { animation: fade-up 700ms var(--ease-out) 180ms backwards; }
 
   @supports (animation-timeline: scroll()) {
     .hdr__progress { animation: grow linear both; animation-timeline: scroll(root); }
@@ -491,7 +502,6 @@ main > .sec, main > .monument { content-visibility: auto; contain-intrinsic-size
   @supports (animation-timeline: view()) {
     .reveal { animation: fade-up linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
     .monument__num { animation: monument-in linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
-    .wrow__plate img, .card__art img { animation: plate-in linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
     .pipe { view-timeline-name: --pipe; }
     .pipe .draw { animation: draw-in linear both; animation-timeline: --pipe; animation-range: entry calc(5% + var(--i, 0) * 7%) cover calc(30% + var(--i, 0) * 7%); }
   }
@@ -500,7 +510,6 @@ main > .sec, main > .monument { content-visibility: auto; contain-intrinsic-size
 @keyframes fade-up { from { transform: translateY(24px); opacity: 0.2; } to { transform: none; opacity: 1; } }
 @keyframes grow { to { transform: scaleX(1); } }
 @keyframes monument-in { from { transform: translateY(30%) scale(0.92); opacity: 0.2; } to { transform: none; opacity: 1; } }
-@keyframes plate-in { from { transform: scale(1.12); } to { transform: scale(1); } }
 @keyframes draw-in { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }

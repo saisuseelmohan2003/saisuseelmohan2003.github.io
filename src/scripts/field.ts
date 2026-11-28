@@ -343,9 +343,16 @@ function mount(canvas: HTMLCanvasElement) {
     },
     { rootMargin: '300px 0px' },
   );
-  io.observe(host);
+  // The drawing is a reward, not content: start it when the main thread is idle, after first paint and input readiness.
+  const start = () => io.observe(host);
+  const idle = (window as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+  let idleId = 0;
+  if (idle) idleId = idle(start, { timeout: 2000 });
+  else idleId = window.setTimeout(start, 300);
   if ('probe' in canvas.dataset) probe(host, canvas);
   live.add(() => {
+    (window as { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback?.(idleId);
+    window.clearTimeout(idleId);
     io.disconnect();
     ro.disconnect();
     window.clearTimeout(resizeTimer);
@@ -363,10 +370,6 @@ function init() {
   });
 }
 
-// Mount as soon as the module runs (the DOM is parsed by then); client-side navigations arrive via page-load.
+// Mount as soon as the module runs (the DOM is parsed by then). Every navigation is a full document load,
+// so listeners die with the page; `live` only matters if a field is ever re-mounted in place.
 init();
-document.addEventListener('astro:page-load', init);
-document.addEventListener('astro:before-swap', () => {
-  live.forEach((stop) => stop());
-  live.clear();
-});

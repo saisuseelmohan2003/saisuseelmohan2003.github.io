@@ -58,4 +58,5 @@ function init() {
   initCopy();
 }
 
-document.addEventListener('astro:page-load', init);
+// Each page is a full document load (native cross-document view transitions, no client router).
+init();

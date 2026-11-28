@@ -24,10 +24,10 @@ const sections = [
       <a class="case-back mono" href="/#work"><span aria-hidden="true">←</span> All work</a>
       <p class="case-meta mono"><span>{org}</span><span>{c.role}</span><span>{dated}</span></p>
       <h1 class="case-title">{c.title}</h1>
-      <p class="case-fig"><span class="fig" transition:name={`fig-${c.slug}`}>{c.anchor.fig}</span><span class="case-fig__unit">{c.anchor.unit}</span></p>
+      <p class="case-fig"><span class="fig" style={`view-transition-name: fig-${c.slug}`}>{c.anchor.fig}</span><span class="case-fig__unit">{c.anchor.unit}</span></p>
       <figure>
         <div class="case-plate">
-          <img src={`/plates/${c.slug}.svg`} alt={plates[c.slug].alt} width="1200" height="750" decoding="async" transition:name={`plate-${c.slug}`} />
+          <img src={`/plates/${c.slug}.svg`} alt={plates[c.slug].alt} width="1200" height="750" decoding="async" style={`view-transition-name: plate-${c.slug}`} />
         </div>
         <figcaption class="case-plate__cap">{c.plateCap}</figcaption>
       </figure>
