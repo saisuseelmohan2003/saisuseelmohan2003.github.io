@@ -355,8 +355,11 @@ img { display: block; max-width: 100%; height: auto; }
 .foot__small a { display: inline-flex; align-items: center; min-height: 1.75rem; }
 @media (min-width: 768px) {
   .foot__nav { grid-column: 1 / span 7; }
-  .foot__list li { display: grid; grid-template-columns: 18rem minmax(0, 1fr); column-gap: 1rem; align-items: baseline; }
+  .foot__list li { display: grid; }
   .foot__small { grid-column: 9 / span 4; }
+}
+@media (min-width: 1024px) {
+  .foot__list li { grid-template-columns: 18rem minmax(0, 1fr); column-gap: 1rem; align-items: baseline; }
 }
 
 /* ---------- case study ---------- */
