@@ -1,4 +1,4 @@
-// Status-strip clock, platform key label, click-to-copy email and the contact form.
+// Status-strip clock, platform key label and click-to-copy email.
 let clock: number | undefined;
 
 function tick() {
@@ -45,55 +45,6 @@ function initCopy() {
   });
 }
 
-function initForm() {
-  const form = document.querySelector<HTMLFormElement>('[data-form]');
-  if (!form) return;
-  const status = form.querySelector<HTMLElement>('[data-form-status]');
-  const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
-  const set = (state: string, text: string) => {
-    if (!status) return;
-    status.dataset.state = state;
-    status.textContent = text;
-  };
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    // aria-disabled, not disabled: the button keeps keyboard focus while a message is sending.
-    if (submit?.getAttribute('aria-disabled') === 'true') return;
-    const data = Object.fromEntries(new FormData(form).entries());
-    if (String(data.access_key ?? '').startsWith('REPLACE_')) {
-      set('error', `The form is not connected yet. Email ${form.dataset.email} directly.`);
-      return;
-    }
-    submit?.setAttribute('aria-disabled', 'true');
-    set('pending', 'Sending…');
-    try {
-      const res = await fetch(form.action, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(data),
-        signal: AbortSignal.timeout(15_000),
-      });
-      const json = (await res.json().catch(() => ({}))) as { success?: boolean; message?: string };
-      if (res.ok && json.success) {
-        form.reset();
-        set('success', 'Sent. Thank you.');
-      } else {
-        set('error', `Not sent: ${json.message ?? `server returned ${res.status}`}. Email ${form.dataset.email} instead.`);
-      }
-    } catch (err) {
-      const timedOut = err instanceof DOMException && err.name === 'TimeoutError';
-      set(
-        'error',
-        timedOut
-          ? `Not sent: no reply after 15 seconds. Email ${form.dataset.email} instead.`
-          : `Not sent: the network request failed. Email ${form.dataset.email} instead.`,
-      );
-    } finally {
-      submit?.removeAttribute('aria-disabled');
-    }
-  });
-}
-
 function init() {
   window.clearInterval(clock);
   tick();
@@ -103,7 +54,6 @@ function init() {
     k.textContent = mac ? '⌘K' : 'Ctrl K';
   });
   initCopy();
-  initForm();
 }
 
 document.addEventListener('astro:page-load', init);

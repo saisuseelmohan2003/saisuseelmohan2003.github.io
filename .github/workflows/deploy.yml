@@ -23,19 +23,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      # The contact form key lives under Settings > Secrets and variables > Actions > Variables,
-      # in a variable named WEB3FORMS_KEY. A Web3Forms access key is public by design, so a variable is fine.
-      - name: Warn when the contact form key is missing
-        env:
-          WEB3FORMS_KEY: ${{ vars.WEB3FORMS_KEY }}
-        run: |
-          if [ -z "$WEB3FORMS_KEY" ]; then
-            echo "::warning title=Contact form not connected::The WEB3FORMS_KEY variable is empty, so the form will say it is not connected. Add it under Settings > Secrets and variables > Actions > Variables, then re-run this workflow."
-          fi
       # "npm run build" first downloads the Switzer font files from Fontshare (the prebuild script).
       - run: npm run build
-        env:
-          PUBLIC_WEB3FORMS_KEY: ${{ vars.WEB3FORMS_KEY }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

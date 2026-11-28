@@ -441,22 +441,8 @@ main > .sec, main > .monument, .case-data, .spine { content-visibility: auto; co
   transition: background-color 100ms var(--ease-std), border-color 100ms var(--ease-std);
 }
 .btn:hover { border-color: var(--muted); }
-/* aria-disabled, not disabled: the button keeps focus while a message is sending. */
-.btn[aria-disabled="true"] { opacity: 0.6; cursor: progress; }
-.contact__form { grid-column: 1 / -1; display: grid; gap: 1rem; align-content: start; }
-.field label { display: block; color: var(--muted); margin-bottom: 0.35rem; }
-.field input, .field textarea {
-  width: 100%; font: inherit; color: var(--ink); background: var(--s2);
-  border: 1px solid var(--muted); border-radius: 2px; padding: 0.65rem 0.75rem;
-}
-.field textarea { min-height: 8rem; resize: vertical; }
-.field input:focus-visible, .field textarea:focus-visible { outline-offset: 1px; }
-.form__status { min-height: 1.35em; }
-.form__status[data-state="error"] { color: var(--ink); }
-.hp { position: absolute; left: -9999px; }
 @media (min-width: 1024px) {
   .contact__main { grid-column: 1 / span 7; }
-  .contact__form { grid-column: 9 / span 4; }
 }
 
 /* ---------- footer: filesystem listing ---------- */

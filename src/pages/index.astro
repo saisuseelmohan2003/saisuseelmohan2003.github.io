@@ -20,10 +20,6 @@ const lanes = [
   },
 ];
 
-// The Web3Forms public access key. The placeholder must keep its REPLACE_ prefix: chrome.ts shows "not connected" on it.
-const accessKey =
-  import.meta.env.PUBLIC_WEB3FORMS_KEY || process.env.PUBLIC_WEB3FORMS_KEY || 'REPLACE_WITH_WEB3FORMS_ACCESS_KEY';
-
 // Under the Work figures, a small mark field only where it encodes the figure honestly:
 // the 9+ sources row (one mark per source) and the 36.1% row (a rate, drawn per thousand marks with 361 lit).
 // The 20x and 95% rows get none: a field there would encode a different figure and repeat the ledger.
@@ -276,26 +272,6 @@ const dateRange = (d: string) => d.replace(/\s[–-]\s/, ' to ');
         <p class="mono muted" data-copy-status aria-live="polite"></p>
         <!-- DROP-IN SLOT (headshot): public/images/headshot.jpg, 960 x 1200 px, 4:5 portrait. Place an <img> here with width="240" height="300" alt="Sai Suseel Mohan Saride". -->
       </div>
-      <form class="contact__form" action="https://api.web3forms.com/submit" method="POST" data-form data-email={person.email}>
-        <input type="hidden" name="access_key" value={accessKey} />
-        <input type="hidden" name="subject" value="Message from the portfolio site" />
-        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
-        <p class="mono muted">All fields are required.</p>
-        <div class="field">
-          <label class="mono" for="f-name">Name</label>
-          <input id="f-name" name="name" type="text" autocomplete="name" required />
-        </div>
-        <div class="field">
-          <label class="mono" for="f-email">Email</label>
-          <input id="f-email" name="email" type="email" autocomplete="email" required />
-        </div>
-        <div class="field">
-          <label class="mono" for="f-msg">Message</label>
-          <textarea id="f-msg" name="message" required></textarea>
-        </div>
-        <div><button class="btn mono" type="submit">Send message</button></div>
-        <p class="form__status mono" data-form-status aria-live="polite"></p>
-      </form>
     </div>
   </section>
 </Base>
