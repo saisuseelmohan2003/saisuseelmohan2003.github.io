@@ -1,8 +1,8 @@
 # sai-site
 
-The personal site of Sai Suseel Mohan Saride, AI Solutions and Business Analyst, Bengaluru. It is a static site built with Astro and published on GitHub Pages at https://saisuseelmohan2003.github.io.
+The personal site of Sai Suseel Mohan Saride, AI Solutions & Business Analyst, Bengaluru. It is a static site built with Astro and published on GitHub Pages at https://saisuseelmohan2003.github.io.
 
-The pages are the home page, four case studies under `/work/`, an archive, and a few generated files (`/llms.txt`, `/robots.txt`, the sitemap and the share images). All copy and figures live in one typed file, `src/data/site.ts`.
+The pages are the home page, four case studies under `/work/`, an all-projects table at `/archive/`, and a few generated files (`/llms.txt`, `/robots.txt`, `/sitemap.xml` and the share images). All copy and figures live in one typed file, `src/data/site.ts`, and every figure comes from the resume in `public/resume.pdf`.
 
 ## What is in this repository
 
@@ -12,11 +12,12 @@ The pages are the home page, four case studies under `/work/`, an archive, and a
 | `src/data/pipelines.ts` | Node and edge descriptions for the four case-study diagrams. |
 | `src/pages/` | The routes, including the build-time `og.png` and `field.png`. |
 | `src/components/`, `src/layouts/`, `src/styles/` | Shared parts and the design tokens. |
-| `src/scripts/` | Small browser scripts: the hero canvas, the command palette (Ctrl+K), the contact form and the clock. |
+| `src/scripts/` | Small browser scripts: the hero canvas, the command palette (Ctrl+K), copy-email and the clock. |
 | `public/` | Files served as they are: the resume PDF, the favicon and the web fonts. |
 | `scripts/fetch-fonts.mjs` | Downloads the Switzer font before every build (see Third-party fonts). |
 | `.github/workflows/deploy.yml` | Builds the site and publishes it to GitHub Pages on every push to `main`. |
-| `PUBLISHING.md`, `PUBLISHING.html` | The step-by-step publishing guide for a first-time user. The HTML copy has a Copy button on every command. |
+| `UPDATE-GUIDE.md` | Step-by-step guide for Windows: preview, merge, push, confirm the deploy, edit later, fix common problems. |
+| `_archive/` | Files kept for reference, not used by the site: the first-time publishing guide and the removed contact form. |
 
 ## Run it locally
 
@@ -34,26 +35,17 @@ On Windows PowerShell, type `npm.cmd` instead of `npm` if you see "running scrip
 
 Both `npm run dev` and `npm run build` run `scripts/fetch-fonts.mjs` first (the `predev` and `prebuild` scripts), so the first run of either needs an internet connection.
 
-The contact form posts to Web3Forms. Without a key the form shows an "email me directly" message. To test it locally, set the key in the environment before you start the server:
-
-```
-PUBLIC_WEB3FORMS_KEY=your-key npm run dev
-```
-
-In PowerShell, set it first with `$env:PUBLIC_WEB3FORMS_KEY = "your-key"`.
-
 ## Deploy
 
 Push to the `main` branch. The workflow in `.github/workflows/deploy.yml` installs the packages, builds the site and deploys it to GitHub Pages. Set it up once:
 
 1. Name the repository `saisuseelmohan2003.github.io` and make it public.
 2. In **Settings, Pages**, set **Source** to **GitHub Actions**.
-3. In **Settings, Secrets and variables, Actions, Variables**, add a repository variable named `WEB3FORMS_KEY` with your Web3Forms access key. The workflow passes it to the build as `PUBLIC_WEB3FORMS_KEY`. The key is public by design: it ends up in the page source and can only send a message to your inbox.
-4. Push.
+3. Push.
 
-The full walkthrough, written for someone who has never used Git or GitHub, is in [PUBLISHING.md](PUBLISHING.md). It covers installing Git, signing in, checking what will be uploaded, updating the site, replacing the resume, unpublishing and adding a custom domain. [PUBLISHING.html](PUBLISHING.html) is the same guide as one self-contained page you can open by double-click.
+For day-to-day updates, follow [UPDATE-GUIDE.md](UPDATE-GUIDE.md). The original first-time publishing walkthrough is kept in [_archive/PUBLISHING.md](_archive/PUBLISHING.md); its contact-form steps no longer apply.
 
-Everything pushed to a public repository is public and stays in the history. Run the pre-push check in Step 7 of the guide before the first push.
+Everything pushed to a public repository is public and stays in the history. Run `git status` before every push and check that only the files you meant to change are listed.
 
 ## Third-party fonts
 
