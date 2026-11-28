@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Pipeline from '../../components/Pipeline.astro';
-import { cases, orgName, record } from '../../data/site';
+import { cases, orgName } from '../../data/site';
 
 export function getStaticPaths() {
   return cases.map((c, i) => ({ params: { slug: c.slug }, props: { c, next: cases[(i + 1) % cases.length] } }));
@@ -12,29 +12,19 @@ const pct = (s: string) => parseFloat(s);
 // One plain dated line: "Data Analyst at Reliance Retail, May 2024 to Feb 2026".
 const dated = c.dates.replace(/\s[–-]\s/, ' to ');
 
-// Case 03 has no rate to draw, so it draws what it counts: one mark per source and one per app, from the ledger rows.
-const markFallback = {
-  '9+': { unit: 'sources a day.', count: 9, label: 'Nine marks, one per source; the plus means at least nine' },
-  '6+': { unit: 'internal apps.', count: 6, label: 'Six marks, one per app; the plus means at least six' },
-} as const;
+// Case 03 has no rate to draw, so it draws what it counts: one mark per source and one per app.
 const markRows =
   c.slug === 'merchandising-pipeline'
-    ? (['9+', '6+'] as const).map((fig) => {
-        const r = record.find((x) => x.fig === fig);
-        const f = markFallback[fig];
-        return {
-          fig,
-          unit: (r?.unit ?? f.unit).replace(/\.$/, ''),
-          count: r?.units?.count ?? f.count,
-          label: r?.units?.label ?? f.label,
-        };
-      })
+    ? [
+        { fig: '9+', unit: 'sources a day', count: 9, label: 'Nine marks, one per source; the plus means at least nine' },
+        { fig: '6+', unit: 'internal apps', count: 6, label: 'Six marks, one per app; the plus means at least six' },
+      ]
     : [];
 ---
 <Base title={`${c.title} | Sai Suseel Mohan Saride`} description={c.tldr}>
   <article data-org={c.org}>
     <header class="case-head frame grid12" data-structure="asym">
-      <p class="crumb mono" data-nc><a href="/">~</a>/<a href="/#work">work</a>/{c.slug}/</p>
+      <p class="crumb mono"><a href="/#work">All work</a></p>
       <div class="case-head__fig">
         <span class="fig" transition:name={`fig-${c.slug}`}>{c.anchor.fig}</span>
         <!-- The TLDR beside it says what the figure measures; the unit stays for assistive technology only. -->
@@ -42,11 +32,10 @@ const markRows =
       </div>
       <div class="case-head__body">
         <p class="case-head__meta">
-          <span class="mono" data-nc>Case {c.n}</span>
           <span>{c.role} at {org}, <time>{dated}</time></span>
         </p>
         <h1>{c.title}</h1>
-        <p class="tldr"><span class="tldr__k mono">TLDR</span>{c.tldr}</p>
+        <p class="tldr"><span class="tldr__k mono">Result</span>{c.tldr}</p>
       </div>
     </header>
 
@@ -144,57 +133,43 @@ const markRows =
     )}
 
     <div class="frame" data-structure="index">
-      <div class="spine-pair">
-        <section aria-labelledby="h-context">
-          <h2 id="h-context">Context</h2>
-          <div class="prose">{c.context.map((p) => <p>{p}</p>)}</div>
-        </section>
-        <section aria-labelledby="h-challenge">
-          <h2 id="h-challenge">Challenge</h2>
-          <div class="prose">{c.challenge.map((p) => <p>{p}</p>)}</div>
-        </section>
-      </div>
-      <section class="spine__sec grid12" aria-labelledby="h-approach">
-        <h2 id="h-approach">Approach</h2>
+      <section class="spine__sec grid12" aria-labelledby="h-problem">
+        <h2 id="h-problem">Problem</h2>
+        <div class="spine__body prose"><p>{c.problem}</p></div>
+      </section>
+      <section class="spine__sec grid12" aria-labelledby="h-did">
+        <h2 id="h-did">What I did</h2>
         <ol class="spine__body decisions" role="list">
-          {c.approach.map((a) => (
-            <li>
-              <p>{a.decision}</p>
-              {a.why && <p><span class="decisions__k mono">Why</span> {a.why}</p>}
-            </li>
-          ))}
+          {c.did.map((d) => <li><p>{d}</p></li>)}
         </ol>
       </section>
-      <section class="spine__sec grid12" aria-labelledby="h-outcome">
-        <h2 id="h-outcome">Outcome</h2>
+      <section class="spine__sec grid12" aria-labelledby="h-result">
+        <h2 id="h-result">Result</h2>
         <div class="spine__body">
           <table class="outcome">
-            <caption class="sr-only">Measured outcomes, {org}</caption>
+            <caption class="sr-only">Measured results, {org}</caption>
             <tbody>
-              {c.outcome.map((o) => (
+              {c.result.map((o) => (
                 <tr><td class="outcome__fig fig">{o.fig}</td><td>{o.label}</td></tr>
               ))}
             </tbody>
           </table>
         </div>
       </section>
+      {c.tools.length > 0 && (
+        <section class="spine__sec grid12" aria-labelledby="h-tools">
+          <h2 id="h-tools">Tools</h2>
+          <ul class="spine__body tools" role="list">
+            {c.tools.map((t) => <li>{t}</li>)}
+          </ul>
+        </section>
+      )}
     </div>
-
-    <section class="owned-band" aria-labelledby="h-owned">
-      <div class="frame owned-band__in">
-        <h2 id="h-owned">Ownership</h2>
-        <div class="owned-band__body">
-          <h3>Sai owned</h3>
-          <ul>{c.owned.map((x) => <li>{x}</li>)}</ul>
-        </div>
-      </div>
-    </section>
-
     <div class="frame">
       <nav class="case-next mono" aria-label="More work">
         <a href="/#work">Back to all work</a>
         <a href={`/work/${next.slug}/`} data-org={next.org}>
-          <span class="muted" data-nc>Next, case {next.n}</span>
+          <span class="muted">Next case</span>
           <span class="case-next__title">{next.title}</span>
         </a>
       </nav>

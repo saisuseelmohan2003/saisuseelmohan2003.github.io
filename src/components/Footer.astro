@@ -1,17 +1,14 @@
 ---
 import { person, tree } from '../data/site';
-// File links (resume.pdf, llms.txt) are not pages: skip the client router and prefetch for them.
-const isFile = (href: string) => /\.[a-z0-9]+$/i.test(href);
 ---
 <footer class="foot" data-org="general">
   <div class="frame">
     <nav aria-label="Site index">
-      <p class="ls__head mono">~/sai-saride</p>
-      <ul class="ls mono" role="list">
+      <p class="ls__head mono">On this site</p>
+      <ul class="ls" role="list">
         {tree.map((t) => (
           <li class="ls__row" data-org={t.org}>
-            <span class="muted" aria-hidden="true">{t.type}</span>
-            <a href={t.href} data-astro-reload={isFile(t.href) ? true : undefined} data-astro-prefetch={isFile(t.href) ? 'false' : undefined}>{t.path}</a>
+            <a href={t.href} data-astro-reload={t.file ? true : undefined} data-astro-prefetch={t.file ? 'false' : undefined}>{t.label}</a>
             <span class="ls__note">{t.note}</span>
           </li>
         ))}
@@ -22,7 +19,7 @@ const isFile = (href: string) => /\.[a-z0-9]+$/i.test(href);
       <a href={`mailto:${person.email}`}>{person.email}</a>
       <a href={person.linkedin}>LinkedIn</a>
       <a href={person.github}>GitHub</a>
-      <span>Every figure on this site comes from the resume, <time datetime="2026-10">October 2026</time>.</span>
+      <span>Every figure on this site comes from the resume.</span>
     </div>
   </div>
 </footer>

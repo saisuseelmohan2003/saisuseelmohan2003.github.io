@@ -10,9 +10,11 @@ interface Props {
   title: string;
   description?: string;
   noindex?: boolean;
+  // The 404 page is served from /404.html (GitHub Pages returns it with HTTP 404 for any missing path).
+  canonicalPath?: string;
 }
-const { title, description = person.description, noindex = false } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const { title, description = person.description, noindex = false, canonicalPath } = Astro.props;
+const canonical = new URL(canonicalPath ?? Astro.url.pathname, Astro.site);
 const og = new URL('/og.png', Astro.site);
 // Meta tags have no data-org ancestor, so the alt carries the thesis only, never a figure.
 const ogAlt = person.thesis.join(' ');

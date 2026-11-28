@@ -1,23 +1,14 @@
 ---
-import { person } from '../data/site';
 const path = Astro.url.pathname;
 ---
 <header class="strip mono" data-org="general">
   <div class="strip__in frame">
-    <dl class="strip__data">
-      <div>
-        <dt class="strip__wide">{person.city}</dt>
-        <dd><time data-clock>IST, UTC+05:30</time></dd>
-      </div>
-      <div>
-        <dt class="strip__wide">Status</dt>
-        <dd><span class="strip__long">{person.availability}</span><span class="strip__short">{person.availabilityShort}</span></dd>
-      </div>
-    </dl>
+    <p class="strip__data"><span class="strip__wide">Bengaluru </span><time data-clock>IST, UTC+05:30</time></p>
     <nav class="strip__nav" aria-label="Primary">
-      <a class="strip__nav-wide" href="/#work">Work</a>
-      <a class="strip__wide" href="/archive/" aria-current={path.startsWith('/archive') ? 'page' : undefined}>Archive</a>
-      <a class="strip__nav-wide" href="/resume.pdf" data-astro-reload data-astro-prefetch="false">Resume</a>
+      <a href="/#work">Work</a>
+      <a class="strip__wide" href="/archive/" aria-current={path.startsWith('/archive') ? 'page' : undefined}>All projects</a>
+      <a href="/resume.pdf" data-astro-reload data-astro-prefetch="false">Resume</a>
+      <a class="strip__wide" href="/#contact">Contact</a>
       <button type="button" data-palette-open hidden aria-haspopup="dialog"><span class="strip__btn-label">Search </span><kbd data-kbd>⌘K</kbd></button>
     </nav>
   </div>

@@ -3,9 +3,7 @@ import Base from '../layouts/Base.astro';
 import Monument from '../components/Monument.astro';
 import SectionHead from '../components/SectionHead.astro';
 import Pipeline from '../components/Pipeline.astro';
-import {
-  person, hero, record, monuments, cases, orgName, experience, capabilities, education, changelog,
-} from '../data/site';
+import { person, hero, record, monuments, cases, orgName, experience, fit, domain, education, archive } from '../data/site';
 
 // Tenure strip: months as y * 12 + monthIndex, May 2024 to Sep 2026, straight from the resume's date ranges.
 const ym = (y: number, m: number) => y * 12 + m;
@@ -20,44 +18,25 @@ const lanes = [
   },
 ];
 
-// Under the Work figures, a small mark field only where it encodes the figure honestly:
-// the 9+ sources row (one mark per source) and the 36.1% row (a rate, drawn per thousand marks with 361 lit).
-// The 20x and 95% rows get none: a field there would encode a different figure and repeat the ledger.
-type WorkMark = { kind: 'count' | 'rate'; count: number; lit?: number; pitch: number; label: string };
-const nineLabel =
-  record.find((r) => r.fig === '9+')?.units?.label ?? 'Nine marks, one per source; the plus means at least nine';
-const workMarks: Record<string, WorkMark> = {
-  'merchandising-pipeline': { kind: 'count', count: 9, pitch: 20, label: nineLabel },
-};
-const rateCase = cases.find((c) => c.slug === 'ai-share-of-voice');
-if (rateCase) {
-  workMarks[rateCase.slug] = {
-    kind: 'rate',
-    count: 1000,
-    lit: Math.round(parseFloat(rateCase.anchor.fig) * 10),
-    pitch: 4,
-    label: `${rateCase.anchor.fig} ${rateCase.anchor.unit}, drawn as one thousand marks: the lit marks are the share. Scale only, not a sample size.`,
-  };
-}
 // "May 2024 – Feb 2026" reads as plain words in the Work list.
 const dateRange = (d: string) => d.replace(/\s[–-]\s/, ' to ');
+const projectName = (id: string) => archive.find((a) => a.id === id);
+const caseFor = (id: string) => cases.find((c) => c.slug === id);
 ---
 <Base title={`${person.name}, ${person.title}`}>
-  <section class="hero" data-field-host data-structure="canvas" data-density="dense" aria-labelledby="hero-name">
+  <section class="hero" data-field-host data-structure="canvas" aria-labelledby="hero-name">
     <div class="hero__top frame grid12">
       <div class="hero__text" data-org="general">
-        <h1 class="hero__name" id="hero-name">{person.name}</h1>
-        <p class="hero__thesis"><span>{person.thesis[0]} </span><span>{person.thesis[1]}</span></p>
-        <dl class="hero__roles">
-          <div>
-            <dt class="mono">Latest</dt>
-            <dd>{hero.latest.role}, <strong>{hero.latest.org}</strong>, <time class="mono muted">{hero.latest.dates}</time></dd>
-          </div>
-          <div>
-            <dt class="mono">Before</dt>
-            <dd>{hero.before.role}, <strong>{hero.before.org}</strong>, <time class="mono muted">{hero.before.dates}</time></dd>
-          </div>
-        </dl>
+        <h1 class="hero__name" id="hero-name" data-scan="name">{person.name}</h1>
+        <p class="hero__role" data-scan="role">{person.title}, {person.city}</p>
+        <p class="hero__thesis" data-scan="value"><span>{person.thesis[0]} </span><span>{person.thesis[1]}</span></p>
+        <p class="hero__lede">{person.lede} {person.availability}</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="/resume.pdf" data-astro-reload data-astro-prefetch="false" data-scan="resume">Resume (PDF)</a>
+          <a class="btn" href={`mailto:${person.email}`}>Email</a>
+          <a class="btn" href={person.linkedin}>LinkedIn</a>
+          <a class="btn" href={person.github}>GitHub</a>
+        </div>
       </div>
       <div class="hero__loupe" data-loupe-slot aria-hidden="true"></div>
     </div>
@@ -68,7 +47,7 @@ const dateRange = (d: string) => d.replace(/\s[–-]\s/, ' to ');
         data-count="19800"
         data-ramp="sequential"
         role="img"
-        aria-label="19,800 marks, one per 1,000 delivery records, filling most of the screen."
+        aria-label="19,800 marks, one per 1,000 delivery records."
         data-inset-label="The last mark is enlarged into 1,000 dots."
       ></canvas>
       <div class="hero__field" data-field-slot>
@@ -85,16 +64,42 @@ const dateRange = (d: string) => d.replace(/\s[–-]\s/, ' to ');
     </figure>
   </section>
 
+  <section id="work" class="sec frame" data-structure="asym" aria-labelledby="h-work">
+    <SectionHead title="Selected work" id="h-work">Problem, what I did, measured result</SectionHead>
+    <ol class="work__list" role="list">
+      {cases.map((c) => (
+        <li class="work__item grid12" data-org={c.org}>
+          <div class="work__fig">
+            <span class="fig" transition:name={`fig-${c.slug}`}>{c.anchor.fig}</span>
+            <span class="mono muted">{c.anchor.unit}</span>
+          </div>
+          <div class="work__body">
+            <p class="work__path"><span>{orgName[c.org]}, <time>{dateRange(c.dates)}</time></span></p>
+            <h3><a href={`/work/${c.slug}/`}>{c.title}</a></h3>
+            <dl class="work__pdr">
+              <div><dt class="mono">Problem</dt><dd>{c.problem}</dd></div>
+              <div><dt class="mono">Result</dt><dd>{c.tldr}</dd></div>
+              {c.tools.length > 0 && <div><dt class="mono">Tools</dt><dd>{c.tools.join(', ')}</dd></div>}
+            </dl>
+            <div class="work__pipe" aria-hidden="true">
+              <Pipeline slug={c.slug} variant="compact" />
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
   <Monument id="m-hours" {...monuments.hours} />
 
-  <section id="record" class="sec frame" data-structure="table" data-density="dense" aria-labelledby="h-record">
-    <SectionHead idx="01" title="Record" id="h-record">Five figures, each with its scope</SectionHead>
+  <section id="also" class="sec frame" data-structure="table" aria-labelledby="h-also">
+    <SectionHead title="Also built" id="h-also">AI classification, RAG and competitive intelligence</SectionHead>
     <table class="ledger">
-      <caption class="sr-only">Five results with scope, employer and where to read more</caption>
+      <caption class="sr-only">Four more projects with their result, kind of work and employer</caption>
       <thead class="mono">
         <tr>
           <th scope="col" class="ledger__fig-h">Figure</th>
-          <th scope="col">What it counts</th>
+          <th scope="col">What it is</th>
           <th scope="col">Drawn, one mark per unit</th>
           <th scope="col">Where</th>
         </tr>
@@ -105,21 +110,24 @@ const dateRange = (d: string) => d.replace(/\s[–-]\s/, ' to ');
             <td class="ledger__fig fig">{r.fig}</td>
             <td class="ledger__line"><strong class="ledger__unit">{r.unit}</strong> {r.line}</td>
             <td class="ledger__draw">
-              <div class="units" data-field-host>
-                <canvas
-                  data-field
-                  data-count={r.units.count}
-                  data-lit={r.units.lit}
-                  data-pitch="4"
-                  data-colour={r.org === 'aukera' ? '#c26e12' : '#398ad6'}
-                  role="img"
-                  aria-label={r.units.label}
-                ></canvas>
-              </div>
+              {r.units ? (
+                <div class="units" data-field-host>
+                  <canvas
+                    data-field
+                    data-count={r.units.count}
+                    data-pitch="4"
+                    data-colour={r.org === 'aukera' ? '#c26e12' : '#398ad6'}
+                    role="img"
+                    aria-label={r.units.label}
+                  ></canvas>
+                </div>
+              ) : (
+                <span class="mono muted">A rate, not a count: nothing to draw</span>
+              )}
             </td>
             <td class="ledger__org mono">
-              <span>{orgName[r.org as 'reliance' | 'aukera']}</span>
-              {r.href && <a href={r.href}>{r.href.replace(/^\//, '').replace(/\/$/, '').replace('/#', '#')}</a>}
+              <span>{orgName[r.org]}</span>
+              {r.kind}
             </td>
           </tr>
         ))}
@@ -127,48 +135,34 @@ const dateRange = (d: string) => d.replace(/\s[–-]\s/, ' to ');
     </table>
   </section>
 
-  <section id="work" class="sec frame" data-structure="asym" data-density="medium" aria-labelledby="h-work">
-    <SectionHead idx="02" title="Work" id="h-work">Four case studies. The rest is in the <a href="/archive/">archive</a></SectionHead>
-    <ol class="work__list" role="list">
-      {cases.map((c) => {
-        const wm = workMarks[c.slug];
-        return (
-          <li class="work__item grid12" data-org={c.org}>
-            <div class="work__fig">
-              <span class="fig" transition:name={`fig-${c.slug}`}>{c.anchor.fig}</span>
-              <span class="mono muted">{c.anchor.unit}</span>
-              {wm && (
-                <div class:list={['work__marks units', `work__marks--${wm.kind}`]} data-field-host>
-                  <canvas
-                    data-field
-                    data-count={wm.count}
-                    data-lit={wm.lit}
-                    data-pitch={wm.pitch}
-                    data-colour={c.org === 'aukera' ? '#c26e12' : '#398ad6'}
-                    role="img"
-                    aria-label={wm.label}
-                  ></canvas>
-                </div>
-              )}
-            </div>
-            <div class="work__body">
-              <p class="work__path"><span>{orgName[c.org]}, <time>{dateRange(c.dates)}</time></span></p>
-              <h3><a href={`/work/${c.slug}/`}>{c.title}</a></h3>
-              <p class="work__tldr">{c.tldr}</p>
-              <div class="work__pipe" aria-hidden="true">
-                <Pipeline slug={c.slug} variant="compact" />
-              </div>
-            </div>
-          </li>
-        );
-      })}
-    </ol>
+  <section id="fit" class="sec frame" data-structure="table" aria-labelledby="h-fit">
+    <SectionHead title="Where the work fits" id="h-fit">One role, four kinds of work</SectionHead>
+    <table class="caps">
+      <caption class="sr-only">Kinds of work, the evidence on this site, and the skills listed on the resume</caption>
+      <thead class="mono">
+        <tr><th scope="col">Kind of work</th><th scope="col">Evidence</th><th scope="col">Skills on the resume</th></tr>
+      </thead>
+      <tbody>
+        {fit.map((f) => (
+          <tr data-org="general">
+            <th scope="row">{f.kind}<span class="caps__roles mono">{f.roles}</span></th>
+            <td>
+              <ul class="caps__ev-list" role="list">
+                {f.evidence.map((e) => <li>{e.href ? <a href={e.href}>{e.text}</a> : e.text}</li>)}
+              </ul>
+            </td>
+            <td class="caps__ev">{f.skills}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="caps__domain muted">{domain}</p>
   </section>
 
   <Monument id="m-billing" {...monuments.billing} />
 
-  <section id="experience" class="sec frame" data-structure="index" data-density="medium" aria-labelledby="h-experience">
-    <SectionHead idx="03" title="Experience" id="h-experience">Reverse chronological</SectionHead>
+  <section id="experience" class="sec frame" data-structure="index" aria-labelledby="h-experience">
+    <SectionHead title="Experience" id="h-experience">Newest first</SectionHead>
     <div
       class="tenure mono"
       style={`--months:${months.length}`}
@@ -194,37 +188,25 @@ const dateRange = (d: string) => d.replace(/\s[–-]\s/, ' to ');
       {experience.map((x) => (
         <li class="xp__item grid12" data-org={x.org}>
           <div class="xp__key mono">
-            <span data-nc>{x.n}</span>
             <time>{x.dates}</time>
             <span>{x.place}</span>
           </div>
           <div class="xp__body">
             <h3>{x.name}</h3>
             <p class="xp__role">{x.role}</p>
-            <div class="prose">{x.prose.map((p) => <p>{p}</p>)}</div>
+            <p class="xp__scope">{x.scope}</p>
+            <ul class="xp__work" role="list">
+              {x.work.map((id) => {
+                const a = projectName(id);
+                const c = caseFor(id);
+                const href = c ? `/work/${c.slug}/` : `/archive/#${id}`;
+                return a && <li><a href={href}>{a.project}</a></li>;
+              })}
+            </ul>
           </div>
         </li>
       ))}
     </ol>
-  </section>
-
-  <section id="capabilities" class="sec frame" data-structure="table" data-density="dense" aria-labelledby="h-capabilities">
-    <SectionHead idx="04" title="Capabilities" id="h-capabilities">Grouped as on the resume</SectionHead>
-    <table class="caps">
-      <caption class="sr-only">Capabilities by group, with evidence from the work above</caption>
-      <thead class="mono">
-        <tr><th scope="col">Group</th><th scope="col">Tools and methods</th><th scope="col">Related work</th></tr>
-      </thead>
-      <tbody>
-        {capabilities.map((c) => (
-          <tr data-org={c.org}>
-            <th scope="row">{c.group}</th>
-            <td>{c.items}</td>
-            <td class="caps__ev">{c.evidence}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
     <div class="edu grid12" data-org="general">
       <div class="edu__block">
         <h3>Education</h3>
@@ -242,32 +224,18 @@ const dateRange = (d: string) => d.replace(/\s[–-]\s/, ' to ');
     </div>
   </section>
 
-  <section id="changelog" class="sec frame" data-structure="index" data-density="open" aria-labelledby="h-changelog">
-    <SectionHead idx="05" title="Changelog" id="h-changelog">Dated, newest first</SectionHead>
-    <ol class="log" role="list">
-      {changelog.map((e, i) => (
-        <li class:list={['log__item grid12', { 'log__item--now': i === 0 }]} data-org={e.org}>
-          <time class="log__date mono" datetime={e.iso}>{e.date}</time>
-          <span class="log__kind mono">{e.kind}</span>
-          <p class="log__text">{e.text}</p>
-        </li>
-      ))}
-    </ol>
-  </section>
-
-  <section id="contact" class="sec frame" data-structure="asym" data-density="medium" aria-labelledby="h-contact">
-    <SectionHead idx="06" title="Contact" id="h-contact">{person.availability}</SectionHead>
+  <section id="contact" class="sec frame" data-structure="asym" aria-labelledby="h-contact">
+    <SectionHead title="Contact" id="h-contact">Email is fastest</SectionHead>
     <div class="contact grid12" data-org="general">
       <div class="contact__lead">
-        <p class="mono muted">Email</p>
         <a class="contact__email" href={`mailto:${person.email}`}>{person.email}</a>
       </div>
       <div class="contact__main">
-        <div class="contact__actions mono">
+        <div class="contact__actions">
           <button class="btn" type="button" data-copy={person.email} hidden>Copy email</button>
-          <a href={person.linkedin}>LinkedIn</a>
-          <a href={person.github}>GitHub</a>
-          <a href="/resume.pdf" download>Resume PDF, {person.resumeLabel}</a>
+          <a class="btn" href={person.linkedin}>LinkedIn</a>
+          <a class="btn" href={person.github}>GitHub</a>
+          <a class="btn" href="/resume.pdf" data-astro-reload data-astro-prefetch="false">Resume (PDF)</a>
         </div>
         <p class="mono muted" data-copy-status aria-live="polite"></p>
         <!-- DROP-IN SLOT (headshot): public/images/headshot.jpg, 960 x 1200 px, 4:5 portrait. Place an <img> here with width="240" height="300" alt="Sai Suseel Mohan Saride". -->
@@ -280,27 +248,19 @@ const dateRange = (d: string) => d.replace(/\s[–-]\s/, ' to ');
   /* Astro scopes these with :where(), which adds no specificity. Every rule that must beat a same-named
      global.css rule therefore carries a second class (an ancestor or a sibling class), so it wins in any source order. */
 
-  /* Hero readout: Data and Result read as plain Switzer so the first screen says what was built; the labels stay mono. */
   .hero__prose { align-items: baseline; }
   .hero__prose dd { font-family: var(--sans); font-size: var(--fs-16); line-height: 1.35; }
-  /* The inset exists only where the loupe is drawn, so its sentence shows from 1024px up. */
   .hero__inset { display: none; }
   @media (min-width: 1024px) {
     .hero__inset { display: inline; }
-    /* Wider tracks for the two prose cells so they wrap to two lines at most. */
     .hero__fig .hero__readout { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.25fr) minmax(0, 0.8fr) minmax(0, 1.3fr); }
   }
 
-  /* Work rows: a small mark field under the 9+ and 36.1% figures only. Hosts are sized by CSS, as in the ledger. */
-  .work__fig .work__marks { margin-top: 0.75rem; }
-  .work__fig .work__marks--count { height: 1.25rem; }
-  .work__fig .work__marks--rate { height: 6rem; }
-
-  /* Contact: the address is the peak of the lower page, on its own row; links and form sit beneath it.
+  /* Contact: the address is the peak of the lower page, on its own row; the actions sit beneath it.
      Each clamp runs between two adjacent steps of the type scale: 20-28, 28-44, 44-72. */
-  .contact.grid12 { row-gap: 2.5rem; }
+  .contact.grid12 { row-gap: 1.5rem; }
   .contact__lead { grid-column: 1 / -1; min-width: 0; }
-  .contact__lead .contact__email { margin-top: 0.75rem; font-size: clamp(1.25rem, 7vw, 1.75rem); letter-spacing: -0.015em; }
+  .contact__lead .contact__email { margin-top: 0; font-size: clamp(1.25rem, 7vw, 1.75rem); letter-spacing: -0.015em; }
   .contact__main .contact__actions { margin-top: 0; }
   @media (min-width: 480px) {
     .contact__lead .contact__email { font-size: clamp(1.75rem, 7vw, 2.75rem); }
