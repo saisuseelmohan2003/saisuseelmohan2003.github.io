@@ -115,7 +115,7 @@ export type CaseStudy = {
   problem: string;
   did: string[];
   result: Array<{ fig: string; label: string }>;
-  // Only tools the resume line itself names. Empty = the resume names none (see AUDIT.md TODOs); the page then omits the list.
+  // Only tools or methods the resume line itself names (see AUDIT.md TODOs for the missing tool names).
   tools: string[];
 };
 
@@ -143,7 +143,7 @@ export const cases: CaseStudy[] = [
       { fig: '96.2%', label: 'classifier accuracy, against 60% manual' },
       { fig: '40%', label: 'lift in high-quality published reviews' },
     ],
-    tools: ['ML classifiers'],
+    tools: ['ML classifiers (review filtering)', 'Automated image moderation'],
   },
   {
     slug: 'pnl-reporting',
@@ -166,7 +166,7 @@ export const cases: CaseStudy[] = [
       { fig: '93', label: 'cities covered' },
       { fig: '16', label: 'analytical templates generated' },
     ],
-    tools: [],
+    tools: ['End-to-end reporting pipeline', 'Multi-source data', 'Analytical templates'],
   },
   {
     slug: 'merchandising-pipeline',

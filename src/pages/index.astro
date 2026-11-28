@@ -79,7 +79,7 @@ const caseFor = (id: string) => cases.find((c) => c.slug === id);
             <dl class="work__pdr">
               <div><dt class="mono">Problem</dt><dd>{c.problem}</dd></div>
               <div><dt class="mono">Result</dt><dd>{c.tldr}</dd></div>
-              {c.tools.length > 0 && <div><dt class="mono">Tools</dt><dd>{c.tools.join(', ')}</dd></div>}
+              {c.tools.length > 0 && <div><dt class="mono">How</dt><dd>{c.tools.join(', ')}</dd></div>}
             </dl>
             <div class="work__pipe" aria-hidden="true">
               <Pipeline slug={c.slug} variant="compact" />
@@ -89,8 +89,6 @@ const caseFor = (id: string) => cases.find((c) => c.slug === id);
       ))}
     </ol>
   </section>
-
-  <Monument id="m-hours" {...monuments.hours} />
 
   <section id="also" class="sec frame" data-structure="table" aria-labelledby="h-also">
     <SectionHead title="Also built" id="h-also">AI classification, RAG and competitive intelligence</SectionHead>
@@ -134,6 +132,8 @@ const caseFor = (id: string) => cases.find((c) => c.slug === id);
       </tbody>
     </table>
   </section>
+
+  <Monument id="m-hours" {...monuments.hours} />
 
   <section id="fit" class="sec frame" data-structure="table" aria-labelledby="h-fit">
     <SectionHead title="Where the work fits" id="h-fit">One role, four kinds of work</SectionHead>
