@@ -122,6 +122,89 @@ function relRect(el: Element, host: DOMRect, dpr: number): Rect {
 }
 
 const live = new Set<() => void>();
+// Where each probe-able field's marks sit, in CSS px relative to its host (written after every render).
+type Layout = { x: number; y: number; P: number; cols: number; rows: number; count: number };
+const layouts = new WeakMap<HTMLCanvasElement, Layout>();
+const fmt = new Intl.NumberFormat('en-US');
+
+// The hero field is an instrument: pointer, touch or arrow keys pick a mark and the readout names it.
+// The readout states scale only (mark n of 19,800; each mark is 1,000 records), never an ordering of the data.
+function probe(host: HTMLElement, canvas: HTMLCanvasElement) {
+  const box = host.querySelector<HTMLElement>('.field__probe');
+  const now = document.querySelector<HTMLElement>('[data-probe-now]');
+  let curve: Int16Array | null = null;
+  let inv: Int32Array | null = null;
+  let key = '';
+  let current = Number(canvas.dataset.count) - 1;
+  let frame = 0;
+  const ensure = (L: Layout) => {
+    const k = `${L.cols}x${L.rows}`;
+    if (k === key && curve && inv) return;
+    key = k;
+    curve = gilbert(L.cols, L.rows);
+    inv = new Int32Array(L.cols * L.rows).fill(-1);
+    for (let i = 0; i < L.count; i++) inv[curve[i * 2 + 1] * L.cols + curve[i * 2]] = i;
+  };
+  const show = (i: number, announce: boolean) => {
+    const L = layouts.get(canvas);
+    if (!L || !box) return;
+    ensure(L);
+    current = Math.max(0, Math.min(L.count - 1, i));
+    const x = L.x + (curve![current * 2] + 0.5) * L.P;
+    const y = L.y + (curve![current * 2 + 1] + 0.5) * L.P;
+    box.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+    host.dataset.probing = '';
+    const n = fmt.format(current + 1);
+    if (now) now.textContent = n;
+    if (announce) {
+      host.setAttribute('aria-valuenow', String(current + 1));
+      host.setAttribute('aria-valuetext', `Mark ${n} of ${fmt.format(L.count)}. Each mark stands for 1,000 delivery records.`);
+    }
+  };
+  const onMove = (e: PointerEvent) => {
+    const L = layouts.get(canvas);
+    if (!L) return;
+    const r = host.getBoundingClientRect();
+    const col = Math.floor((e.clientX - r.left - L.x) / L.P);
+    const row = Math.floor((e.clientY - r.top - L.y) / L.P);
+    if (col < 0 || row < 0 || col >= L.cols || row >= L.rows) return;
+    ensure(L);
+    const i = inv![row * L.cols + col];
+    if (i < 0) return;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => show(i, false));
+  };
+  const onLeave = () => {
+    cancelAnimationFrame(frame);
+    delete host.dataset.probing;
+  };
+  const steps: Record<string, number> = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 100, PageDown: -100 };
+  const onKey = (e: KeyboardEvent) => {
+    const L = layouts.get(canvas);
+    if (!L) return;
+    let next: number | null = null;
+    if (e.key in steps) next = current + steps[e.key];
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = L.count - 1;
+    if (next === null) return;
+    e.preventDefault();
+    show(next, true);
+  };
+  const onBlur = () => delete host.dataset.probing;
+  host.addEventListener('pointermove', onMove);
+  host.addEventListener('pointerdown', onMove);
+  host.addEventListener('pointerleave', onLeave);
+  host.addEventListener('keydown', onKey);
+  host.addEventListener('blur', onBlur);
+  live.add(() => {
+    host.removeEventListener('pointermove', onMove);
+    host.removeEventListener('pointerdown', onMove);
+    host.removeEventListener('pointerleave', onLeave);
+    host.removeEventListener('keydown', onKey);
+    host.removeEventListener('blur', onBlur);
+    cancelAnimationFrame(frame);
+  });
+}
 const ramped = bucketColours();
 const tone = Array.from({ length: BUCKETS }, (_, b) => {
   const [L, C] = rampLC(0.86 + (0.14 * b) / (BUCKETS - 1));
@@ -198,6 +281,7 @@ function mount(canvas: HTMLCanvasElement) {
     canvas.dataset.fh = String(Math.round(f.h / dpr));
     canvas.dataset.grid = `${drawn.grid.cols}x${drawn.grid.rows}`;
     canvas.dataset.marks = String(count);
+    if ('probe' in canvas.dataset) layouts.set(canvas, { x: f.x / dpr, y: f.y / dpr, P: drawn.grid.pitch / dpr, cols: drawn.grid.cols, rows: drawn.grid.rows, count });
 
     if (shown || reduce) {
       shown = true;
@@ -260,6 +344,7 @@ function mount(canvas: HTMLCanvasElement) {
     { rootMargin: '300px 0px' },
   );
   io.observe(host);
+  if ('probe' in canvas.dataset) probe(host, canvas);
   live.add(() => {
     io.disconnect();
     ro.disconnect();

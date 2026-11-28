@@ -71,3 +71,4 @@ scripts/check.mjs
 scripts/resume-numbers.mjs
 _archive/local/
 REDESIGN-PLAN.md
+scripts/fold-tmp.cjs

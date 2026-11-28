@@ -1,24 +1,40 @@
 ---
 import { person, tree } from '../data/site';
 ---
+<section id="contact" class="cta frame" data-org="general" aria-labelledby="h-cta">
+  <p class="cta__kicker mono">{person.availability}</p>
+  <h2 class="cta__big" id="h-cta">Let’s talk.</h2>
+  <a class="cta__email" href={`mailto:${person.email}`}>{person.email}</a>
+  <div class="cta__actions">
+    <button class="btn" type="button" data-copy={person.email} hidden>Copy email</button>
+    <a class="btn" href={person.linkedin}>LinkedIn <span class="btn__arrow" aria-hidden="true">↗</span></a>
+    <a class="btn" href={person.github}>GitHub <span class="btn__arrow" aria-hidden="true">↗</span></a>
+    <a class="btn btn--primary" href="/resume.pdf" data-astro-reload data-astro-prefetch="false">Resume (PDF)</a>
+  </div>
+  <p class="cta__status mono muted" data-copy-status aria-live="polite"></p>
+  <div class="cta__meta mono">
+    <span>{person.name}, {person.city}</span>
+    <span>Local time <time data-clock>IST</time></span>
+  </div>
+</section>
 <footer class="foot" data-org="general">
-  <div class="frame">
-    <nav aria-label="Site index">
-      <p class="ls__head mono">On this site</p>
-      <ul class="ls" role="list">
+  <div class="frame grid12 foot__grid">
+    <nav class="foot__nav" aria-label="Site index">
+      <p class="foot__head mono">On this site</p>
+      <ul class="foot__list" role="list">
         {tree.map((t) => (
-          <li class="ls__row" data-org={t.org}>
+          <li data-org={t.org}>
             <a href={t.href} data-astro-reload={t.file ? true : undefined} data-astro-prefetch={t.file ? 'false' : undefined}>{t.label}</a>
-            <span class="ls__note">{t.note}</span>
+            <span class="foot__note">{t.note}</span>
           </li>
         ))}
       </ul>
     </nav>
     <div class="foot__small">
-      <span>{person.name}, {person.city}</span>
-      <a href={`mailto:${person.email}`}>{person.email}</a>
+      <p class="foot__head mono">Elsewhere</p>
       <a href={person.linkedin}>LinkedIn</a>
       <a href={person.github}>GitHub</a>
+      <a href={`mailto:${person.email}`}>Email</a>
     </div>
   </div>
 </footer>

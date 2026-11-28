@@ -45,6 +45,8 @@ export const record: Array<{
   line: string;
   org: Exclude<Org, 'general'>;
   kind: string;
+  plate?: string;
+  href?: string;
   units?: { count: number; label: string };
 }> = [
   {
@@ -53,6 +55,7 @@ export const record: Array<{
     line: 'A store-reputation monitor across 7 cities: daily Google-review ingestion, AI-based complaint classification into 13 categories, and same-day alerts on rating drops.',
     org: 'aukera',
     kind: 'AI classification',
+    plate: 'store-reputation-monitor',
     units: { count: 31, label: '31 marks, one per store' },
   },
   {
@@ -68,6 +71,7 @@ export const record: Array<{
     line: 'A competitive pricing tracker with 16 metrics that found price gaps up to 742% and informed Aukera’s pricing strategy.',
     org: 'aukera',
     kind: 'Competitive intelligence',
+    plate: 'pricing-tracker',
     units: { count: 86, label: '86 marks, one per verified data point; the plus means at least 86' },
   },
   {
@@ -76,7 +80,16 @@ export const record: Array<{
     line: 'An SEO audit dashboard with a 55-query gap analysis and 4-vs-16 visibility that informed Aukera’s content strategy.',
     org: 'aukera',
     kind: 'SEO and GEO',
+    plate: 'seo-audit',
     units: { count: 28, label: '28 marks, one per page audited' },
+  },
+  {
+    fig: 'Rs. 175 Cr',
+    unit: 'of vendor billing a month.',
+    line: 'An automated invoice-validation system over 7 GB of monthly billing data, checking for base-price discrepancies. Projection: Rs. 96 Lakh to 1.2 Cr in annual savings.',
+    org: 'reliance',
+    kind: 'Automation',
+    plate: 'invoice-validation',
   },
 ];
 
@@ -111,6 +124,9 @@ export type CaseStudy = {
   anchor: { fig: string; unit: string };
   // One sentence: the measured result.
   tldr: string;
+  // Home row: the result in one line, without repeating the anchor figure shown beside it.
+  line: string;
+  plateCap: string;
   summary: string;
   problem: string;
   did: string[];
@@ -128,6 +144,8 @@ export const cases: CaseStudy[] = [
     role: 'Data Analyst',
     anchor: { fig: '20x', unit: 'moderation capacity' },
     tldr: 'Moderation went from 20 days to real time: 20x capacity, 83% lower cost and 2,400+ hours a month saved.',
+    line: 'Moderation went from 20 days to real time, at 83% lower cost, with 2,400+ hours a month saved.',
+    plateCap: 'Plate: two fields of 1,000 marks each, drawn to scale. Left, 962 lit: classifier accuracy of 96.2%. Right, 600 lit: manual moderation at 60%.',
     summary: 'From 20 days to real time.',
     problem:
       'Customer reviews and review images were moderated by hand. Moderation took 20 days, and manual review filtering was 60% accurate.',
@@ -137,13 +155,13 @@ export const cases: CaseStudy[] = [
       'Delivered weekly insights to category managers.',
     ],
     result: [
-      { fig: '20x', label: 'capacity: moderation time from 20 days to real time' },
+      { fig: '20x', label: 'moderation capacity, now in real time' },
       { fig: '83%', label: 'lower moderation cost' },
       { fig: '2,400+', label: 'hours a month saved' },
       { fig: '96.2%', label: 'classifier accuracy, against 60% manual' },
       { fig: '40%', label: 'lift in high-quality published reviews' },
     ],
-    tools: ['ML classifiers (review filtering)', 'Automated image moderation'],
+    tools: ['ML classifiers', 'Image moderation'],
   },
   {
     slug: 'pnl-reporting',
@@ -153,6 +171,8 @@ export const cases: CaseStudy[] = [
     role: 'Data Analyst',
     anchor: { fig: '95%', unit: 'less monthly reporting time' },
     tldr: 'One automated pipeline produces the monthly P&L reports for 842 stores across 93 cities, in 95% less time.',
+    line: 'One automated pipeline produces the monthly P&L reports for 842 stores across 93 cities.',
+    plateCap: 'Plate: one continuous line through 842 marks, one per store reported every month.',
     summary: '842 stores, one monthly pipeline.',
     problem:
       'Every month, P&L reports for 842 stores across 93 cities had to be put together from multi-source data.',
@@ -166,7 +186,7 @@ export const cases: CaseStudy[] = [
       { fig: '93', label: 'cities covered' },
       { fig: '16', label: 'analytical templates generated' },
     ],
-    tools: ['End-to-end reporting pipeline', 'Multi-source data', 'Analytical templates'],
+    tools: ['Automated reporting pipeline', 'Multi-source data'],
   },
   {
     slug: 'merchandising-pipeline',
@@ -176,6 +196,8 @@ export const cases: CaseStudy[] = [
     role: 'AI Solutions & Business Analyst',
     anchor: { fig: '9+', unit: 'sources merged daily' },
     tldr: 'Every day, 9+ raw sources merge into one master Stock & Sales Report that feeds replenishment for every store, and 6+ internal apps replaced spreadsheet workflows.',
+    line: 'A master Stock & Sales Report, built daily, feeds replenishment for every store; 6+ internal apps replaced spreadsheets.',
+    plateCap: 'Plate: nine source lines merge into one daily report that fans out to all 31 stores; the six squares are the internal apps.',
     summary: '9+ sources into one daily report.',
     problem:
       'Replenishment for every store depends on inventory, sales and in-transit data held in 9+ raw sources, while the merchandising, sales and compliance teams worked in manual spreadsheets.',
@@ -198,6 +220,8 @@ export const cases: CaseStudy[] = [
     role: 'AI Solutions & Business Analyst',
     anchor: { fig: '36.1%', unit: 'AI share of voice' },
     tldr: 'Across 7 AI assistants, Aukera had a 95.8% brand-mention rate and 36.1% share of voice, against 16.6% for the nearest rival.',
+    line: 'A brand audit across 7 AI assistants: a 95.8% brand-mention rate, against a 16.6% share of voice for the nearest rival.',
+    plateCap: 'Plate: 1,000 dots, scale only. 361 amber dots are Aukera’s 36.1% share of voice; 166 light dots are the nearest rival’s 16.6%.',
     summary: '7 AI assistants audited.',
     problem: 'How visible is Aukera when people ask AI assistants, and how does it compare with its nearest rival?',
     did: [
@@ -316,7 +340,7 @@ export const education = {
 
 // Footer index and palette: plain names, no developer paths.
 export const tree: Array<{ href: string; label: string; note: string; org: Org; file?: boolean }> = [
-  ...cases.map((c) => ({ href: `/work/${c.slug}/`, label: c.title, note: `${orgName[c.org]}. ${c.summary}`, org: c.org as Org })),
+  ...cases.map((c) => ({ href: `/work/${c.slug}/`, label: c.title, note: `Case study, ${orgName[c.org]}`, org: c.org as Org })),
   { href: '/archive/', label: 'All projects', note: 'Every project on the resume, in one table.', org: 'general' },
   { href: '/resume.pdf', label: 'Resume (PDF)', note: 'The source of every figure on this site.', org: 'general', file: true },
 ];

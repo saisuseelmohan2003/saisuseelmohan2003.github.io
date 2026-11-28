@@ -2,8 +2,8 @@
 let clock: number | undefined;
 
 function tick() {
-  const el = document.querySelector<HTMLTimeElement>('[data-clock]');
-  if (!el) return;
+  const els = document.querySelectorAll<HTMLTimeElement>('[data-clock]');
+  if (!els.length) return;
   const now = new Date();
   const hm = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Asia/Kolkata',
@@ -11,8 +11,10 @@ function tick() {
     minute: '2-digit',
     hour12: false,
   }).format(now);
-  el.textContent = `${hm} IST`;
-  el.dateTime = now.toISOString();
+  els.forEach((el) => {
+    el.textContent = `${hm} IST`;
+    el.dateTime = now.toISOString();
+  });
 }
 
 function initCopy() {
