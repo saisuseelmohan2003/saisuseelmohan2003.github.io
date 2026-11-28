@@ -69,7 +69,7 @@ export const record: Array<{
   {
     fig: '40%',
     unit: 'accuracy improvement.',
-    line: 'A product Q&A system from the internship: web scraping and RAG ground Llama 3 answers, run on Ollama, in a MySQL table, with JSON output and rules that reject foul language, prohibited content, personal details and non-English scripts.',
+    line: 'A product Q&A system from the internship: web scraping and RAG ground Llama 3 answers, run on Ollama, in a MySQL table, with JSON output and rules that reject foul language, prohibited content, personal details and non-English scripts. Accuracy was scored against human-graded answers.',
     org: 'reliance',
     kind: 'RAG, internship',
     plate: 'rag-qa',
@@ -87,7 +87,7 @@ export const record: Array<{
   {
     fig: '28',
     unit: 'pages audited.',
-    line: 'An SEO audit dashboard with a 55-query gap analysis and 4-vs-16 visibility that informed Aukera’s content strategy.',
+    line: 'An SEO audit dashboard with a gap analysis of 55 real buyer searches in 7 topic clusters: Aukera ranked in Google India’s top 10 for 4 of them, the benchmark competitor for 16. It shaped Aukera’s content strategy.',
     org: 'aukera',
     kind: 'SEO and GEO',
     plate: 'seo-audit',
@@ -224,7 +224,7 @@ export const cases: CaseStudy[] = [
     dates: 'Feb 2026 – Sep 2026',
     role: 'AI Solutions and Business Analyst',
     anchor: { fig: '9+', unit: 'sources merged daily' },
-    tldr: 'Every day, 9+ raw sources merge into one master Stock & Sales Report that feeds replenishment for every store, and 6+ internal apps replaced spreadsheet workflows.',
+    tldr: 'Every day, 9+ raw sources merge into one master Stock & Sales Report that feeds replenishment for every store, saving Rs. 1 Cr a month and 5 hours of manual work a day; 6+ internal apps replaced spreadsheet workflows.',
     line: 'A master Stock & Sales Report, built daily, feeds replenishment for every store; 6+ internal apps replaced spreadsheets.',
     plateCap: 'Plate: nine source lines merge into one daily report that fans out to all 31 stores; the six squares are the internal apps.',
     summary: '9+ sources into one daily report.',
@@ -232,10 +232,12 @@ export const cases: CaseStudy[] = [
       'Replenishment for every store depends on inventory, sales and in-transit data held in 9+ raw sources, while the merchandising, sales and compliance teams worked in manual spreadsheets.',
     did: [
       'Owned the merchandising data pipeline end to end: it consolidates 9+ raw inventory, sales and in-transit sources daily into a master Stock & Sales Report.',
-      'The report feeds the company’s inventory-replenishment system across every store.',
+      'The report feeds the company’s inventory-replenishment system across every store. Automating it saved Rs. 1 Cr a month and 5 hours of manual work a day.',
       'Designed and shipped 6+ full-stack internal web apps, including a national stock lookup, a product recommender and a compliance tracker, replacing the spreadsheet workflows.',
     ],
     result: [
+      { fig: 'Rs. 1 Cr', label: 'saved a month by the automated pipeline' },
+      { fig: '5', label: 'hours of manual work saved a day' },
       { fig: '9+', label: 'raw sources consolidated every day' },
       { fig: '6+', label: 'internal apps shipped for three teams' },
     ],
@@ -288,7 +290,7 @@ export const fit: Array<{ kind: string; roles: string; evidence: Array<{ text: s
       { text: 'Five NLP review classifiers, each measured for accuracy', href: '/work/review-moderation/#stack' },
       { text: 'Multimodal image classification by product category', href: '/work/review-moderation/#stack' },
     ],
-    skills: 'Python (Pandas, NumPy, Scikit-learn), text and image classification, model evaluation, regression, random forest, XGBoost, clustering, time-series forecasting, A/B testing, statistical analysis',
+    skills: 'Python (Pandas, NumPy, Scikit-learn), text and image classification, model evaluation, regression, clustering, time-series forecasting, A/B testing, statistical analysis',
   },
   {
     kind: 'Business and data analysis',
@@ -298,7 +300,7 @@ export const fit: Array<{ kind: string; roles: string; evidence: Array<{ text: s
       { text: 'Pricing and SEO intelligence dashboards', href: '#also' },
       { text: 'Growth reports for the co-founder', href: '/archive/#growth-reports' },
     ],
-    skills: 'SQL (PostgreSQL, MySQL), R, Excel (Power Query, VBA), Tableau, Power BI, Plotly, Streamlit',
+    skills: 'SQL (PostgreSQL, MySQL), Excel (Power Query, VBA), Tableau, Power BI, Plotly, Streamlit, data visualization',
   },
   {
     kind: 'Automation and internal tools',
@@ -328,8 +330,8 @@ export const archive: Array<{
   { id: 'store-reputation-monitor', year: '2026', project: 'Store-reputation monitor', org: 'aukera', stack: 'Google-review ingestion, AI-based classification, alerting', outcome: '31 stores across 7 cities, 13 complaint categories, same-day alerts on rating drops' },
   { id: 'ai-share-of-voice', year: '2026', project: 'AI share-of-voice audit', org: 'aukera', stack: 'ChatGPT, Gemini, Claude, Perplexity, Copilot, Grok, Meta AI', outcome: '95.8% brand-mention rate; 36.1% AI share of voice against 16.6% for the nearest rival', href: '/work/ai-share-of-voice/' },
   { id: 'pricing-tracker', year: '2026', project: 'Pricing tracker dashboard', org: 'aukera', stack: 'Competitive intelligence', outcome: '86+ verified data points, 16 metrics, gaps up to 742%' },
-  { id: 'seo-audit', year: '2026', project: 'SEO audit dashboard', org: 'aukera', stack: 'Competitive intelligence', outcome: '28 pages, 55-query gap analysis, 4-vs-16 visibility' },
-  { id: 'growth-reports', year: '2026', project: 'Strategic growth reports', org: 'aukera', stack: 'Pricing, retail expansion and operations analysis', outcome: 'Across the 23-store network, benchmarked against a Rs. 1,000 Cr revenue target' },
+  { id: 'seo-audit', year: '2026', project: 'SEO audit dashboard', org: 'aukera', stack: 'Competitive intelligence', outcome: '28 pages; a gap analysis of 55 buyer searches in 7 topic clusters; Google India top 10 for 4 of them, against 16 for the benchmark competitor' },
+  { id: 'growth-reports', year: '2026', project: 'Strategic growth reports', org: 'aukera', stack: 'Pricing, retail expansion and operations analysis', outcome: 'Benchmarked against a Rs. 1,000 Cr revenue target as the network grew from 23 to 31 stores' },
   { id: 'invoice-validation', year: 'Jan 2026', project: 'Invoice validation', org: 'reliance', stack: 'Python, Jupyter; Finance team', outcome: '7 GB a month of delivery-partner billing (Rs. 175 Cr a month) checked for base-price discrepancies; projected annual savings of Rs. 96 Lakh to 1.2 Cr (a projection)' },
   { id: 'pnl-reporting', year: 'Dec 2025 – Jan 2026', project: 'P&L reporting pipeline', org: 'reliance', stack: 'Python, Excel; Finance team', outcome: '842 stores, 93 cities, 16 analytical templates; a cycle of weeks now delivers in real time, with 95% less reporting time', href: '/work/pnl-reporting/' },
   { id: 'delivery-incentives', year: '2024 – 2026', project: 'Delivery-incentive pipeline', org: 'reliance', stack: 'Chunk processing', outcome: '19.8M delivery records, Rs. 26.2 Cr in distance-based incentives, 3,240 stores' },
@@ -341,7 +343,7 @@ export const archive: Array<{
   { id: 'non-english-filter', year: 'Oct – Dec 2024', project: 'Non-English review filter', org: 'reliance', stack: 'LLM classification, Python', outcome: '86% accuracy on 1,600+ reviews, including transliterated Hindi and mixed-language text', href: '/work/review-moderation/#stack' },
   { id: 'inappropriate-content', year: 'Aug – Oct 2024', project: 'Inappropriate content detector', org: 'reliance', stack: 'LLM, rule-based prompts', outcome: '94% accuracy; every decision returned with a justification', href: '/work/review-moderation/#stack' },
   { id: 'relevance-classifier', year: 'Aug – Oct 2024', project: 'Review relevance classifier', org: 'reliance', stack: 'Gemma 2, structured prompt logic', outcome: '95% accuracy; rejects reviews written about a different product', href: '/work/review-moderation/#stack' },
-  { id: 'rag-qa', year: 'May – Jul 2024', project: 'RAG Q&A system (internship)', org: 'reliance', stack: 'Web scraping, RAG, Llama 3, Ollama, MySQL', outcome: 'Accuracy improved by 40%; JSON output; rejects foul language, prohibited content, personal details and non-English scripts', href: 'https://github.com/saisuseelmohan2003/Automated-Question-Answering-System-Using-Web-Scraping-RAG-and-Llama-3-with-Ollama' },
+  { id: 'rag-qa', year: 'May – Jul 2024', project: 'RAG Q&A system (internship)', org: 'reliance', stack: 'Web scraping, RAG, Llama 3, Ollama, MySQL', outcome: 'Answer accuracy improved by 40%, scored against human-graded answers; JSON output; rejects foul language, prohibited content, personal details and non-English scripts', href: 'https://github.com/saisuseelmohan2003/Automated-Question-Answering-System-Using-Web-Scraping-RAG-and-Llama-3-with-Ollama' },
 ];
 
 export const experience = [
@@ -372,8 +374,6 @@ export const education = {
   certs: [
     { issuer: 'DeepLearning.AI', name: 'ChatGPT Prompt Engineering for Developers' },
     { issuer: 'DeepLearning.AI', name: 'Fast Prototyping of GenAI Apps with Streamlit' },
-    { issuer: 'DeepLearning.AI', name: 'Generative AI for Everyone' },
-    { issuer: 'Google', name: 'Crash Course on Python' },
   ],
 };
 
