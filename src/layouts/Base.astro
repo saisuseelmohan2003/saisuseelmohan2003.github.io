@@ -47,7 +47,7 @@ const ldJson = JSON.stringify(ld).replace(/</g, '\\u003c');
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/switzer-var.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/commit-mono-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="sitemap" href="/sitemap.xml" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={person.name} />
@@ -61,6 +61,9 @@ const ldJson = JSON.stringify(ld).replace(/</g, '\\u003c');
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={og.href} />
     <meta name="twitter:image:alt" content={ogAlt} />
     <script type="application/ld+json" set:html={ldJson} />
     <ClientRouter />

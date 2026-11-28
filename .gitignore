@@ -62,3 +62,10 @@ scripts/peek.mjs
 .claude/
 .mcp.json
 .handoff/
+
+# Upgrade-run files: kept on this computer (owner decision 2026-11-28)
+AUDIT.md
+progress.md
+PROMPT.md
+scripts/check.mjs
+scripts/resume-numbers.mjs

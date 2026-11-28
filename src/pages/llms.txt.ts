@@ -23,7 +23,7 @@ ${archive.map((a) => `- ${a.project}, ${orgName[a.org]}, ${a.year}. Method: ${a.
 
 - [Resume PDF](${u('/resume.pdf')}): ${person.resumeLabel}
 - [Archive](${u('/archive/')}): every project in one table
-- [Sitemap](${u('/sitemap-index.xml')})
+- [Sitemap](${u('/sitemap.xml')})
 
 ## Contact
 
