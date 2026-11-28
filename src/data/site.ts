@@ -50,7 +50,7 @@ export const record: Array<{
   {
     fig: '31',
     unit: 'stores watched every day.',
-    line: 'A store-reputation monitor: daily Google-review ingestion for all 31 stores across 7 cities, AI-based complaint classification into 13 categories, and same-day alerts on rating drops.',
+    line: 'A store-reputation monitor across 7 cities: daily Google-review ingestion, AI-based complaint classification into 13 categories, and same-day alerts on rating drops.',
     org: 'aukera',
     kind: 'AI classification',
     units: { count: 31, label: '31 marks, one per store' },
@@ -58,14 +58,14 @@ export const record: Array<{
   {
     fig: '40%',
     unit: 'accuracy improvement.',
-    line: 'A RAG-based Q&A system on LLaMA 3 and Ollama that improved accuracy by 40%.',
+    line: 'A RAG-based Q&A system built on LLaMA 3 and Ollama.',
     org: 'reliance',
     kind: 'RAG',
   },
   {
     fig: '86+',
-    unit: 'verified price points.',
-    line: 'A competitive pricing tracker: 86+ verified data points, 16 metrics, gaps up to 742%. It informed Aukera’s pricing strategy.',
+    unit: 'verified data points.',
+    line: 'A competitive pricing tracker with 16 metrics that found price gaps up to 742% and informed Aukera’s pricing strategy.',
     org: 'aukera',
     kind: 'Competitive intelligence',
     units: { count: 86, label: '86 marks, one per verified data point; the plus means at least 86' },
@@ -73,7 +73,7 @@ export const record: Array<{
   {
     fig: '28',
     unit: 'pages audited.',
-    line: 'An SEO audit dashboard: 28 pages, a 55-query gap analysis and 4-vs-16 visibility. It informed Aukera’s content strategy.',
+    line: 'An SEO audit dashboard with a 55-query gap analysis and 4-vs-16 visibility that informed Aukera’s content strategy.',
     org: 'aukera',
     kind: 'SEO and GEO',
     units: { count: 28, label: '28 marks, one per page audited' },
