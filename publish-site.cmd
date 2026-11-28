@@ -60,6 +60,6 @@ exit /b 0
 :fail
 echo.
 echo Something went wrong (see the lines above). Nothing more was done.
-echo Look up the message in section 6 of UPDATE-GUIDE.md.
+echo Look up the message in section 7 of UPDATE-GUIDE.md.
 pause
 exit /b 1

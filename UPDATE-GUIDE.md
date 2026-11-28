@@ -31,7 +31,7 @@ Open **File Explorer** and go to `C:\Users\deanp\sai-site`. You will double-clic
    - The first time, Windows may show **"Windows protected your PC"**. Click **More info**, then **Run anyway**. (It is a short text script in your own folder; you can open it in Notepad to read it.)
    - The first run installs the site's building blocks (about a minute) and downloads the Switzer font, so it needs the internet.
 2. Your browser opens **http://localhost:4321/**. If the page is blank, wait a few seconds and press **F5**.
-3. **You should see:** your name in very large letters, "AI Solutions & Business Analyst", "I turn manual retail work into systems that run.", a white **Resume (PDF)** button, and a blue field of tiny marks that shows "Mark … of 19,800" when you move the mouse over it.
+3. **You should see:** your name in very large letters, "AI Solutions and Business Analyst", "I turn manual retail work into systems that run.", a white **Resume (PDF)** button, and a blue field of tiny marks that shows "Mark … of 19,800" when you move the mouse over it.
 4. Click through **Selected work**, a case study, **All projects**, and **Let's talk** at the bottom.
 5. To stop the preview, close the black window.
 
@@ -102,8 +102,10 @@ Until you publish the redesign, the live site does not change. After publishing,
 
 ```
 git switch main
-git revert --no-edit -m 1 HEAD
+git pull origin main
+$m = git log --merges --grep="portfolio-redesign" -1 --format=%H
+git revert --no-edit -m 1 $m
 git push origin main
 ```
 
-This adds a new commit that undoes the redesign merge; the redesign stays in the history so you can bring it back later.
+The third line finds the commit where the redesign was published, even if you made other edits after it. The fourth adds a new commit that undoes only that redesign; your later edits and the history stay, so you can bring the redesign back later. If the fourth line says "conflict", stop and run `git revert --abort`: nothing has changed, and the live site is untouched.
