@@ -74,8 +74,9 @@ After step 4 you are on `main`, which is where future edits go.
 
 | To change | Edit this file |
 |---|---|
-| Any words or figures (hero, case studies, projects, skills) | `src\data\site.ts` |
-| Your resume | Save the new PDF over `public\resume.pdf`, keeping exactly that name |
+| Any words or figures (hero, case studies, projects, skills) | `src\data\site.ts` (a new figure also needs step 8) |
+| The case-study diagrams ("How it flows") | `src\data\pipelines.ts` |
+| Your resume | `resume\Sai_Suseel_Mohan_Saride_Resume.tex`, then rebuild it (step 7) |
 | Colours, sizes, spacing | `src\styles\global.css` (advanced) |
 
 1. Open the file in **Notepad** (right-click it, **Open with**, **Notepad**). Change only the text between the quotes, and save with **Ctrl+S**. Every figure must match a line on your resume.
@@ -85,7 +86,56 @@ After step 4 you are on `main`, which is where future edits go.
 
 If you ever edit a file directly on github.com, run `publish-site.cmd` before you edit on your computer again: it fetches GitHub's copy first.
 
-## 7. Common problems and their fixes
+## 7. Update your resume
+
+The resume is written in LaTeX (`resume\Sai_Suseel_Mohan_Saride_Resume.tex`) and turned into a PDF with a free tool called Tectonic.
+
+**Important: some files are not saved to GitHub.** They exist only on this computer. Copy them to a USB drive or cloud folder now and then, or you can lose them:
+- the whole `resume` folder;
+- `CONTENT.md`;
+- `scripts\resume-numbers.mjs`;
+- `Resume_Metrics_Explained.docx`.
+
+The site's number checks (section 8) need `CONTENT.md` and `resume-numbers.mjs`.
+
+Once only: install Tectonic. In PowerShell run `scoop install tectonic` (if `scoop` is missing, first run `irm get.scoop.sh | iex`). The checker in step 4 below also needs Python with three packages: `python -m pip install pymupdf pypdf pdfminer.six`.
+
+1. Make a backup copy of the `.tex` file (for example `resume\backup-<date>\`).
+2. Open the `.tex` file in Notepad. Change only the text inside `\resumeItem{...}` (one bullet each) or the summary paragraph. Write `\%` for a percent sign and `\&` for an ampersand. Lines that start with `%` are notes to yourself (for example `% TODO`); they never appear in the PDF.
+3. Build the PDF. In PowerShell, in the `resume` folder: `tectonic -X compile Sai_Suseel_Mohan_Saride_Resume.tex`
+4. Check it: `python verify_resume.py Sai_Suseel_Mohan_Saride_Resume.pdf --tex Sai_Suseel_Mohan_Saride_Resume.tex`
+   - **You should see** `RESULT: ALL PASS` and `pages check: PASS (1)`.
+   - Always include the `--tex` part. Without it, the checker cannot read your bullets and reports false failures.
+   - If a bullet runs to 3 lines or the PDF reaches 2 pages, shorten that bullet and repeat item 3 of this list.
+   - The checker holds its own copy of your summary and of your employers and job titles in `verify_resume.py`. In Notepad press **Ctrl+F** and search for `SUMMARY =`, `EMPLOYERS =` and `ROLES =`. If you change any of those in the resume, change them there too. Otherwise the checker reports "summary verbatim" or "grouping" failures.
+5. Open the PDF and read it once.
+6. Copy the PDF to the two places the site and you use, keeping these exact names:
+   - `public\resume.pdf` (the copy the website serves)
+   - `Sai_Suseel_Mohan_Resume_Latest.pdf` (in the main folder)
+7. If you changed a figure that also appears on the site, change it in `src\data\site.ts` too (section 8), then preview and publish (sections 3 and 4).
+
+Resume rules the checker enforces:
+- one page;
+- every bullet starts with a different past-tense verb;
+- exactly one **bold** figure per bullet and at most 3 figures;
+- at most 2 lines per bullet;
+- money written as "Rs." with Cr or Lakh, one unit per range.
+
+## 8. Add or change a figure on the site
+
+Every number on the site must trace to a source. The check in this step blocks any number it cannot trace.
+
+1. Write the figure in `src\data\site.ts`, inside the right project (Reliance or Aukera).
+2. Add a row for it to the **NUMBERS** table in `CONTENT.md`. Give it the figure exactly as shown (for example `91.7%`), the employer (`reliance`, `aukera` or `general`), and where it comes from.
+3. Add the same figure to `scripts\resume-numbers.mjs`, in the `claims` list, with a short quote of its source.
+4. Run these in PowerShell, in the main folder:
+   - `npm run build`
+   - `node scripts\check.mjs mycheck`
+   - `node scripts\v3-only.mjs`
+
+   **You should see** `"numbersUnmapped": []` at the end of the check. V3 lists any number it cannot match to an employer. Twelve old items are known and harmless (01 to 04, 100, 70%, 90 and 97.5% from split ranges). Anything else needs a NUMBERS row.
+
+## 9. Common problems and their fixes
 
 | Problem | Fix |
 |---|---|
@@ -96,7 +146,7 @@ If you ever edit a file directly on github.com, run `publish-site.cmd` before yo
 | **The live site still shows the old version** after a green tick. | Press **Ctrl+Shift+R**, or wait up to 10 minutes. |
 | **"Windows protected your PC"** on a `.cmd` file. | Click **More info**, then **Run anyway**. |
 
-## 8. Go back to the previous design
+## 10. Go back to the previous design
 
 Until you publish the redesign, the live site does not change. After publishing, you can bring the previous design back with these commands in PowerShell:
 

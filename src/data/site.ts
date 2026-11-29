@@ -1,5 +1,6 @@
-// Every word and figure on the site. Sources: the resume (public/resume.pdf, built from resume/*.tex, Nov 2026)
-// and the owner's detailed project notes (CONTENT.md). Every figure shown here also appears on the resume.
+// Every word and figure on the site. Sources: the resume (public/resume.pdf, built from resume/*.tex, Nov 2026),
+// the owner's detailed project notes, and, for Aukera depth, the owner's Resume_Metrics_Explained.docx (Part 1 only;
+// its Reliance part is a template, not facts). Every figure shown here is in the CONTENT.md NUMBERS table.
 export type Org = 'reliance' | 'aukera' | 'general';
 
 export const orgName: Record<Exclude<Org, 'general'>, string> = {
@@ -52,7 +53,7 @@ export const record: Array<{
   {
     fig: '31',
     unit: 'stores watched every day.',
-    line: 'A store-reputation monitor across 7 cities: daily Google-review ingestion, AI-based complaint classification into 13 categories, and same-day alerts on rating drops.',
+    line: 'A store-reputation monitor across 7 cities, run every morning on the official Google Places API: Gemini sorts each review into one of 13 categories, and alerts flag low-star reviews and weekly rating drops, with a reply link for each.',
     org: 'aukera',
     kind: 'AI classification',
     plate: 'store-reputation-monitor',
@@ -78,7 +79,7 @@ export const record: Array<{
   {
     fig: '86+',
     unit: 'verified data points.',
-    line: 'A competitive pricing tracker with 16 metrics that found price gaps up to 742% and informed Aukera’s pricing strategy.',
+    line: 'A pricing tracker against two competitors’ rings, earrings and pendants, each price captured live from the brand’s own site, with 16 metrics, each with a written formula. The widest gap, 742%, is a pendant median: 18K gold against lower karats, so it shows price position, not like-for-like value. A live re-audit changed what the tool measures: one competitor’s pages showed a lower promo price than its product feed.',
     org: 'aukera',
     kind: 'Competitive intelligence',
     plate: 'pricing-tracker',
@@ -87,7 +88,7 @@ export const record: Array<{
   {
     fig: '28',
     unit: 'pages audited.',
-    line: 'An SEO audit dashboard with a gap analysis of 55 real buyer searches in 7 topic clusters: Aukera ranked in Google India’s top 10 for 4 of them, the benchmark competitor for 16. It shaped Aukera’s content strategy.',
+    line: 'An SEO audit of 28 pages that found 67 issues, scored by severity, and a gap analysis of 55 real buyer searches in 7 topic clusters: Aukera ranked in Google India’s top 10 for 4 of them, the benchmark competitor for 16. It fed a prioritized 12-article content plan for the next 90 days.',
     org: 'aukera',
     kind: 'SEO and GEO',
     plate: 'seo-audit',
@@ -96,7 +97,7 @@ export const record: Array<{
   {
     fig: 'Rs. 175 Cr',
     unit: 'of vendor billing a month.',
-    line: 'Automated invoice validation in Python and Jupyter over 7 GB a month of delivery-partner billing, checking multi-component invoices for base-price discrepancies. Projection: Rs. 96 Lakh to 1.2 Cr in annual savings.',
+    line: 'Automated invoice validation in Python and Jupyter over 7 GB a month of delivery-partner billing, checking multi-component invoices for base-price discrepancies. Projection: Rs. 0.96 Cr to 1.2 Cr in annual savings.',
     org: 'reliance',
     kind: 'Automation, Finance team',
     plate: 'invoice-validation',
@@ -118,7 +119,7 @@ export const monuments = {
     post: 'Cr',
     unit: 'of vendor billing a month',
     caption:
-      'validated automatically for base-price discrepancies at Reliance Retail: 7 GB of billing data a month. Projection, not a realised saving: Rs. 96 Lakh to 1.2 Cr a year.',
+      'validated automatically for base-price discrepancies at Reliance Retail: 7 GB of billing data a month. Projection, not a realised saving: Rs. 0.96 Cr to 1.2 Cr a year.',
     org: 'reliance' as Org,
     href: '/archive/#invoice-validation',
     hrefLabel: 'See it in the archive',
@@ -229,11 +230,11 @@ export const cases: CaseStudy[] = [
     plateCap: 'Plate: nine source lines merge into one daily report that fans out to all 31 stores; the six squares are the internal apps.',
     summary: '9+ sources into one daily report.',
     problem:
-      'Replenishment for every store depends on inventory, sales and in-transit data held in 9+ raw sources, while the merchandising, sales and compliance teams worked in manual spreadsheets.',
+      'Replenishment for every store depends on inventory, sales and in-transit data held in 9+ separate files: exports from the retail ERP, manually kept reference files, and the previous day’s report. They were merged by hand, column by column, in Excel. Meanwhile the merchandising, sales and compliance teams worked in spreadsheets.',
     did: [
-      'Owned the merchandising data pipeline end to end: it consolidates 9+ raw inventory, sales and in-transit sources daily into a master Stock & Sales Report.',
-      'The report feeds the company’s inventory-replenishment system across every store. Automating it saved Rs. 1 Cr a month and 5 hours of manual work a day.',
-      'Designed and shipped 6+ full-stack internal web apps, including a national stock lookup, a product recommender and a compliance tracker, replacing the spreadsheet workflows.',
+      'Owned the merchandising data pipeline end to end and rebuilt the manual Excel merge as Python notebooks: a stock sheet builder, a sales sheet builder, an in-transit sheet builder and a final combiner. They join the files on label number, design code and branch into one master Stock & Sales Report.',
+      'Generated the two upload files the replenishment platform reads, a status file and a transactions file, so it decides what stock moves to which store. Each day’s report is checked against the previous day’s for row counts and value drift. The download from the ERP is still manual; everything after it runs in Python. The automation saved Rs. 1 Cr a month and 5 hours of manual work a day.',
+      'Designed and shipped 6+ internal web apps, most on Cloudflare: National One View (React), where store consultants search national stock by vendor code, label or design code; a global stock dashboard with vendor-code search, product images, Excel and PDF export, and named users including the co-founders; a compliance tracker for per-store document expiry with PDF upload and an automatic backup on every edit; and two product recommenders, the second synced every morning with the live Shopify catalogue.',
     ],
     result: [
       { fig: 'Rs. 1 Cr', label: 'saved a month by the automated pipeline' },
@@ -241,7 +242,7 @@ export const cases: CaseStudy[] = [
       { fig: '9+', label: 'raw sources consolidated every day' },
       { fig: '6+', label: 'internal apps shipped for three teams' },
     ],
-    tools: ['Cloudflare Workers', 'Cloudflare Pages', 'R2', 'D1', 'React'],
+    tools: ['Python and Jupyter notebooks', 'Cloudflare Workers and Pages', 'R2, D1 and KV storage', 'React', 'Shopify catalogue sync'],
   },
   {
     slug: 'ai-share-of-voice',
@@ -250,21 +251,25 @@ export const cases: CaseStudy[] = [
     dates: 'Feb 2026 – Sep 2026',
     role: 'AI Solutions and Business Analyst',
     anchor: { fig: '36.1%', unit: 'AI share of voice' },
-    tldr: 'Across 7 AI assistants, Aukera had a 95.8% brand-mention rate and 36.1% share of voice, against 16.6% for the nearest rival.',
-    line: 'A brand audit across 7 AI assistants: a 95.8% brand-mention rate, against a 16.6% share of voice for the nearest rival.',
+    tldr: 'Asked the same 20 buyer questions, 6 AI assistants mentioned Aukera in 95.8% of answers and gave it 36.1% share of voice, against 16.6% for the nearest rival.',
+    line: 'A brand audit of AI assistants: asked the same 20 buyer questions, the 6 external ones mentioned Aukera in 95.8% of answers; the nearest rival held a 16.6% share of voice.',
     plateCap: 'Plate: 1,000 dots, scale only. The amber share is Aukera’s 36.1% share of voice; the light share is the nearest rival’s 16.6%.',
     summary: '7 AI assistants audited.',
-    problem: 'How visible is Aukera when people ask AI assistants, and how does it compare with its nearest rival?',
+    problem: 'Buyers now ask an AI assistant for the best lab-grown diamond brand before they search Google. If the assistant leaves Aukera out, or states a wrong fact, the customer is lost with no click to measure. How visible is Aukera there, and how accurate?',
     did: [
-      'Audited Aukera’s presence across 7 AI assistants.',
-      'Quantified two measures: brand-mention rate, and AI share of voice against the nearest rival.',
-      'Briefed corrective actions directly to the co-founders.',
+      'Wrote 20 questions a lab-grown diamond buyer in India might ask, in four groups: the brand, the category, head-to-head comparisons, and purchase by city, two of them in Hindi.',
+      'Ran the same 20 through ChatGPT, Copilot, Gemini, Grok, Meta AI and Perplexity, and audited Claude separately, once from memory and once with web search, to see how much visibility depends on search.',
+      'Coded every answer against facts checked live that day: mentioned or not, recommended or not, which competitors appeared, sentiment, and whether each claim about Aukera was correct. A small script does only the arithmetic, so every rate can be reproduced from the yes/no grid.',
+      'Flagged the headline’s own bias: some questions name Aukera, which inflates its share; on the 10 questions that never name it, the share is 24.0%, a close race with two rivals.',
+      'Recommended to the co-founders a canonical, machine-readable fact page (schema.org markup for stores, head office, founders and certification), after assistants denied a Pune store that exists and placed the head office in Mumbai instead of Bengaluru.',
     ],
     result: [
-      { fig: '95.8%', label: 'brand-mention rate' },
-      { fig: '36.1%', label: 'AI share of voice' },
+      { fig: '95.8%', label: 'brand-mention rate across 6 external assistants' },
+      { fig: '91.7%', label: 'of answers recommended Aukera, not just named it' },
+      { fig: '36.1%', label: 'AI share of voice, all 20 questions' },
       { fig: '16.6%', label: 'share of voice for the nearest rival' },
-      { fig: '7', label: 'AI assistants audited' },
+      { fig: '24.0%', label: 'share of voice on questions that never name Aukera' },
+      { fig: '89.6%', label: 'of checkable facts about Aukera stated correctly' },
     ],
     tools: ['ChatGPT', 'Gemini', 'Claude', 'Perplexity', 'Copilot', 'Grok', 'Meta AI'],
   },
@@ -309,7 +314,7 @@ export const fit: Array<{ kind: string; roles: string; evidence: Array<{ text: s
       { text: 'Daily merchandising pipeline and internal apps', href: '/work/merchandising-pipeline/' },
       { text: 'Invoice validation and delivery-incentive pipelines', href: '/archive/#invoice-validation' },
     ],
-    skills: 'Python, Jupyter, Cloudflare Workers, Pages, D1 and R2, JavaScript and React, Git, ETL and workflow automation',
+    skills: 'Python, Jupyter, Cloudflare Workers, Pages, D1, R2 and KV, Google Places API, JavaScript and React, Git, ETL and workflow automation',
   },
 ];
 
@@ -326,13 +331,13 @@ export const archive: Array<{
   href?: string;
 }> = [
   { id: 'merchandising-pipeline', year: '2026', project: 'Merchandising data pipeline', org: 'aukera', stack: 'Daily consolidation of raw sources', outcome: '9+ raw sources a day into one master Stock & Sales Report that feeds replenishment', href: '/work/merchandising-pipeline/' },
-  { id: 'internal-apps', year: '2026', project: 'Internal web applications', org: 'aukera', stack: 'Cloudflare Workers, Pages, R2, D1, React', outcome: '6+ apps, including a national stock lookup, a product recommender and a compliance tracker', href: '/work/merchandising-pipeline/' },
-  { id: 'store-reputation-monitor', year: '2026', project: 'Store-reputation monitor', org: 'aukera', stack: 'Google-review ingestion, AI-based classification, alerting', outcome: '31 stores across 7 cities, 13 complaint categories, same-day alerts on rating drops' },
-  { id: 'ai-share-of-voice', year: '2026', project: 'AI share-of-voice audit', org: 'aukera', stack: 'ChatGPT, Gemini, Claude, Perplexity, Copilot, Grok, Meta AI', outcome: '95.8% brand-mention rate; 36.1% AI share of voice against 16.6% for the nearest rival', href: '/work/ai-share-of-voice/' },
-  { id: 'pricing-tracker', year: '2026', project: 'Pricing tracker dashboard', org: 'aukera', stack: 'Competitive intelligence', outcome: '86+ verified data points, 16 metrics, gaps up to 742%' },
-  { id: 'seo-audit', year: '2026', project: 'SEO audit dashboard', org: 'aukera', stack: 'Competitive intelligence', outcome: '28 pages; a gap analysis of 55 buyer searches in 7 topic clusters; Google India top 10 for 4 of them, against 16 for the benchmark competitor' },
-  { id: 'growth-reports', year: '2026', project: 'Strategic growth reports', org: 'aukera', stack: 'Pricing, retail expansion and operations analysis', outcome: 'Benchmarked against a Rs. 1,000 Cr revenue target as the network grew from 23 to 31 stores' },
-  { id: 'invoice-validation', year: 'Jan 2026', project: 'Invoice validation', org: 'reliance', stack: 'Python, Jupyter; Finance team', outcome: '7 GB a month of delivery-partner billing (Rs. 175 Cr a month) checked for base-price discrepancies; projected annual savings of Rs. 96 Lakh to 1.2 Cr (a projection)' },
+  { id: 'internal-apps', year: '2026', project: 'Internal web applications', org: 'aukera', stack: 'Cloudflare Workers, Pages, R2, D1, KV; React', outcome: '6+ apps, including a national stock lookup, a compliance tracker and a product recommender synced with the live Shopify catalogue', href: '/work/merchandising-pipeline/' },
+  { id: 'store-reputation-monitor', year: '2026', project: 'Store-reputation monitor', org: 'aukera', stack: 'Google Places API, Gemini, Python', outcome: '31 stores across 7 cities, run daily; 13 review categories; alerts on low-star reviews and weekly rating drops' },
+  { id: 'ai-share-of-voice', year: '2026', project: 'AI share-of-voice audit', org: 'aukera', stack: 'ChatGPT, Gemini, Perplexity, Copilot, Grok, Meta AI; Claude audited separately', outcome: 'Across the 6 external assistants: 95.8% brand-mention rate; 36.1% AI share of voice against 16.6% for the nearest rival; a schema.org fact page recommended', href: '/work/ai-share-of-voice/' },
+  { id: 'pricing-tracker', year: '2026', project: 'Pricing tracker dashboard', org: 'aukera', stack: 'Live price capture, two competitors', outcome: '86+ verified data points, 16 metrics, gaps up to 742% (a pendant median, 18K against lower karats)' },
+  { id: 'seo-audit', year: '2026', project: 'SEO audit dashboard', org: 'aukera', stack: 'Live page audit, Google India checks', outcome: '28 pages, 67 issues; a gap analysis of 55 buyer searches in 7 topic clusters; Google India top 10 for 4 of them, against 16 for the benchmark competitor; a 12-article content plan' },
+  { id: 'growth-reports', year: '2026', project: 'Strategic growth reports', org: 'aukera', stack: 'Pricing, retail expansion and operations analysis', outcome: 'Two reports for the co-founder, the second updated for the 23 stores the network then had, benchmarked against a Rs. 1,000 Cr revenue target' },
+  { id: 'invoice-validation', year: 'Jan 2026', project: 'Invoice validation', org: 'reliance', stack: 'Python, Jupyter; Finance team', outcome: '7 GB a month of delivery-partner billing (Rs. 175 Cr a month) checked for base-price discrepancies; projected annual savings of Rs. 0.96 Cr to 1.2 Cr (a projection)' },
   { id: 'pnl-reporting', year: 'Dec 2025 – Jan 2026', project: 'P&L reporting pipeline', org: 'reliance', stack: 'Python, Excel; Finance team', outcome: '842 stores, 93 cities, 16 analytical templates; a cycle of weeks now delivers in real time, with 95% less reporting time', href: '/work/pnl-reporting/' },
   { id: 'delivery-incentives', year: '2024 – 2026', project: 'Delivery-incentive pipeline', org: 'reliance', stack: 'Chunk processing', outcome: '19.8M delivery records, Rs. 26.2 Cr in distance-based incentives, 3,240 stores' },
   { id: 'review-moderation', year: 'Aug 2024 – Sep 2025', project: 'Review and image moderation', org: 'reliance', stack: 'Gemma 2 and Gemma 3 12B LLM pipelines', outcome: '96.2% accuracy against 60% manual; 20 days to real time, 20x capacity, 83% lower cost, 2,400+ hours a month saved', href: '/work/review-moderation/' },
