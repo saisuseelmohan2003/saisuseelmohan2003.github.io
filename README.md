@@ -1,6 +1,6 @@
 # sai-site
 
-The personal site of Sai Suseel Mohan Saride, AI Solutions & Business Analyst, Bengaluru. It is a static site built with Astro and published on GitHub Pages at https://saisuseelmohan2003.github.io.
+The personal site of Sai Suseel Mohan Saride, AI Solutions & Business Analyst, Bengaluru. It is a static site built with Astro and published on GitHub Pages at https://saisuseelmohan2003.github.io. Every case study has a generative "data plate" drawn at build time from its resume figures (`src/lib/plates.ts`).
 
 The pages are the home page, four case studies under `/work/`, an all-projects table at `/archive/`, and a few generated files (`/llms.txt`, `/robots.txt`, `/sitemap.xml` and the share images). All copy and figures live in one typed file, `src/data/site.ts`, and every figure comes from the resume in `public/resume.pdf`.
 
@@ -17,6 +17,7 @@ The pages are the home page, four case studies under `/work/`, an all-projects t
 | `scripts/fetch-fonts.mjs` | Downloads the Switzer font before every build (see Third-party fonts). |
 | `.github/workflows/deploy.yml` | Builds the site and publishes it to GitHub Pages on every push to `main`. |
 | `UPDATE-GUIDE.md` | Step-by-step guide for Windows: preview, merge, push, confirm the deploy, edit later, fix common problems. |
+| `preview-site.cmd`, `publish-site.cmd` | Double-click helpers: preview on this computer; build-check, commit, merge into `main` and push (asks before pushing). |
 | `_archive/` | Files kept for reference, not used by the site: the first-time publishing guide and the removed contact form. |
 
 ## Run it locally

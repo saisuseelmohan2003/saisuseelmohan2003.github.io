@@ -5,7 +5,7 @@ interface Props {
 }
 const { title, id } = Astro.props;
 ---
-<header class="sec-head grid12">
+<header class="sec-head">
   <h2 id={id}>{title}</h2>
   {Astro.slots.has('default') && <p class="sec-head__note"><slot /></p>}
 </header>

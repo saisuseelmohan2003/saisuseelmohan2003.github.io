@@ -1,5 +1,4 @@
 ---
-import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 import StatusStrip from '../components/StatusStrip.astro';
 import Footer from '../components/Footer.astro';
@@ -42,8 +41,19 @@ const ldJson = JSON.stringify(ld).replace(/</g, '\\u003c');
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical.href} />}
-    <meta name="theme-color" content="#0b0c0d" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0a0a0b" />
+    <meta name="color-scheme" content="dark light" />
+    <!-- Theme before first paint: saved choice, else the system preference, else dark. Inline so it runs before CSS paints. -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement, t = null;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        d.setAttribute('data-theme', t);
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute('content', t === 'light' ? '#f1f2f4' : '#0a0a0b');
+      })();
+    </script>
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -68,7 +78,6 @@ const ldJson = JSON.stringify(ld).replace(/</g, '\\u003c');
     <meta name="twitter:image" content={og.href} />
     <meta name="twitter:image:alt" content={ogAlt} />
     <script type="application/ld+json" set:html={ldJson} />
-    <ClientRouter />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

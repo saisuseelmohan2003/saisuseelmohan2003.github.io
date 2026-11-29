@@ -2,8 +2,8 @@
 let clock: number | undefined;
 
 function tick() {
-  const el = document.querySelector<HTMLTimeElement>('[data-clock]');
-  if (!el) return;
+  const els = document.querySelectorAll<HTMLTimeElement>('[data-clock]');
+  if (!els.length) return;
   const now = new Date();
   const hm = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Asia/Kolkata',
@@ -11,8 +11,10 @@ function tick() {
     minute: '2-digit',
     hour12: false,
   }).format(now);
-  el.textContent = `${hm} IST`;
-  el.dateTime = now.toISOString();
+  els.forEach((el) => {
+    el.textContent = `${hm} IST`;
+    el.dateTime = now.toISOString();
+  });
 }
 
 function initCopy() {
@@ -45,7 +47,46 @@ function initCopy() {
   });
 }
 
+// Light/dark toggle. The head script already set data-theme before paint; this keeps the button,
+// the saved choice and the browser theme colour in step, and follows the system while nothing is saved.
+function initTheme() {
+  const root = document.documentElement;
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]');
+  const saved = () => {
+    try {
+      return localStorage.getItem('theme');
+    } catch {
+      return null;
+    }
+  };
+  const sync = () => {
+    const light = root.dataset.theme === 'light';
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(light)));
+    if (meta) meta.content = light ? '#f1f2f4' : '#0a0a0b';
+  };
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        /* storage blocked: the choice lasts for this page only */
+      }
+      sync();
+    }),
+  );
+  window.matchMedia?.('(prefers-color-scheme: light)').addEventListener('change', (e) => {
+    if (saved()) return;
+    root.dataset.theme = e.matches ? 'light' : 'dark';
+    sync();
+  });
+  sync();
+}
+
 function init() {
+  initTheme();
   window.clearInterval(clock);
   tick();
   clock = window.setInterval(tick, 20_000);
@@ -56,4 +97,5 @@ function init() {
   initCopy();
 }
 
-document.addEventListener('astro:page-load', init);
+// Each page is a full document load (native cross-document view transitions, no client router).
+init();

@@ -2,20 +2,14 @@
 import Base from '../layouts/Base.astro';
 ---
 <Base title="Page not found | Sai Suseel Mohan Saride" canonicalPath="/404.html" description="This address has no page on the portfolio of Sai Suseel Mohan Saride, AI Solutions and Business Analyst in Bengaluru.">
-  <header class="nf frame grid12" data-org="general">
+  <section class="nf frame" data-org="general">
+    <p class="nf__big fig" aria-hidden="true">404</p>
     <h1>Page not found</h1>
-    <p>Nothing is published at this address; go to the <a href="/">home page</a> or <a href="/archive/">all projects</a>.</p>
-  </header>
+    <p>Nothing is published at this address.</p>
+    <div class="nf__cta">
+      <a class="btn btn--primary" href="/">Home</a>
+      <a class="btn" href="/#work">Selected work</a>
+      <a class="btn" href="/archive/">All projects</a>
+    </div>
+  </section>
 </Base>
-
-<style>
-  .nf { padding-block: clamp(2rem, 6vw, 4rem) clamp(4rem, 12vw, 8rem); row-gap: 1rem; }
-  .nf h1 { grid-column: 1 / -1; font-size: var(--fs-44); }
-  .nf p { grid-column: 1 / -1; max-width: 62ch; color: var(--muted); }
-  .nf a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--muted); }
-  .nf a:hover { text-decoration-color: var(--ink); }
-  @media (min-width: 1024px) {
-    .nf h1 { grid-column: 1 / span 4; }
-    .nf p { grid-column: 5 / span 8; align-self: end; }
-  }
-</style>

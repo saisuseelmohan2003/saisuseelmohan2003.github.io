@@ -1,4 +1,3 @@
-import { navigate } from 'astro:transitions/client';
 
 type Item = { label: string; hint: string; href?: string; action?: 'copy' };
 
@@ -73,9 +72,8 @@ async function run(i: number) {
   }
   dialog.close();
   if (!it.href) return;
-  // Pages go through the client router; files (resume.pdf, llms.txt) and external links are full navigations.
   const isFile = /\.[a-z0-9]+$/i.test(it.href.split(/[?#]/)[0]);
-  if (it.href.startsWith('/') && !isFile) navigate(it.href);
+  if (it.href.startsWith('/') && !isFile) window.location.assign(it.href);
   else window.location.href = it.href;
 }
 
@@ -132,4 +130,4 @@ function init() {
   }
 }
 
-document.addEventListener('astro:page-load', init);
+init();

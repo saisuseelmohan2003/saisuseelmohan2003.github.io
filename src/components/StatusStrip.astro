@@ -1,15 +1,23 @@
 ---
+// Corner chrome, as on the award winners: name left; live Bengaluru time and nav right. Resume is always one click.
+import { person } from '../data/site';
 const path = Astro.url.pathname;
 ---
-<header class="strip mono" data-org="general">
-  <div class="strip__in frame">
-    <p class="strip__data"><span class="strip__wide">Bengaluru </span><time data-clock>IST, UTC+05:30</time></p>
-    <nav class="strip__nav" aria-label="Primary">
+<header class="hdr" data-org="general">
+  <div class="hdr__in frame">
+    <a class="hdr__mark" href="/">Sai Saride</a>
+    <nav class="hdr__nav" aria-label="Primary">
+      <span class="hdr__time mono">Bengaluru <time data-clock>IST</time></span>
       <a href="/#work">Work</a>
-      <a class="strip__wide" href="/archive/" aria-current={path.startsWith('/archive') ? 'page' : undefined}>All projects</a>
+      <a class="hdr__wide" href="/archive/" aria-current={path.startsWith('/archive') ? 'page' : undefined}>All projects</a>
       <a href="/resume.pdf" data-astro-reload data-astro-prefetch="false">Resume</a>
-      <a class="strip__wide" href="/#contact">Contact</a>
-      <button type="button" data-palette-open hidden aria-haspopup="dialog"><span class="strip__btn-label">Search </span><kbd data-kbd>⌘K</kbd></button>
+      <a href="#contact">Contact</a>
+      <button class="hdr__theme" type="button" data-theme-toggle aria-pressed="false" title="Light theme">
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor" /></svg>
+        <span class="sr-only">Light theme</span>
+      </button>
+      <button class="hdr__search hdr__wide" type="button" data-palette-open hidden aria-haspopup="dialog"><kbd data-kbd>⌘K</kbd></button>
     </nav>
   </div>
+  <div class="hdr__progress" aria-hidden="true"></div>
 </header>

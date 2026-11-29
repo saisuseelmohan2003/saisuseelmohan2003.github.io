@@ -70,3 +70,24 @@ PROMPT.md
 scripts/check.mjs
 scripts/resume-numbers.mjs
 _archive/local/
+REDESIGN-PLAN.md
+scripts/fold-tmp.cjs
+scripts/lh-one.mjs
+scripts/axe-one.cjs
+scripts/trace-one.cjs
+qa/trace.json
+scripts/kbd.mjs
+.impeccable/
+
+# Resume and ATS run (owner decision 2026-11-28): private source docs and outputs stay local
+My Work & Project Details in detail.docx
+Latex code of ATS Friendly Resume Template.docx
+ATS Friendly Resume Template.pdf
+RESUME-PORTFOLIO-PLAN.md
+ATS-REPORT.md
+resume/
+
+# Owner ATS audit for the resume (2026-11-28): private source doc, stays local
+Changes to do to resume ssm claude code.docx
+# Owner's metrics and interview-prep doc (2026-11-29): names founders, competitors and funding; stays local
+Resume_Metrics_Explained.docx
