@@ -11,8 +11,12 @@ interface Props {
   noindex?: boolean;
   // The 404 page is served from /404.html (GitHub Pages returns it with HTTP 404 for any missing path).
   canonicalPath?: string;
+  // The home page shows the 3D model behind the text.
+  model?: boolean;
+  // The first picture on the page: 0 to 4, a view of the model. Fetched as soon as the theme is known.
+  still?: number;
 }
-const { title, description = person.description, noindex = false, canonicalPath } = Astro.props;
+const { title, description = person.description, noindex = false, canonicalPath, model = false, still } = Astro.props;
 const canonical = new URL(canonicalPath ?? Astro.url.pathname, Astro.site);
 const og = new URL('/og.png', Astro.site);
 // Meta tags have no data-org ancestor, so the alt carries the thesis only, never a figure.
@@ -52,8 +56,34 @@ const ldJson = JSON.stringify(ld).replace(/</g, '\\u003c');
         d.setAttribute('data-theme', t);
         var m = document.querySelector('meta[name="theme-color"]');
         if (m) m.setAttribute('content', t === 'light' ? '#f1f2f4' : '#0a0a0b');
+        d.classList.add('js');
       })();
     </script>
+    {still !== undefined && (
+      <script is:inline define:vars={{ still, model }}>
+        (function () {
+          var l = document.createElement('link'), t = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+          l.rel = 'preload'; l.as = 'image'; l.fetchPriority = 'high';
+          l.href = '/model/' + still + (matchMedia('(max-width: 899.98px)').matches ? '-m-' : '-w-') + t + '.webp';
+          document.head.appendChild(l);
+        })();
+      </script>
+    )}
+    {model && (
+      <script is:inline>
+        // Can this device show the model? If not, or if less motion is asked for, the page shows pictures of it instead.
+        (function () {
+          try {
+            var n = navigator, c = n.connection || {};
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches || matchMedia('(forced-colors: active)').matches || c.saveData || (n.deviceMemory && n.deviceMemory < 3)) return;
+            var g = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true });
+            if (!g) return;
+            var l = g.getExtension('WEBGL_lose_context'); if (l) l.loseContext();
+            document.documentElement.classList.add('can3d');
+          } catch (e) {}
+        })();
+      </script>
+    )}
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

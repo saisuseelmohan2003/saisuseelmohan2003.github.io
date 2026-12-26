@@ -1,0 +1,11 @@
+---
+// One view of the model as pictures: light and dark, wide and phone. The hidden ones are lazy, so they are never fetched.
+interface Props { stop: number; alt: string; eager?: boolean; wide?: boolean; top?: boolean }
+const { stop, alt, eager = false, wide = false, top = false } = Astro.props;
+---
+{(['light', 'dark'] as const).map((t) => (
+  <picture class={`still still--${t}`}>
+    {(!wide || top) && <source media="(max-width: 899.98px)" srcset={`/model/${stop}-m-${t}.webp`} width="780" height="1688" />}
+    <img src={`/model/${stop}-w-${t}.webp`} alt={alt} width="1600" height="1000" loading="lazy" decoding="async" fetchpriority={eager ? 'high' : undefined} />
+  </picture>
+))}

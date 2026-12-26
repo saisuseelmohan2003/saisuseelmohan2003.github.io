@@ -20,13 +20,13 @@ export type Pipeline = {
 export const pipelines: Record<string, Pipeline> = {
   'review-moderation': {
     title: 'Review and image moderation pipeline',
-    desc: 'Reviews go through five Gemma 2 LLM classifiers and review images through Gemma 3 12B pipelines per product category. Both reach a publish decision in real time instead of 20 days, and the results feed weekly insights for category managers.',
+    desc: 'Reviews go through five Gemma 2 LLM classifiers and review images through Gemma 3 12B pipelines per product category. Both reach a publish decision in real time; text reviews used to wait 20 days. The results feed weekly insights for category managers.',
     nodes: [
       { id: 'text', col: 0, row: 0, label: 'Reviews', sub: ['customer text'] },
       { id: 'images', col: 0, row: 1, label: 'Review images' },
-      { id: 'cls', col: 1, row: 0, label: 'Gemma 2 classifiers', sub: ['five checks, JSON decisions'] },
+      { id: 'cls', col: 1, row: 0, label: 'Gemma 2 classifiers', sub: ['five checks, JSON output'] },
       { id: 'img', col: 1, row: 1, label: 'Gemma 3 12B', sub: ['12 product categories'] },
-      { id: 'decide', col: 2, row: 0.5, label: 'Publish or reject', sub: ['real time, was 20 days'], data: true },
+      { id: 'decide', col: 2, row: 0.5, label: 'Publish or reject', sub: ['in real time'], data: true },
       { id: 'insights', col: 3, row: 0.5, label: 'Weekly insights', sub: ['to category managers'] },
     ],
     edges: [
@@ -76,7 +76,7 @@ export const pipelines: Record<string, Pipeline> = {
   },
   'ai-share-of-voice': {
     title: 'AI share-of-voice audit',
-    desc: 'The same 20 buyer questions went to 7 AI assistants. The 6 external ones give a 95.8% brand-mention rate and 36.1% share of voice against 16.6% for the nearest rival; Claude was audited separately, from memory and with web search. The co-founders received one recommendation: a schema.org fact page.',
+    desc: 'The same 20 buyer questions went to 6 external AI assistants, which give a 95.8% brand-mention rate and 36.1% share of voice against 16.6% for the nearest rival. Claude was audited separately, from memory and with web search. The co-founders received one recommendation: a schema.org fact page.',
     nodes: [
       // The 6 external assistants feed the rates; Claude was audited separately (memory, then web search).
       ...['ChatGPT', 'Gemini', 'Perplexity', 'Copilot', 'Grok', 'Meta AI'].map((label, i) => ({

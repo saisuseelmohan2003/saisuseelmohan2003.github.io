@@ -2,11 +2,11 @@
 
 Written for Windows. You do not need to be a developer: most steps are a double-click.
 
-**How publishing works.** The file `.github/workflows/deploy.yml` tells GitHub to build and publish the site **every time the `main` branch is pushed**. Nothing goes live until `main` is pushed. The redesign sits on a separate branch, `portfolio-redesign`, so you can preview it first.
+**How publishing works.** The file `.github/workflows/deploy.yml` tells GitHub to build and publish the site **every time the `main` branch is pushed**. Nothing goes live until `main` is pushed. Version 2 waits as a saved version, `v2`, so you can look at it first.
 
 | Word | Meaning |
 |---|---|
-| Branch | A separate line of work. `main` is the live site; `portfolio-redesign` holds the new design. |
+| Branch | A separate line of work. `main` is the live site. |
 | Commit | A saved snapshot of your changes, on this computer. |
 | Push | Upload your commits to GitHub. Pushing `main` publishes the site. |
 | GitHub Actions | GitHub's robot that builds and publishes the site after a push. |
@@ -25,63 +25,45 @@ Skip this if you have done it before. To check, open **PowerShell** (press the *
 
 Open **File Explorer** and go to `C:\Users\deanp\sai-site`. You will double-click files in this folder in the next steps.
 
-## 3. Preview the new design on your computer
+## 3. Look at version 1 and version 2 on your computer
 
-1. Double-click **`preview-site.cmd`**.
-   - The first time, Windows may show **"Windows protected your PC"**. Click **More info**, then **Run anyway**. (It is a short text script in your own folder; you can open it in Notepad to read it.)
-   - The first run installs the site's building blocks (about a minute) and downloads the Switzer font, so it needs the internet.
-2. Your browser opens **http://localhost:4321/**. If the page is blank, wait a few seconds and press **F5**.
-3. **You should see:** your name in very large letters, "AI Solutions and Business Analyst", "I turn manual retail work into systems that run.", a white **Resume (PDF)** button, and a blue field of tiny marks that shows "Mark … of 19,800" when you move the mouse over it.
-4. Click through **Selected work**, a case study, **All projects**, and **Let's talk** at the bottom.
-5. To stop the preview, close the black window.
+Double-click **`1 - LOOK at v1 and v2.bat`**. The old site (v1) and the new site (v2) open side by side in your browser. Nothing goes online. To stop, close the black window.
 
-The preview shows whichever branch the folder is on. To make sure it is the redesign, open PowerShell in the folder (in File Explorer, click the address bar, type `powershell`, press **Enter**) and run:
+The first time, Windows may show **"Windows protected your PC"**. Click **More info**, then **Run anyway**.
 
-```
-git switch portfolio-redesign
-```
+## 4. Publish version 2, or go back to version 1
 
-## 4. Publish the redesign
+| Double-click | What it does |
+|---|---|
+| **`2 - PUBLISH v2.bat`** | Puts the new site online. It asks you to type `YES` first. |
+| **`3 - GO BACK to v1.bat`** | Puts the old site back online. It asks you to type `YES` first. |
 
-1. Double-click **`publish-site.cmd`**.
-2. It checks that the site builds. If the build fails it stops, and nothing is published.
-3. It shows the branch you are on (`portfolio-redesign`) and any changed files.
-4. It asks **"Describe your change in a few words"**. Type `Redesign` and press **Enter**.
-5. It moves the redesign into `main`.
-6. It asks **"[4/4] Publish to the live site now [Y,N]?"**. Press **Y**.
-7. If a GitHub sign-in window opens, click **Sign in with your browser** and approve it.
-8. **You should see:** "Published.", and your browser opens the **Actions** page on GitHub.
+You can switch as often as you like. Every switch is a new save on top of the old ones, so no version is ever lost. If you have edited files and not saved them, both files stop and change nothing.
 
-Prefer typing? These four commands do the same thing:
-
-```
-git switch main
-git pull origin main
-git merge --no-ff --no-edit portfolio-redesign
-git push origin main
-```
+If a GitHub sign-in window opens, click **Sign in with your browser** and approve it.
 
 ## 5. Confirm the deploy and see the live change
 
 1. On the **Actions** page (https://github.com/saisuseelmohan2003/saisuseelmohan2003.github.io/actions), click the top run named **Deploy to GitHub Pages**.
 2. Wait 2 to 3 minutes. **You should see** two jobs, **build** and **deploy**, each with a green tick (✓).
 3. Open https://saisuseelmohan2003.github.io/ and press **Ctrl+Shift+R** (reloads without the browser's saved copy).
-4. **You should see** the same page you previewed in step 3.
+4. **You should see** the version you chose.
 
 ## 6. Make future edits
 
-After step 4 you are on `main`, which is where future edits go.
+After step 4 you are on `main`, which is where future edits go. Your edits change the live site only. The saved versions `v1` and `v2` stay as they were, so publishing `v2` again replaces later edits.
 
 | To change | Edit this file |
 |---|---|
 | Any words or figures (hero, case studies, projects, skills) | `src\data\site.ts` (a new figure also needs step 8) |
 | The case-study diagrams ("How it flows") | `src\data\pipelines.ts` |
+| The sample data in the three demos | `src\data\demo.ts` |
 | Your resume | `resume\Sai_Suseel_Mohan_Saride_Resume.tex`, then rebuild it (step 7) |
 | Colours, sizes, spacing | `src\styles\global.css` (advanced) |
 
 1. Open the file in **Notepad** (right-click it, **Open with**, **Notepad**). Change only the text between the quotes, and save with **Ctrl+S**. Every figure must match a line on your resume.
-2. Preview: double-click **`preview-site.cmd`** (step 3).
-3. Publish: double-click **`publish-site.cmd`**, describe the change, press **Y** at the end (step 4).
+2. Preview: double-click **`preview-site.cmd`**. Your browser opens http://localhost:4321/. If the page is blank, press **F5**.
+3. Publish: double-click **`publish-site.cmd`**, describe the change, press **Y** at the end.
 4. Confirm on the Actions page (step 5).
 
 If you ever edit a file directly on github.com, run `publish-site.cmd` before you edit on your computer again: it fetches GitHub's copy first.
@@ -112,7 +94,7 @@ Once only: install Tectonic. In PowerShell run `scoop install tectonic` (if `sco
 6. Copy the PDF to the two places the site and you use, keeping these exact names:
    - `public\resume.pdf` (the copy the website serves)
    - `Sai_Suseel_Mohan_Resume_Latest.pdf` (in the main folder)
-7. If you changed a figure that also appears on the site, change it in `src\data\site.ts` too (section 8), then preview and publish (sections 3 and 4).
+7. If you changed a figure that also appears on the site, change it in `src\data\site.ts` too (section 8), then preview and publish (section 6).
 
 Resume rules the checker enforces:
 - one page;
@@ -148,14 +130,4 @@ Every number on the site must trace to a source. The check in this step blocks a
 
 ## 10. Go back to the previous design
 
-Until you publish the redesign, the live site does not change. After publishing, you can bring the previous design back with these commands in PowerShell:
-
-```
-git switch main
-git pull origin main
-$m = git log --merges --grep="portfolio-redesign" -1 --format=%H
-git revert --no-edit -m 1 $m
-git push origin main
-```
-
-The third line finds the commit where the redesign was published, even if you made other edits after it. The fourth adds a new commit that undoes only that redesign; your later edits and the history stay, so you can bring the redesign back later. If the fourth line says "conflict", stop and run `git revert --abort`: nothing has changed, and the live site is untouched.
+Double-click **`3 - GO BACK to v1.bat`** and type `YES`. The old site is online again in 2 to 5 minutes. To return to the new one, double-click **`2 - PUBLISH v2.bat`**. A full copy of the old folder is also kept in `C:\Users\deanp\sai-site-backup-v1`.

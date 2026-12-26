@@ -1,5 +1,5 @@
 
-type Item = { label: string; hint: string; href?: string; action?: 'copy' };
+type Item = { label: string; hint: string; find?: string; href?: string; action?: 'copy' };
 
 let bound = false;
 let items: Item[] = [];
@@ -14,7 +14,7 @@ function render() {
   if (!list || !input) return;
   const q = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   shown = items.filter((it) => {
-    const hay = `${it.label} ${it.hint}`.toLowerCase();
+    const hay = `${it.label} ${it.hint} ${it.find ?? ''}`.toLowerCase();
     return q.every((w) => hay.includes(w));
   });
   active = Math.min(active, Math.max(0, shown.length - 1));
@@ -43,7 +43,7 @@ function render() {
   if (hint) {
     hint.textContent = shown.length
       ? `${shown.length} ${shown.length === 1 ? 'result' : 'results'}. Arrow keys to move, Enter to open, Esc to close`
-      : 'No match. Try a project, an employer or a section.';
+      : 'No match. Try a project, an employer, a skill or a section.';
   }
 }
 
@@ -131,3 +131,4 @@ function init() {
 }
 
 init();
+export {};

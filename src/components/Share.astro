@@ -1,0 +1,9 @@
+---
+// The same split as the diamond, on a flat bar, because height in a cone misleads the eye.
+const { note = false } = Astro.props as { note?: boolean };
+---
+<span class="share">
+  <span class="share__bar" aria-hidden="true"><i style="flex-grow:361"></i><i style="flex-grow:166"></i><i style="flex-grow:473"></i></span>
+  <span class="share__key"><span>Aukera 36.1%</span><span>Nearest rival 16.6%</span><span>Others</span></span>
+  {note && <span class="share__note">24.0% on the 10 questions that never name Aukera</span>}
+</span>

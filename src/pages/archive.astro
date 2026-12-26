@@ -25,8 +25,8 @@ import { archive, orgName } from '../data/site';
       <tbody>
         {archive.map((a) => (
           <tr id={a.id} data-org={a.org}>
-            <td class="arch__year mono"><time>{a.year}</time></td>
-            <td class="arch__project">{a.href ? <a href={a.href}>{a.project}</a> : a.project}</td>
+            <td class="arch__year mono">{a.year}</td>
+            <td class="arch__project">{a.href ? <a href={a.href}>{a.project}</a> : a.project}{a.href?.startsWith('/work/') && <span class="arch__case">Case study</span>}</td>
             <td class="arch__org mono"><span class="arch__dot" aria-hidden="true"></span>{orgName[a.org]}</td>
             <td class="arch__stack">{a.stack}</td>
             <td class="arch__outcome">{a.outcome}</td>

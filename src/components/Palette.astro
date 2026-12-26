@@ -1,12 +1,16 @@
 ---
 // ⌘K / Ctrl K palette over the site's own content. Without JavaScript it never opens and the footer index does the same job.
-import { cases, archive, person, orgName } from '../data/site';
+import { cases, archive, person, orgName, fit } from '../data/site';
 
 const items = [
-  ...cases.map((c) => ({ label: c.title, hint: `case study, ${orgName[c.org]}`, href: `/work/${c.slug}/` })),
+  ...cases.map((c) => ({ label: c.title, hint: `case study, ${orgName[c.org]}`, href: `/work/${c.slug}/`, find: c.tools.join(' ') })),
+  // Found by any skill in that role, so a search for SQL or Python leads to the evidence.
+  ...fit.map((f) => ({ label: f.kind, hint: 'roles and skills', href: '/#fit', find: `${f.roles} ${f.skills} ${f.also}` })),
   { label: 'Selected work', hint: 'home', href: '/#work' },
   { label: 'Also built', hint: 'home', href: '/#also' },
-  { label: 'Where the work fits', hint: 'home', href: '/#fit' },
+  { label: 'Hiring for one of these?', hint: 'roles, home', href: '/#fit' },
+  { label: 'Try the work', hint: 'home', href: '/#try' },
+  { label: 'How I check the numbers', hint: 'home', href: '/#checks' },
   { label: 'Experience', hint: 'home', href: '/#experience' },
   { label: 'Contact', hint: 'home', href: '/#contact' },
   { label: 'All projects', hint: 'one table', href: '/archive/' },

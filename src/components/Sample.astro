@@ -1,0 +1,66 @@
+---
+// One made-up example per case, beside the steps. Company data is never shown, and every sample says that it is invented.
+import { reviews } from '../data/demo';
+interface Props { slug: string }
+const { slug } = Astro.props;
+const r = reviews[0];
+const pnl = [
+  ['Sales', 120, 95, 85, 300],
+  ['Cost of goods', -84, -66, -60, -210],
+  ['Delivery', -12, -10, -8, -30],
+  ['Store costs', -15, -12, -11, -38],
+  ['Result', 9, 7, 6, 22],
+] as Array<[string, ...number[]]>;
+const show = (n: number) => String(n).replace('-', '−');
+---
+<figure class="sample" data-sample>
+  {slug === 'review-moderation' && (
+    <>
+      <p class="sample__t">One review, one decision</p>
+      <p class="sample__q"><span class="muted">{r.product}</span> “{r.text}”</p>
+      <pre class="sample__code mono">{JSON.stringify({ decision: 'reject', failed_check: r.check, reason: r.why }, null, 2)}</pre>
+      <figcaption>Made-up example of the kind of answer a classifier gives: a decision, the check that failed, and the reason.</figcaption>
+    </>
+  )}
+  {slug === 'pnl-reporting' && (
+    <>
+      <p class="sample__t">One template, filled</p>
+      <table class="sample__sum">
+        <thead><tr><th scope="col">Line</th><th scope="col">Store A</th><th scope="col">Store B</th><th scope="col">Store C</th><th scope="col">City</th></tr></thead>
+        <tbody>{pnl.map(([name, ...v]) => <tr><th scope="row">{name}</th>{v.map((n) => <td>{show(n)}</td>)}</tr>)}</tbody>
+      </table>
+      <p class="sample__ok">Check: 9 + 7 + 6 = 22, so the stores add up to the city.</p>
+      <figcaption>Mock-up with invented numbers, to show the kind of report. The real templates are company data.</figcaption>
+    </>
+  )}
+  {slug === 'merchandising-pipeline' && (
+    <>
+      <p class="sample__t">Three files, one row</p>
+      <table>
+        <thead><tr><th scope="col">File</th><th scope="col">Label as typed</th><th scope="col">What it knows</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Stock</th><td>rg102</td><td>Branch: Delhi</td></tr>
+          <tr><th scope="row">Stones</th><td>RG-102</td><td>Stone: Oval</td></tr>
+          <tr><th scope="row">Master sheet</th><td>RG</td><td>Item: Ring</td></tr>
+        </tbody>
+      </table>
+      <p class="sample__ok">Report: RG102, Ring, Oval, Delhi, In stock</p>
+      <figcaption>Made-up rows. The label is cleaned first, so the files can be joined. <a href="/#try">Try the merge yourself</a>.</figcaption>
+    </>
+  )}
+  {slug === 'ai-share-of-voice' && (
+    <>
+      <p class="sample__t">From answers to a share</p>
+      <table>
+        <thead><tr><th scope="col">Question</th><th scope="col">Norra</th><th scope="col">Veld</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">What is Norra?</th><td>Yes</td><td>No</td></tr>
+          <tr><th scope="row">Norra or Veld for a gift?</th><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">Best sofa brands in India</th><td>No</td><td>Yes</td></tr>
+        </tbody>
+      </table>
+      <p class="sample__ok">Norra has 2 of 4 mentions: 50%. Without the two questions that name it: 0 of 1.</p>
+      <figcaption>Invented brands and answers. This is the bias I look for in the real audit. <a href="/#try">Try it yourself</a>.</figcaption>
+    </>
+  )}
+</figure>

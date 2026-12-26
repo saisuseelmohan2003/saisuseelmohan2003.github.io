@@ -1,8 +1,8 @@
 # sai-site
 
-The personal site of Sai Suseel Mohan Saride, AI Solutions & Business Analyst, Bengaluru. It is a static site built with Astro and published on GitHub Pages at https://saisuseelmohan2003.github.io. Every case study has a generative "data plate" drawn at build time from its resume figures (`src/lib/plates.ts`).
+The personal site of Sai Suseel Mohan Saride, AI Solutions & Business Analyst, Bengaluru. It is a static site built with Astro and published on GitHub Pages at https://saisuseelmohan2003.github.io. The four case studies show still views of the 3D model, and the smaller projects on the home page have drawings, most made at build time from their figures (`src/lib/plates.ts`).
 
-The pages are the home page, four case studies under `/work/`, an all-projects table at `/archive/`, and a few generated files (`/llms.txt`, `/robots.txt`, `/sitemap.xml` and the share images). All copy and figures live in one typed file, `src/data/site.ts`, and every figure comes from the resume in `public/resume.pdf`.
+The pages are the home page, four case studies under `/work/`, an all-projects table at `/archive/`, and a few generated files (`/llms.txt`, `/robots.txt`, `/sitemap.xml` and drawings). All copy and figures live in one typed file, `src/data/site.ts`, and every figure comes from the resume or the project notes behind it.
 
 ## What is in this repository
 
@@ -10,10 +10,12 @@ The pages are the home page, four case studies under `/work/`, an all-projects t
 |---|---|
 | `src/data/site.ts` | All copy and figures. Pages import from here only. |
 | `src/data/pipelines.ts` | Node and edge descriptions for the four case-study diagrams. |
-| `src/pages/` | The routes, including the build-time `og.png` and `field.png`. |
+| `src/pages/` | The routes. |
+| `src/city/` | The 3D model behind the home page: counts and positions (`layout.ts`), the scene, and the camera stops (`path.ts`). It loads after the page is readable. |
+| `src/data/demo.ts` | Made-up sample data for the three demos. |
 | `src/components/`, `src/layouts/`, `src/styles/` | Shared parts and the design tokens. |
-| `src/scripts/` | Small browser scripts: the hero canvas, the command palette (Ctrl+K), copy-email and the clock. |
-| `public/` | Files served as they are: the resume PDF, the favicon and the web fonts. |
+| `src/scripts/` | Small browser scripts: the three demos, the command palette (Ctrl+K), copy-email and the clock. |
+| `public/` | Files served as they are: the resume PDF, the share image, still pictures of the model (for phones before the first scroll, reduced motion and devices without WebGL) and the web fonts. |
 | `scripts/fetch-fonts.mjs` | Downloads the Switzer font before every build (see Third-party fonts). |
 | `.github/workflows/deploy.yml` | Builds the site and publishes it to GitHub Pages on every push to `main`. |
 | `UPDATE-GUIDE.md` | Step-by-step guide for Windows: preview, merge, push, confirm the deploy, edit later, fix common problems. |
@@ -48,7 +50,9 @@ For day-to-day updates, follow [UPDATE-GUIDE.md](UPDATE-GUIDE.md). The original 
 
 Everything pushed to a public repository is public and stays in the history. Run `git status` before every push and check that only the files you meant to change are listed.
 
-## Third-party fonts
+## Third-party code and fonts
+
+- **three.js**, used for the 3D model, is under the MIT licence.
 
 - **Commit Mono** by Eigil Nikolajsen, used for small chrome text. It is under the SIL Open Font License 1.1. The licence text is in `public/fonts/OFL-CommitMono.txt` and `src/assets/fonts-ttf/OFL-CommitMono.txt`, next to the font files.
 - **Switzer** by Indian Type Foundry (ITF), used for headings, body text and large numbers. It is distributed free by Fontshare under the ITF Free Font License (FFL): https://www.fontshare.com/fonts/switzer. That licence does not allow publishing the font files in a public repository, so **this repository does not contain any Switzer file**.

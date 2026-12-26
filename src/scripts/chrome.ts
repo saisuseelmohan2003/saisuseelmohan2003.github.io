@@ -82,6 +82,13 @@ function initTheme() {
     root.dataset.theme = e.matches ? 'light' : 'dark';
     sync();
   });
+  // Back and Forward can bring back a page as it was left: show the choice made since then.
+  window.addEventListener('pageshow', (e) => {
+    const t = e.persisted && saved();
+    if (!t) return;
+    root.dataset.theme = t;
+    sync();
+  });
   sync();
 }
 
@@ -99,3 +106,4 @@ function init() {
 
 // Each page is a full document load (native cross-document view transitions, no client router).
 init();
+export {};

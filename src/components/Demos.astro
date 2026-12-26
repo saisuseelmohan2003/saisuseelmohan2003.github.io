@@ -1,0 +1,86 @@
+---
+import SectionHead from './SectionHead.astro';
+import { brands, files, questions, reviews } from '../data/demo';
+---
+<section id="try" class="sec frame" aria-labelledby="h-try" data-org="general">
+  <SectionHead title="Try the work" id="h-try">Three small versions of real projects. The data is made up, and no AI runs on this page.</SectionHead>
+
+  <article class="demo grid12" data-org="reliance" data-demo="review">
+    <div class="demo__intro">
+      <h3>Be the moderator</h3>
+      <p>Publish a review only if it is about the product, clear, in English and polite. Then compare your answer with the kind of decision the classifiers return. These answers were written in advance.</p>
+      <a class="more" href="/work/review-moderation/">The real project</a>
+    </div>
+    <div class="demo__stage needs-js" data-sample>
+      <p class="demo__bar mono"><span>Sample reviews</span><span data-count aria-live="polite">Review 1 of {reviews.length}</span></p>
+      <div class="rcard" data-card>
+        <p class="rcard__product" data-product>{reviews[0].product}</p>
+        <p class="rcard__stars" data-stars role="img" aria-label={`${reviews[0].stars} of 5 stars`}>★★☆☆☆</p>
+        <p class="rcard__text" data-text>“{reviews[0].text}”</p>
+      </div>
+      <div class="demo__btns">
+        <button class="btn" type="button" data-keep>Publish</button>
+        <button class="btn" type="button" data-reject>Reject</button>
+        <button class="btn btn--primary" type="button" data-next hidden>Next review</button>
+      </div>
+      <div class="demo__out" data-verdict aria-live="polite"><p class="demo__wait">Read it, then decide. Would you publish this review?</p></div>
+    </div>
+  </article>
+
+  <article class="demo grid12" data-org="aukera" data-demo="merge">
+    <div class="demo__intro">
+      <h3>Merge nine messy files</h3>
+      <p>The same label is typed three ways, one row appears twice, and no file knows everything. The button really cleans and joins them. Then lose part of a file and see if the daily check notices.</p>
+      <a class="more" href="/work/merchandising-pipeline/">The real project</a>
+    </div>
+    <div class="demo__stage needs-js" data-sample>
+      <p class="demo__bar mono"><span>Sample files</span><span>{files.length} files</span></p>
+      <ul class="files" role="list" data-files>
+        {files.map((f, i) => (
+          <li class="files__one" style={`--i:${i}`}>
+            <strong>{f.name}</strong><span class="mono" data-stock-n={i === 0 ? '' : undefined}>{f.rows.length} {f.rows.length === 1 ? 'row' : 'rows'}</span>
+            <span class="files__peek mono">{f.rows.slice(0, 2).map((r) => Object.values(r)[0]).join(', ')}</span>
+          </li>
+        ))}
+      </ul>
+      <div class="demo__btns">
+        <button class="btn btn--primary" type="button" data-run>Merge the files</button>
+        <button class="btn" type="button" data-break aria-pressed="false">Lose part of the stock file</button>
+      </div>
+      <div class="demo__out" data-out aria-live="polite"><p class="demo__wait">Nothing merged yet. The report will appear here.</p></div>
+    </div>
+  </article>
+
+  <article class="demo grid12" data-org="aukera" data-demo="voice">
+    <div class="demo__intro">
+      <h3>Measure a brand’s share</h3>
+      <p>Which brands does an AI assistant name? Switch any answer on or off and the share is counted again. Then leave out the questions that name Norra, and watch its lead disappear. That is the bias I report in the real audit.</p>
+      <a class="more" href="/work/ai-share-of-voice/">The real project</a>
+    </div>
+    <div class="demo__stage needs-js" data-sample>
+      <p class="demo__bar mono"><span>Invented brands, sample answers</span></p>
+      <div class="demo__scroll" tabindex="0" role="region" aria-label="Which brands each answer names">
+        <table class="grid" role="table">
+          <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Question</th>{brands.map((b) => <th scope="col" role="columnheader">{b}</th>)}</tr></thead>
+          <tbody role="rowgroup">
+            {questions.map((q, i) => (
+              <tr data-q={i} role="row">
+                <th scope="row" role="rowheader">{q.q}</th>
+                {brands.map((b, c) => <td role="cell"><button type="button" class="cell" data-cell={`${i},${c}`} aria-pressed={q.hit[c] ? 'true' : 'false'} aria-label={`${b} named: ${q.q}`}></button></td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <label class="tick"><input type="checkbox" data-only /> Leave out questions that name Norra</label>
+      <div class="bars">
+        {brands.map((b) => <p class="bars__one" data-bar><span>{b}</span><i aria-hidden="true"></i><span class="mono" data-pct></span></p>)}
+      </div>
+      <p class="demo__say" data-say aria-live="polite"></p>
+    </div>
+  </article>
+  <noscript><p class="demo__no">The demos need JavaScript. The four case studies above work without it.</p></noscript>
+</section>
+<script>
+  import '../scripts/demos';
+</script>

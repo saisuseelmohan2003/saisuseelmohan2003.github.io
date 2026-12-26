@@ -2,7 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import Pipeline from '../../components/Pipeline.astro';
 import { cases, orgName } from '../../data/site';
-import { plates } from '../../lib/plates';
+import Still from '../../components/Still.astro';
+import Sample from '../../components/Sample.astro';
+import Share from '../../components/Share.astro';
 
 export function getStaticPaths() {
   return cases.map((c, i) => ({ params: { slug: c.slug }, props: { c, next: cases[(i + 1) % cases.length] } }));
@@ -15,27 +17,27 @@ const sections = [
   { id: 'did', label: 'What I did' },
   ...(c.stack ? [{ id: 'stack', label: 'Classifier stack' }] : []),
   { id: 'result', label: 'Result' },
-  { id: 'tools', label: 'Tools and methods' },
+  { id: 'checked', label: 'Checks and limits' },
   { id: 'flow', label: 'How it flows' },
+  { id: 'tools', label: 'Tools and methods' },
 ];
 ---
-<Base title={`${c.title} | Sai Suseel Mohan Saride`} description={c.tldr}>
+<Base title={`${c.title} | Sai Suseel Mohan Saride`} description={c.tldr} still={cases.indexOf(c) + 1}>
   <article data-org={c.org}>
     <header class="case-hero frame">
-      <a class="case-back mono" href="/#work"><span aria-hidden="true">←</span> All work</a>
-      <p class="case-meta mono"><span>{org}</span><span>{c.role}</span><span>{dated}</span></p>
+      <a class="case-back" href="/#work"><span aria-hidden="true">←</span> All work</a>
+      <p class="case-meta"><span>{org}</span><span>{c.role}</span><span>{dated}</span></p>
       <h1 class="case-title">{c.title}</h1>
       <p class="case-fig"><span class="fig" style={`view-transition-name: fig-${c.slug}`}>{c.anchor.fig}</span><span class="case-fig__unit">{c.anchor.unit}</span></p>
+      <p class="case-line">{c.line}</p>
       <figure>
-        <div class="case-plate" data-crop={plates[c.slug].crop ? '' : undefined}>
-          <img src={`/plates/${c.slug}.svg`} alt={plates[c.slug].alt} width="1200" height="750" decoding="async" style={`view-transition-name: plate-${c.slug}`} />
-        </div>
-        <figcaption class="case-plate__cap">{c.plateCap}</figcaption>
+        <div class="case-plate"><Still stop={cases.indexOf(c) + 1} alt={c.modelAlt} eager wide top /></div>
+        <figcaption class="case-plate__cap">{c.model}{c.slug === 'ai-share-of-voice' && <Share />}</figcaption>
       </figure>
     </header>
 
     <div class="case-body frame grid12">
-      <nav class="case-nav mono" aria-label="On this page">
+      <nav class="case-nav" aria-label="On this page">
         <ol>{sections.map((s) => <li><a href={`#${s.id}`}>{s.label}</a></li>)}</ol>
       </nav>
       <div class="case-main">
@@ -43,9 +45,10 @@ const sections = [
           <h2 id="h-problem">Problem</h2>
           <p class="cs__lead">{c.problem}</p>
         </section>
-        <section id="did" class="cs" aria-labelledby="h-did">
+        <section id="did" class="cs cs--side" aria-labelledby="h-did">
           <h2 id="h-did">What I did</h2>
-          <ol class="did" role="list">{c.did.map((d) => <li>{d}</li>)}</ol>
+          <ol class="did" role="list">{c.did.map((d) => typeof d === 'string' ? <li><div><strong>{d.split('|')[0]}</strong>{d.split('|')[1]}</div></li> : <li><div><strong>{d.text.split('|')[0]}</strong>{d.text.split('|')[1]}<dl class="apps">{d.list.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl></div></li>)}</ol>
+          <Sample slug={c.slug} />
         </section>
         {c.stack && (
           <section id="stack" class="cs" aria-labelledby="h-stack">
@@ -56,7 +59,7 @@ const sections = [
                 <li class="stack__row">
                   <div class="stack__head">
                     <h3 class="stack__name">{r.name}</h3>
-                    <time class="stack__dates mono">{r.dates}</time>
+                    <span class="stack__dates mono">{r.dates}</span>
                   </div>
                   <p class="stack__fig fig">{r.fig}</p>
                   <span class="stack__bar" style={`--v:${r.acc};--to:${r.accTo ?? r.acc}`} aria-hidden="true"></span>
@@ -74,22 +77,29 @@ const sections = [
             ))}
           </ul>
         </section>
-        <section id="tools" class="cs" aria-labelledby="h-tools">
-          <h2 id="h-tools">Tools and methods</h2>
-          <ul class="chips" role="list">{c.tools.map((t) => <li>{t}</li>)}</ul>
+        <section id="checked" class="cs" aria-labelledby="h-checked">
+          <h2 id="h-checked">Checks and limits</h2>
+          <dl class="proof">
+            <div><dt>How it was checked</dt><dd>{c.checked}</dd></div>
+            <div><dt>What to keep in mind</dt><dd>{c.limit}</dd></div>
+          </dl>
         </section>
         <section id="flow" class="cs" aria-labelledby="h-flow">
           <h2 id="h-flow">How it flows</h2>
           <Pipeline slug={c.slug} />
+        </section>
+        <section id="tools" class="cs" aria-labelledby="h-tools">
+          <h2 id="h-tools">Tools and methods</h2>
+          <ul class="chips" role="list">{c.tools.map((t) => <li>{t}</li>)}</ul>
         </section>
       </div>
     </div>
 
     <nav class="next frame" aria-label="Next case" data-org={next.org}>
       <a class="next__link" href={`/work/${next.slug}/`}>
-        <span class="next__k mono">Next case, {orgName[next.org]}</span>
+        <span class="next__k">Next case, {orgName[next.org]}</span>
         <span class="next__title">{next.title}</span>
-        <span class="next__plate"><span class="zoom"><img src={`/plates/${next.slug}.svg`} alt="" width="1200" height="750" loading="lazy" decoding="async" /></span></span>
+        <span class="next__plate"><span class="zoom"><Still stop={cases.indexOf(next) + 1} alt="" wide top /></span></span>
       </a>
     </nav>
   </article>
